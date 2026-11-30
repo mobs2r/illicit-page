@@ -28,13 +28,13 @@ function inlineScriptHashes(html) {
 function buildPolicy(html) {
   return [
     "default-src 'self'",
-    `script-src 'self' ${inlineScriptHashes(html).join(' ')}`.trim(),
+    `script-src 'self' https://www.googletagmanager.com ${inlineScriptHashes(html).join(' ')}`.trim(),
     // Inline <style> and style="" attributes are part of the page design.
     // Google Fonts stays allowed so older revisions keep their typeface.
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data:",
-    "connect-src 'self'",
+    "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     "manifest-src 'self'",
     "media-src 'self'",
     "frame-src 'none'",
