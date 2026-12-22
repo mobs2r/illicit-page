@@ -1044,16 +1044,61 @@
         let frame = 0;
         let lastFrame = 0;
 
-        const drawStar = (x, y, size, color) => {
-          context.fillStyle = color;
+        const drawGlint = (x, y, radius, alpha, rgb, light, cross) => {
+          if (alpha < 0.025) return;
+          context.save();
+          if (!light) context.globalCompositeOperation = 'lighter';
+
+          const haloRadius = radius * (cross ? 1.35 : 1.0);
+          const halo = context.createRadialGradient(x, y, 0, x, y, haloRadius);
+          halo.addColorStop(0, `rgba(255,255,255,${Math.min(0.95, alpha * (light ? 0.92 : 0.88))})`);
+          halo.addColorStop(0.22, `rgba(${rgb},${alpha * (light ? 0.34 : 0.44)})`);
+          halo.addColorStop(0.56, `rgba(${rgb},${alpha * (light ? 0.08 : 0.11)})`);
+          halo.addColorStop(1, `rgba(${rgb},0)`);
+          context.fillStyle = halo;
           context.beginPath();
-          context.moveTo(x, y - size);
-          context.quadraticCurveTo(x, y, x + size, y);
-          context.quadraticCurveTo(x, y, x, y + size);
-          context.quadraticCurveTo(x, y, x - size, y);
-          context.quadraticCurveTo(x, y, x, y - size);
-          context.closePath();
+          context.arc(x, y, haloRadius, 0, Math.PI * 2);
           context.fill();
+
+          if (cross) {
+            const drawSpike = (len, thickness, angle, spikeAlpha) => {
+              context.save();
+              context.translate(x, y);
+              context.rotate(angle);
+              const grad = context.createLinearGradient(-len, 0, len, 0);
+              const centerRgb = light ? '255,255,255' : '255,255,255';
+              grad.addColorStop(0, `rgba(${rgb},0)`);
+              grad.addColorStop(0.32, `rgba(${rgb},${spikeAlpha * 0.28})`);
+              grad.addColorStop(0.5, `rgba(${centerRgb},${spikeAlpha})`);
+              grad.addColorStop(0.68, `rgba(${rgb},${spikeAlpha * 0.28})`);
+              grad.addColorStop(1, `rgba(${rgb},0)`);
+              context.fillStyle = grad;
+              context.beginPath();
+              context.moveTo(-len, 0);
+              context.quadraticCurveTo(0, -thickness, len, 0);
+              context.quadraticCurveTo(0, thickness, -len, 0);
+              context.closePath();
+              context.fill();
+              context.restore();
+            };
+
+            const thin = Math.max(0.55, radius * 0.07);
+            drawSpike(radius * 2.8, thin, 0, alpha * (light ? 0.62 : 0.84));
+            drawSpike(radius * 2.2, thin * 0.92, Math.PI / 2, alpha * (light ? 0.54 : 0.74));
+            drawSpike(radius * 1.05, thin * 0.58, Math.PI / 4, alpha * (light ? 0.22 : 0.30));
+            drawSpike(radius * 1.05, thin * 0.58, -Math.PI / 4, alpha * (light ? 0.22 : 0.30));
+          }
+
+          const coreRadius = Math.max(1.1, radius * 0.22);
+          const core = context.createRadialGradient(x, y, 0, x, y, coreRadius);
+          core.addColorStop(0, `rgba(255,255,255,${Math.min(1, alpha * 1.05)})`);
+          core.addColorStop(1, 'rgba(255,255,255,0)');
+          context.fillStyle = core;
+          context.beginPath();
+          context.arc(x, y, coreRadius, 0, Math.PI * 2);
+          context.fill();
+
+          context.restore();
         };
 
         const draw = time => {
@@ -1133,16 +1178,32 @@
             context.stroke();
           }
 
-          /* Y2K 4-point Chrome Sparkles */
-          for (let i = 0; i < 19; i++) {
-            const x = w * (0.44 + ((i * 0.61803398875) % 1) * 0.53);
-            const y = h * (0.10 + ((i * 0.38196601125) % 1) * 0.78);
-            const twinkle = 0.35 + 0.65 * Math.sin(time * 1.15 + i * 2.4);
-            const size = i % 4 === 0 ? 7.5 : 4.2;
-            const starColor = light
-              ? (i % 2 === 0 ? `rgba(217,27,136,${twinkle * 0.62})` : `rgba(0,136,204,${twinkle * 0.58})`)
-              : (i % 2 === 0 ? `rgba(255,214,244,${twinkle * 0.85})` : `rgba(128,246,255,${twinkle * 0.82})`);
-            drawStar(x, y, size * (0.75 + twinkle * 0.35), starColor);
+          /* Optical chrome glints & bokeh motes anchored along the silk-wave crests */
+          const glints = [
+            { u: 0.54, layer: 0, off: -0.04, r: 9.5, cross: true,  phase: 0.4, speed: 0.58, tint: 0 },
+            { u: 0.68, layer: 1, off:  0.03, r: 12.5, cross: true, phase: 2.1, speed: 0.46, tint: 1 },
+            { u: 0.81, layer: 2, off: -0.02, r: 10.5, cross: true, phase: 4.3, speed: 0.52, tint: 2 },
+            { u: 0.90, layer: 0, off:  0.06, r: 8.5, cross: true,  phase: 1.2, speed: 0.64, tint: 0 },
+            { u: 0.74, layer: 0, off: -0.11, r: 7.5, cross: true,  phase: 3.5, speed: 0.61, tint: 1 },
+            { u: 0.48, layer: 1, off:  0.08, r: 5.5, cross: false, phase: 0.9, speed: 0.42, tint: 0 },
+            { u: 0.61, layer: 2, off: -0.09, r: 6.5, cross: false, phase: 2.8, speed: 0.38, tint: 2 },
+            { u: 0.65, layer: 0, off:  0.12, r: 4.5, cross: false, phase: 5.1, speed: 0.50, tint: 1 },
+            { u: 0.78, layer: 1, off:  0.09, r: 6.0, cross: false, phase: 1.7, speed: 0.44, tint: 0 },
+            { u: 0.86, layer: 2, off: -0.07, r: 5.0, cross: false, phase: 3.9, speed: 0.48, tint: 1 },
+            { u: 0.94, layer: 1, off: -0.03, r: 7.0, cross: false, phase: 0.2, speed: 0.36, tint: 2 }
+          ];
+          const glintTints = light
+            ? ['236,72,168', '42,172,240', '166,102,245']
+            : ['255,156,226', '130,242,255', '214,174,255'];
+          for (let i = 0; i < glints.length; i++) {
+            const g = glints[i];
+            const driftX = Math.sin(time * 0.14 + g.phase) * w * 0.012;
+            const x = w * g.u + driftX;
+            const y = waveY(x, g.layer, g.off);
+            const shimmer = Math.pow(0.5 + 0.5 * Math.sin(time * g.speed + g.phase), 2.3);
+            const alpha = g.cross ? (0.14 + shimmer * 0.72) : (0.12 + shimmer * 0.42);
+            const radius = g.r * (0.82 + shimmer * 0.28);
+            drawGlint(x, y, radius, alpha, glintTints[g.tint], light, g.cross);
           }
         };
         const resize = () => {
