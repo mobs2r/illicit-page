@@ -53,7 +53,7 @@ test('Unified Workshop keeps Original Addons and game-only Repacks overlay with 
   assert.match(html, /Takedown Policy/);
   assert.match(html, /s&amp;box Mount/);
   const embed = fs.readFileSync(path.join(__dirname, '../mmm-embed.html'), 'utf8');
-  assert.match(embed, /#\(\?:home\|platform\|worlds\|games\|credits\|mods\|repacks\|funds\|donate\|about\|contact\|crypto-\(\?:btc\|eth\|sol\|tron\|stellar\)\)/);
+  assert.match(embed, /#\(\?:home\|platform\|worlds\|games\|music\|credits\|mods\|repacks\|funds\|donate\|about\|contact\|crypto-\(\?:btc\|eth\|sol\|tron\|stellar\)\)/);
 });
 test('workshop titles wrap in full beside a top-aligned icon, with stats sharing the row bottom', () => {
   assert.match(html, /\.mod-grid > li \{ display:flex; min-width:0; \}/);
@@ -112,7 +112,12 @@ test('homepage showcases active apps, LockLink, Spawn games, and industry credit
   assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/906930\/LEAP\/"/);
   assert.doesNotMatch(html, />Credits<|Games &amp; Credits/);
   assert.match(html, /Online<\/span><span class="mod-stat">Last Updated /);
-  assert.doesNotMatch(html, /Atlantis Chat|BestBot|Vista Hearts|LimbLab|Lil Orb|Saskanuisance/i);
+  assert.match(html, /5,327 In Game<\/span><span class="mod-stat">9,178,299 Users/);
+  assert.match(html, /id="music" aria-labelledby="music-title"/);
+  assert.match(html, /href="https:\/\/soundcloud\.com\/mobs2r\/sets\/lil-orb"/);
+  assert.match(html, /href="https:\/\/soundcloud\.com\/mobs2r\/calle_summer"/);
+  assert.match(html, /id="detail-dialog"/);
+  assert.doesNotMatch(html, /Atlantis Chat|BestBot|Vista Hearts|LimbLab|Saskanuisance/i);
   assert.match(html, /class="world-symbol locklink-ghost"/);
   assert.match(html, /class="world-symbol codcity-skull"/);
   assert.match(html, /class="world-symbol gknuckle-mark"/);

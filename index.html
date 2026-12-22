@@ -298,7 +298,7 @@
     .world-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
     .world {
       display:flex; flex-direction:column; min-height:204px; padding:24px 26px; border:1px solid var(--line); border-radius:22px;
-      box-shadow:var(--glass-shadow); transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+      box-shadow:var(--glass-shadow); cursor:pointer; transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
     .world:hover { border-color:var(--line-hover); box-shadow:0 20px 44px -16px color-mix(in srgb, var(--pink) 36%, rgba(0,0,0,0.4)), inset 0 1px 0 rgba(255,255,255,0.45); }
 
@@ -403,6 +403,8 @@
     .rm-links { display:flex; flex-wrap:wrap; gap:8px; }
     .rm-pill { display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border:1px solid var(--line-strong); border-radius:999px; background:var(--chip-bg); color:var(--text); font-size:13.5px; text-decoration:none; transition:background .15s ease, border-color .15s ease; }
     .rm-pill:hover { background:var(--chip-hover); border-color:var(--line-hover); }
+    .rm-pill-primary { border-color:#ffb8e6; background:linear-gradient(180deg, #ff96d8 0%, #f048aa 55%, #c92b96 100%); color:#ffffff; text-shadow:0 1px 2px rgba(72, 6, 48, 0.5); box-shadow:0 8px 20px -6px rgba(240, 72, 170, 0.58), inset 0 1px 0 rgba(255,255,255,0.7); }
+    .rm-pill-primary:hover { background:linear-gradient(180deg, #ffa8e0 0%, #ff57b8 55%, #d632a0 100%); border-color:#ffdcf3; }
     .rm-pill-muted { opacity:.74; border-style:dashed; cursor:default; }
     .rm-pill-muted:hover { background:var(--chip-bg); border-color:var(--line-strong); }
     .rm-mount { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--chip-bg); }
@@ -423,6 +425,7 @@
     .mod-frame { overflow:hidden; border-radius:12px; background:var(--frame-bg); aspect-ratio:1; border:1px solid var(--line); }
     .mod-frame picture { display:block; height:100%; }
     .mod-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:transparent; }
+    .music-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:transparent; }
     .mod-heading { display:flex; align-items:flex-start; gap:8px; min-width:0; }
     .mod-game { width:20px; height:20px; flex:0 0 auto; margin-top:2px; border-radius:4px; }
     .mod-name { min-width:0; flex:1; font-size:17px; line-height:1.3; letter-spacing:-.02em; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:break-word; }
@@ -609,7 +612,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="Illicit Corporation home"><span class="brand-mark" aria-hidden="true">I</span><span class="brand-copy">ILLICIT <small>CORPORATION</small></span></a>
-      <nav class="site-nav" id="site-nav" aria-label="On this page"><span class="nav-indicator" aria-hidden="true"></span><a href="#worlds">Apps</a><a href="#games">Games</a><a href="#mods">Workshop</a><a href="#platform">Platform</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a></nav>
+      <nav class="site-nav" id="site-nav" aria-label="On this page"><span class="nav-indicator" aria-hidden="true"></span><a href="#worlds">Apps</a><a href="#games">Games</a><a href="#music">Music</a><a href="#mods">Workshop</a><a href="#platform">Platform</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a></nav>
       <div class="header-tools"><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button><a class="header-link" href="https://github.com/mobs2r" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.21-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.19.45.68.71 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></div>
     </div>
   </header>
@@ -623,7 +626,7 @@
     <section class="section shell" id="worlds" aria-labelledby="worlds-title">
       <header class="section-head"><h2 id="worlds-title">Apps</h2></header>
       <div class="world-grid">
-        <article class="world omerta">
+        <article class="world omerta" data-detail-id="app:omerta" tabindex="0">
           <div class="world-meta">
             <span class="badge badge-build" data-build="omerta">Build #9770223</span>
             <span class="badge">ThreeJS</span>
@@ -638,7 +641,7 @@
           </div>
         </article>
 
-        <article class="world locklink">
+        <article class="world locklink" data-detail-id="app:locklink" tabindex="0">
           <div class="world-meta">
             <span class="badge badge-build" data-build="locklink">Build #e394c97</span>
             <span class="badge">Chaster</span>
@@ -651,7 +654,7 @@
           </div>
         </article>
 
-        <article class="world codcity">
+        <article class="world codcity" data-detail-id="app:codcity" tabindex="0">
           <div class="world-meta">
             <span class="badge badge-build" data-build="codcity">Build #e0f83a3</span>
             <span class="badge">ThreeJS</span>
@@ -664,7 +667,7 @@
           </div>
         </article>
 
-        <article class="world gknuckle">
+        <article class="world gknuckle" data-detail-id="app:gknuckle" tabindex="0">
           <div class="world-meta">
             <span class="badge badge-build" data-build="gknuckle">Build #6b7e0a4</span>
             <span class="badge">Garry's Mod</span>
@@ -682,11 +685,19 @@
     <section class="section shell" id="games" aria-labelledby="games-title">
       <header class="section-head"><h2 id="games-title">Games</h2></header>
       <ul class="game-grid">
-        <li><a class="game-card" href="https://www.spawn.co/@mobs2r/midnight-eight" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/midnight-eight.jpg" width="460" height="215" alt="Midnight Eight" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.svg" width="32" height="32" alt="Spawn"><span class="mod-name">Midnight Eight</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 18, 2026</span></a></li>
-        <li><a class="game-card" href="https://www.spawn.co/@offmylawn/moving-day" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/moving-day.jpg" width="460" height="215" alt="Moving Day" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.svg" width="32" height="32" alt="Spawn"><span class="mod-name">Moving Day</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 14, 2026</span></a></li>
-        <li><a class="game-card" href="https://store.steampowered.com/app/1786950/Klaus_Veens_Treason/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/treason.jpg" width="460" height="215" alt="Klaus Veen's Treason" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">Klaus Veen's Treason</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 17, 2025</span></a></li>
-        <li><a class="game-card" href="https://xplay.gg/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/xplay.jpg" width="460" height="215" alt="XPlay" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/xplay.png" width="32" height="32" alt="XPlay"><span class="mod-name">XPlay</span></span><span class="mod-stat">2,400+ Online</span><span class="mod-stat">Last Updated Dec 2026</span></a></li>
-        <li><a class="game-card" href="https://store.steampowered.com/app/906930/LEAP/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/leap.jpg" width="460" height="215" alt="LEAP" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">LEAP</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 16, 2025</span></a></li>
+        <li><a class="game-card" data-detail-id="game:midnight-eight" href="https://www.spawn.co/@mobs2r/midnight-eight" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/midnight-eight.jpg" width="460" height="215" alt="Midnight Eight" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.png" width="32" height="32" alt="Spawn"><span class="mod-name">Midnight Eight</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 18, 2026</span></a></li>
+        <li><a class="game-card" data-detail-id="game:moving-day" href="https://www.spawn.co/@offmylawn/moving-day" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/moving-day.jpg" width="460" height="215" alt="Moving Day" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.png" width="32" height="32" alt="Spawn"><span class="mod-name">Moving Day</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 14, 2026</span></a></li>
+        <li><a class="game-card" data-detail-id="game:treason" href="https://store.steampowered.com/app/1786950/Klaus_Veens_Treason/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/treason.jpg" width="460" height="215" alt="Klaus Veen's Treason" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">Klaus Veen's Treason</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 17, 2025</span></a></li>
+        <li><a class="game-card" data-detail-id="game:xplay" href="https://xplay.gg/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/xplay.jpg" width="460" height="215" alt="XPlay" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">XPlay</span></span><span class="mod-stat">5,327 In Game</span><span class="mod-stat">9,178,299 Users</span></a></li>
+        <li><a class="game-card" data-detail-id="game:leap" href="https://store.steampowered.com/app/906930/LEAP/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/leap.jpg" width="460" height="215" alt="LEAP" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">LEAP</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 16, 2025</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section shell" id="music" aria-labelledby="music-title">
+      <header class="section-head"><h2 id="music-title">Music</h2></header>
+      <ul class="mod-grid">
+        <li><a data-detail-id="music:lil-orb" href="https://soundcloud.com/mobs2r/sets/lil-orb" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><img class="music-shot" src="./assets/music/lil-orb.jpg" width="500" height="500" alt="Lil Orb cover artwork" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/soundcloud.png" width="32" height="32" alt="SoundCloud"><span class="mod-name">Lil Orb</span></span><span class="mod-stat">2,192 Plays · 11 Tracks</span><span class="mod-stat">Last Release Dec 11, 2026</span></a></li>
+        <li><a data-detail-id="music:calle-gato" href="https://soundcloud.com/mobs2r/calle_summer" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><img class="music-shot" src="./assets/music/calle-gato.jpg" width="500" height="500" alt="Calle Gato cover artwork" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/soundcloud.png" width="32" height="32" alt="SoundCloud"><span class="mod-name">Calle Gato</span></span><span class="mod-stat">1,201 Plays · 1 Track</span><span class="mod-stat">Last Release Dec 11, 2026</span></a></li>
       </ul>
     </section>
 
@@ -825,9 +836,30 @@
         <a class="illicit-mark" href="#home">ILLICIT<small>CORPORATION</small></a>
         <span class="illicit-legal">Illicit Interactive Corporation</span>
       </div>
-      <nav class="illicit-links" aria-label="Illicit Corporation"><a href="#worlds">Apps</a><a href="#games">Games</a><a href="#mods">Workshop</a><a href="#platform">Platform</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav class="illicit-links" aria-label="Illicit Corporation"><a href="#worlds">Apps</a><a href="#games">Games</a><a href="#music">Music</a><a href="#mods">Workshop</a><a href="#platform">Platform</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     </div>
   </footer>
+
+  <dialog class="repack-modal" id="detail-dialog" aria-labelledby="detail-dialog-title">
+    <div class="rm-head">
+      <div class="rm-title-wrap">
+        <div class="world-meta" id="dd-badges"></div>
+        <h2 id="detail-dialog-title"></h2>
+        <span class="rm-credits" id="dd-subtitle"></span>
+      </div>
+      <button type="button" class="rm-close" id="detail-close" aria-label="Close capsule">×</button>
+    </div>
+    <div class="rm-banner" id="dd-banner-wrap"><img id="dd-image" src="./assets/games/xplay.jpg" width="460" height="215" alt=""></div>
+    <p class="rm-desc" id="dd-desc"></p>
+    <div class="rm-block">
+      <h3 class="rm-label">Details</h3>
+      <div class="rm-links" id="dd-meta"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">Links</h3>
+      <div class="rm-links" id="dd-links"></div>
+    </div>
+  </dialog>
 
   <dialog class="repack-modal" id="repack-dialog" aria-labelledby="repack-dialog-title">
     <div class="rm-head">
@@ -869,6 +901,208 @@
         window.addEventListener(type, () => { userNavigated = true; }, { once: true, passive: true });
       }
       const donationsReady = mountDonations(document.querySelector('#donate'));
+
+      const detailCatalog = {
+        'app:omerta': {
+          title: 'Omerta Chat',
+          badges: ['Build #9770223', 'ThreeJS'],
+          subtitle: 'One coin, many worlds...',
+          image: null,
+          desc: 'Persistent Three.js social space, arcade, and shared account/coin layer powering Illicit worlds—plus Slavic regional frontends at Вандамбаш and Вандамебаш.',
+          meta: ['Three.js', 'Illicit API', 'Shared Auth & Economy', 'Regional Frontends'],
+          links: [
+            { label: 'Open omerta.chat', href: 'https://omerta.chat/', primary: true },
+            { label: 'Вандамбаш', href: 'https://vandambash.com/' },
+            { label: 'Вандамебаш', href: 'https://vandamebash.com/' }
+          ]
+        },
+        'app:locklink': {
+          title: 'LockLink',
+          badges: ['Build #e394c97', 'Chaster'],
+          subtitle: 'One lock, every game.',
+          image: null,
+          desc: 'Chaster extension and optional telemetry companion bridging real-time in-game events and lock rules across Counter-Strike 2 and supported titles.',
+          meta: ['Chaster Extension', 'CS2 Telemetry', 'Optional Companion'],
+          links: [
+            { label: 'Open chaster.app', href: 'https://chaster.app/', primary: true }
+          ]
+        },
+        'app:codcity': {
+          title: 'Cod City',
+          badges: ['Build #e0f83a3', 'ThreeJS'],
+          subtitle: 'Call it what you want...',
+          image: null,
+          desc: 'Browser-native Three.js first-person shooter and arcade sandbox built for instant zero-install play with shared Illicit backpack and coin support.',
+          meta: ['Three.js', 'WebGL FPS', 'Zero Install'],
+          links: [
+            { label: 'Play cod.city', href: 'https://www.cod.city/', primary: true },
+            { label: 'GitHub', href: 'https://github.com/mobs2r/cod.city' }
+          ]
+        },
+        'app:gknuckle': {
+          title: 'gKnuckle',
+          badges: ['Build #6b7e0a4', "Garry's Mod"],
+          subtitle: 'A mix of old & new...',
+          image: null,
+          desc: "Climbing and grip-based movement gamemode for Garry's Mod inspired by White Knuckle—featuring vertical courses, arenas, CrabCoin economy, and Steam-verified content delivery.",
+          meta: ['play.gk.style:26147', 'Workshop #3479529954', 'Source / GLua'],
+          links: [
+            { label: 'Open gk.style', href: 'https://www.gk.style/', primary: true },
+            { label: 'Steam Workshop', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3479529954' },
+            { label: 'GitHub', href: 'https://github.com/mobs2r/gknuckle' }
+          ]
+        },
+        'game:midnight-eight': {
+          title: 'Midnight Eight',
+          badges: ['Spawn.co', '1 Online'],
+          subtitle: 'Last Updated Dec 18, 2026',
+          image: './assets/games/midnight-eight.jpg',
+          desc: "Sal wants his $9,000 back. You've got 42 nights and a pool cue. Walk the snowy streets of Port Bell, ride the subway and hustle 21 rivals until all seven lounges bar you. Or take on the daily puzzle…",
+          meta: ['Spawn.co', 'Noir Pool RPG', '351 Versions'],
+          links: [
+            { label: 'Play on Spawn', href: 'https://www.spawn.co/@mobs2r/midnight-eight', primary: true }
+          ]
+        },
+        'game:moving-day': {
+          title: 'Moving Day',
+          badges: ['Spawn.co', '1 Online'],
+          subtitle: 'Last Updated Dec 14, 2026',
+          image: './assets/games/moving-day.jpg',
+          desc: 'Race a 180 kg piano down six flights of theater stairs. Grab a friend, dodge the robber and try to deliver more than just the keys. Fastest delivery wins.',
+          meta: ['Spawn.co', 'Co-op Physics Race', '929 Versions'],
+          links: [
+            { label: 'Play on Spawn', href: 'https://www.spawn.co/@offmylawn/moving-day', primary: true }
+          ]
+        },
+        'game:treason': {
+          title: "Klaus Veen's Treason",
+          badges: ['Steam', '0 Online'],
+          subtitle: 'Tomorrow Software · Klaus Veen · Last Updated Dec 17, 2025',
+          image: './assets/games/treason.jpg',
+          desc: 'Treason is a 3-16 player party shooter of teamwork and betrayal, set among Italian mobsters. Use proximity voice chat, unique abilities/gadgets, and strategy to prove your innocence or deceive others.',
+          meta: ['Steam AppID 1786950', 'Released Jan 31, 2023', 'Free To Play', 'Action · Strategy'],
+          links: [
+            { label: 'View on Steam', href: 'https://store.steampowered.com/app/1786950/Klaus_Veens_Treason/', primary: true }
+          ]
+        },
+        'game:xplay': {
+          title: 'XPlay',
+          badges: ['Steam · CS2', '5,327 In Game'],
+          subtitle: '9,178,299 Users · Ex Corp',
+          image: './assets/games/xplay.jpg',
+          desc: 'Counter-Strike 2 training and community server platform with 16 game modes—including Deathmatch, Retake, 5x5, Duels, Surf, KZ, and Battle Royale—with global low-ping servers, skinchanger, and challenges.',
+          meta: ['Counter-Strike 2', '16 Game Modes', '5,327 In Game', '9,178,299 Users'],
+          links: [
+            { label: 'Open xplay.gg', href: 'https://xplay.gg/', primary: true }
+          ]
+        },
+        'game:leap': {
+          title: 'LEAP',
+          badges: ['Steam', '0 Online'],
+          subtitle: 'Blue Isle Studios · Last Updated Dec 16, 2025',
+          image: './assets/games/leap.jpg',
+          desc: 'LEAP is a fast-paced, multiplayer first-person shooter featuring epic large scale battles, each with players armed to the teeth. Fight for either the United Earth Defense Coalition (UEDC) or the rebel Exo-Terrans - whoever pays the most, wins your trigger finger and excessive arsenal.',
+          meta: ['Steam AppID 906930', 'Released Mar 1, 2023', 'Multiplayer FPS'],
+          links: [
+            { label: 'View on Steam', href: 'https://store.steampowered.com/app/906930/LEAP/', primary: true }
+          ]
+        },
+        'music:lil-orb': {
+          title: 'Lil Orb',
+          badges: ['SoundCloud', '2,192 Plays'],
+          subtitle: '11 Tracks · 32 Likes · Last Release Dec 11, 2026',
+          image: './assets/music/lil-orb.jpg',
+          desc: 'Y2K / Vista-era ringtone rap and late-night club project on SoundCloud—featuring 404 (Not Found), Aero Glass Grillz, Webcam Shawty, Copacabana Connect (ft. Calle Gato), Spawn Anthem, and more.',
+          meta: ['Hip-hop & Rap', 'Latest: Webcam Shawty', 'Top: 404 (Not Found) · 593 Plays', '11 Tracks'],
+          links: [
+            { label: 'Listen on SoundCloud', href: 'https://soundcloud.com/mobs2r/sets/lil-orb', primary: true },
+            { label: 'Latest: Webcam Shawty', href: 'https://soundcloud.com/mobs2r/lilorb_camgirl' }
+          ]
+        },
+        'music:calle-gato': {
+          title: 'Calle Gato',
+          badges: ['SoundCloud', '1,201 Plays'],
+          subtitle: '1 Solo Track + 1 Feature · Last Release Dec 11, 2026',
+          image: './assets/music/calle-gato.jpg',
+          desc: 'Reggaeton and summer club project on SoundCloud, debuting with Reggaeton Summer (1,201 plays) plus a guest feature on Lil Orb’s Copacabana Connect (190 plays).',
+          meta: ['Reggaeton', 'Latest: Reggaeton Summer', '1,391 Plays incl. Features'],
+          links: [
+            { label: 'Play Reggaeton Summer', href: 'https://soundcloud.com/mobs2r/calle_summer', primary: true },
+            { label: 'Copacabana Connect (ft. Calle Gato)', href: 'https://soundcloud.com/mobs2r/lilorb_cabana' }
+          ]
+        }
+      };
+
+      const detailDialog = document.getElementById('detail-dialog');
+      const detailClose = document.getElementById('detail-close');
+      let lastDetailTrigger = null;
+      const openDetailCapsule = (id, trigger) => {
+        const item = detailCatalog[id];
+        if (!item || !detailDialog) return;
+        lastDetailTrigger = trigger || null;
+        const badgesBox = document.getElementById('dd-badges');
+        badgesBox.replaceChildren();
+        for (const text of item.badges) {
+          const span = document.createElement('span');
+          span.className = text.startsWith('Build #') ? 'badge badge-build' : 'badge';
+          span.textContent = text;
+          badgesBox.append(span);
+        }
+        document.getElementById('detail-dialog-title').textContent = item.title;
+        document.getElementById('dd-subtitle').textContent = item.subtitle;
+        const bannerWrap = document.getElementById('dd-banner-wrap');
+        const img = document.getElementById('dd-image');
+        if (item.image) {
+          img.src = item.image;
+          img.alt = item.title;
+          bannerWrap.hidden = false;
+        } else {
+          bannerWrap.hidden = true;
+        }
+        document.getElementById('dd-desc').textContent = item.desc;
+        const metaBox = document.getElementById('dd-meta');
+        metaBox.replaceChildren();
+        for (const label of item.meta) {
+          const chip = document.createElement('span');
+          chip.className = 'badge';
+          chip.textContent = label;
+          metaBox.append(chip);
+        }
+        const linksBox = document.getElementById('dd-links');
+        linksBox.replaceChildren();
+        for (const link of item.links) {
+          const a = document.createElement('a');
+          a.className = link.primary ? 'rm-pill rm-pill-primary' : 'rm-pill';
+          a.href = link.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = `${link.label} ↗`;
+          linksBox.append(a);
+        }
+        if (typeof detailDialog.showModal === 'function') detailDialog.showModal();
+      };
+      if (detailDialog && detailClose) {
+        for (const card of document.querySelectorAll('[data-detail-id]')) {
+          card.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            if (card.tagName === 'ARTICLE' && event.target.closest('a')) return;
+            event.preventDefault();
+            openDetailCapsule(card.dataset.detailId, card);
+          });
+          if (card.tagName === 'ARTICLE') {
+            card.addEventListener('keydown', event => {
+              if (event.target !== card) return;
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openDetailCapsule(card.dataset.detailId, card);
+              }
+            });
+          }
+        }
+        detailClose.addEventListener('click', () => detailDialog.close());
+        detailDialog.addEventListener('click', event => { if (event.target === detailDialog) detailDialog.close(); });
+        detailDialog.addEventListener('close', () => lastDetailTrigger?.focus());
+      }
 
       const repackCatalog = {
         'white-knuckle': {
