@@ -118,6 +118,8 @@ test('homepage showcases active apps, LockLink 18+, Spawn games, and industry cr
   assert.match(html, /href="https:\/\/xplay\.gg\/"/);
   assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/906930\/LEAP\/"/);
   assert.doesNotMatch(html, /Atlantis Chat|BestBot|Vista Hearts|LimbLab|Lil Orb/i);
+  assert.match(html, /class="world-symbol locklink-ghost"/);
+  assert.match(html, /class="world-symbol saskanuisance-bridge"/);
   assert.match(html, /class="world-symbol codcity-skull"/);
   assert.match(html, /class="world-symbol gknuckle-mark"/);
   assert.match(html, /Build #e0f83a3/);
