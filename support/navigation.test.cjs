@@ -97,9 +97,10 @@ test('sun and moon use centered SVG boxes instead of font-dependent glyphs', () 
   assert.match(html, /data-theme="light"\] \.theme-toggle \.theme-moon \{ display:block/);
   assert.doesNotMatch(html, /themeToggle.textContent|☀|☾/);
 });
-test('homepage showcases active apps, LockLink 18+, Spawn games, and industry credits', () => {
+test('homepage showcases active apps, LockLink, Spawn games, and industry credits', () => {
   for (const [href, name, moniker] of [
     ['https://omerta.chat/', 'Omerta Chat', 'One coin, many worlds...'],
+    ['https://chaster.app/', 'LockLink', 'One lock, every game.'],
     ['https://www.cod.city/', 'Cod City', 'Call it what you want...'],
     ['https://www.gk.style/', 'gKnuckle', 'A mix of old &amp; new...']
   ]) {
@@ -108,9 +109,9 @@ test('homepage showcases active apps, LockLink 18+, Spawn games, and industry cr
   }
   assert.match(html, /href="https:\/\/vandambash\.com\/"/);
   assert.match(html, /href="https:\/\/vandamebash\.com\/"/);
-  assert.match(html, /<h3>LockLink<\/h3>\s*<p>One lock, every game\.<\/p>/);
-  assert.match(html, /class="badge badge-adult">18\+</);
-  assert.match(html, /id="locklink-dialog"/);
+  assert.match(html, /data-build="locklink">Build #e394c97</);
+  assert.match(html, />Chaster</);
+  assert.match(html, />ThreeJS</);
   assert.match(html, /href="https:\/\/www\.spawn\.co\/@mobs2r\/midnight-eight"/);
   assert.match(html, /href="https:\/\/www\.spawn\.co\/@offmylawn\/moving-day"/);
   assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/1786950\/Klaus_Veens_Treason\/"/);

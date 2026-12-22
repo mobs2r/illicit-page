@@ -316,7 +316,6 @@
     .world-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; max-width:calc(100% - 126px); }
     .badge { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--chip-bg); color:var(--copy); font-family:var(--mono); font-size:11px; letter-spacing:.05em; }
     .badge-build { color:var(--gold); border-color:color-mix(in srgb, var(--gold) 44%, var(--line)); }
-    .badge-adult { color:#fff; border-color:#ff9fe0; background:linear-gradient(180deg, #ff70c8, #b82594); font-weight:600; box-shadow:0 3px 10px -2px rgba(235, 62, 174, 0.55); }
 
     /* Matching Iconic Vector Silhouette Sigils (Lightning, Ghost, Skull, g, Bridge) */
     .world > .world-sigil {
@@ -526,32 +525,6 @@
     .illicit-footer .illicit-links a { padding:4px 0; color:var(--muted); }
     .illicit-footer .illicit-links a:hover, .illicit-footer .illicit-links a:focus-visible { color:var(--pink); text-decoration:underline; text-underline-offset:4px; }
 
-    /* LockLink 18+ Modal */
-    .product-modal {
-      width:min(640px, calc(100% - 32px)); max-height:calc(100dvh - 40px); padding:26px;
-      border:1.5px solid var(--line-strong); border-radius:24px;
-      background:var(--surface); color:var(--text);
-      box-shadow:0 30px 90px rgba(0, 0, 0, 0.6), 0 0 42px -12px color-mix(in srgb, var(--pink) 50%, transparent);
-      overscroll-behavior:contain;
-    }
-    .product-modal::backdrop { background:rgba(12, 4, 22, 0.72); backdrop-filter:blur(10px); }
-    :root[data-theme="light"] .product-modal::backdrop { background:rgba(70, 18, 62, 0.34); }
-    .modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; }
-    .modal-brand { display:flex; align-items:center; gap:14px; }
-    .modal-brand img { width:46px; height:46px; border-radius:14px; flex:0 0 auto; }
-    .modal-brand h2 { margin:0; font-size:28px; font-weight:400; letter-spacing:-.025em; }
-    .modal-brand p { margin:2px 0 0; color:var(--pink); font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
-    .modal-close { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line-strong); border-radius:999px; background:var(--chip-bg); color:var(--text); font-size:22px; line-height:1; cursor:pointer; }
-    .modal-close:hover { border-color:var(--line-hover); background:var(--chip-hover); }
-    .modal-copy { margin:0 0 16px; color:var(--copy); font-size:15px; line-height:1.5; }
-    .modal-table { width:100%; border-collapse:collapse; margin:0 0 16px; border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:14px; }
-    .modal-table th, .modal-table td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); }
-    .modal-table th { background:var(--chip-bg); color:var(--pink); font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.08em; text-transform:uppercase; }
-    .modal-table tr:last-child td { border-bottom:0; }
-    .modal-pills { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 20px; padding:0; list-style:none; }
-    .modal-pills li { padding:5px 11px; border:1px solid var(--line); border-radius:999px; background:var(--chip-bg); color:var(--copy); font-size:12.5px; }
-    .modal-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-
     @media (min-width:901px) { .cost-chart { position:sticky; top:calc(var(--section-offset, 90px) + 20px); } }
     @media (max-width:1024px) {
       .product-grid, .credit-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -591,7 +564,6 @@
       .game-art { width:100%; max-width:200px; }
       .illicit-footer { align-items:flex-start; flex-direction:column; padding:16px; }
       .illicit-footer .illicit-links { justify-content:flex-start; }
-      .product-modal { padding:20px; }
     }
     @media (prefers-reduced-motion:reduce) {
       html { scroll-behavior:auto; }
@@ -642,22 +614,21 @@
 
         <article class="world locklink">
           <div class="world-meta">
-            <span class="badge badge-adult">18+</span>
-            <span class="badge">Companion</span>
+            <span class="badge badge-build" data-build="locklink">Build #e394c97</span>
+            <span class="badge">Chaster</span>
           </div>
           <span class="world-sigil" aria-hidden="true"><svg class="world-symbol locklink-ghost" viewBox="0 0 64 64" focusable="false"><path fill-rule="evenodd" d="M32 8C19.6 8 10.5 17.4 10.5 30v23.2c0 1.6 1.8 2.5 3.1 1.5l5.7-4.6 5.9 4.7c1 .8 2.4.8 3.4 0L32 51.8l3.4 3c1 .8 2.4.8 3.4 0l5.9-4.7 5.7 4.6c1.3 1 3.1.1 3.1-1.5V30C53.5 17.4 44.4 8 32 8Zm-7.5 17.5a4.2 4.8 0 1 0 0 9.6 4.2 4.8 0 1 0 0-9.6Zm15 0a4.2 4.8 0 1 0 0 9.6 4.2 4.8 0 1 0 0-9.6Z"/></svg></span>
           <h3>LockLink</h3>
           <p>One lock, every game.</p>
           <div class="world-links">
-            <button type="button" class="world-cta" id="locklink-open">Specs &amp; Safety</button>
-            <a class="world-sublink" href="https://omerta.chat/" target="_blank" rel="noopener noreferrer">Omerta ↗</a>
+            <a class="world-cta" href="https://chaster.app/" target="_blank" rel="noopener noreferrer">chaster.app <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <article class="world codcity">
           <div class="world-meta">
             <span class="badge badge-build" data-build="codcity">Build #e0f83a3</span>
-            <span class="badge">Web FPS</span>
+            <span class="badge">ThreeJS</span>
           </div>
           <span class="world-sigil" aria-hidden="true"><svg class="world-symbol codcity-skull" viewBox="-0.46 -0.46 0.92 0.92" focusable="false"><path fill-rule="evenodd" d="M0-.46C.27-.46.42-.28.42-.06C.42.08.36.16.28.2V.36C.28.42.24.46.18.46H-.18C-.24.46-.28.42-.28.36V.2C-.36.16-.42.08-.42-.06C-.42-.28-.27-.46 0-.46ZM-.2-.12A.1.11 0 1 0-.2.1.1.11 0 1 0-.2-.12ZM.2-.12A.1.11 0 1 1 .2.1.1.11 0 1 1 .2-.12ZM0 .1-.06.22H.06Z"/></svg></span>
           <h3>Cod City</h3>
@@ -888,40 +859,6 @@
     </div>
   </footer>
 
-  <dialog class="product-modal" id="locklink-dialog" aria-labelledby="locklink-dialog-title">
-    <div class="modal-head">
-      <div class="modal-brand">
-        <img src="./assets/icons/locklink.svg" width="46" height="46" alt="">
-        <div>
-          <h2 id="locklink-dialog-title">LockLink</h2>
-          <p>18+ Companion · Illicit Corporation</p>
-        </div>
-      </div>
-      <button type="button" class="modal-close" id="locklink-close" aria-label="Close LockLink overview">×</button>
-    </div>
-    <p class="modal-copy">Opt-in multi-game Chaster companion via <strong>Sign in with Omerta</strong>. Documented telemetry only—no cheats, injection, or hooks.</p>
-    <table class="modal-table">
-      <thead><tr><th>Game</th><th>Source</th><th>Mode</th></tr></thead>
-      <tbody>
-        <tr><td>Counter-Strike 2</td><td>Valve GSI</td><td>Live</td></tr>
-        <tr><td>Dota 2</td><td>Valve GSI</td><td>Live</td></tr>
-        <tr><td>Team Fortress 2</td><td>Steam Web API</td><td>Syncing</td></tr>
-        <tr><td>PUBG: BATTLEGROUNDS</td><td>Official PUBG API</td><td>Syncing</td></tr>
-        <tr><td>Destiny 2</td><td>Official Bungie API</td><td>Syncing</td></tr>
-      </tbody>
-    </table>
-    <ul class="modal-pills">
-      <li>No memory injection</li>
-      <li>OBS capture exclusion</li>
-      <li>Alt+Shift+L stop</li>
-      <li>Win · Linux · macOS · Android</li>
-    </ul>
-    <div class="modal-actions">
-      <a class="action action-primary" href="https://omerta.chat/" target="_blank" rel="noopener noreferrer">Omerta <span aria-hidden="true">↗</span></a>
-      <a class="action" href="mailto:biz@illicit.page">Contact</a>
-    </div>
-  </dialog>
-
   <script type="module">
     import { currencyOptions, formatMoney } from './assets/scale-pricing.mjs?v=major-currencies-3';
     import { groupAnnualCosts } from './assets/scale-groups.mjs?v=1';
@@ -933,20 +870,6 @@
         window.addEventListener(type, () => { userNavigated = true; }, { once: true, passive: true });
       }
       const donationsReady = mountDonations(document.querySelector('#donate'));
-
-      const locklinkDialog = document.getElementById('locklink-dialog');
-      const locklinkOpen = document.getElementById('locklink-open');
-      const locklinkClose = document.getElementById('locklink-close');
-      if (locklinkDialog && locklinkOpen && locklinkClose) {
-        locklinkOpen.addEventListener('click', () => {
-          if (typeof locklinkDialog.showModal === 'function') locklinkDialog.showModal();
-        });
-        locklinkClose.addEventListener('click', () => locklinkDialog.close());
-        locklinkDialog.addEventListener('click', event => {
-          if (event.target === locklinkDialog) locklinkDialog.close();
-        });
-        locklinkDialog.addEventListener('close', () => locklinkOpen.focus());
-      }
 
       const themeToggle = document.getElementById('theme-toggle');
       let renderFundsRef = () => {};
@@ -1575,7 +1498,7 @@
               pendingReload = currentUrl.href;
             }
           }
-          for (const scope of ['omerta', 'codcity', 'gknuckle']) {
+          for (const scope of ['omerta', 'locklink', 'codcity', 'gknuckle']) {
             const commit = String(builds?.[scope] || '');
             if (!/^[a-f0-9]{7,40}$/i.test(commit)) continue;
             for (const label of document.querySelectorAll(`[data-build="${scope}"]`)) {
