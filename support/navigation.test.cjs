@@ -19,23 +19,25 @@ test('Apps replaces the public Worlds label without breaking existing section li
   assert.match(html, /id="worlds" aria-labelledby="worlds-title"/);
   assert.doesNotMatch(html, />Worlds<|Many worlds\./);
 });
-test('Repacks sits between Mods and Scale in both navs, the page, and the embed hash allowlist', () => {
+test('Unified Workshop keeps Original Addons and Repacks in order and updates embed hash allowlist', () => {
   const header = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
   const footer = html.match(/<nav class="illicit-links"[\s\S]*?<\/nav>/)[0];
   for (const nav of [header, footer]) {
-    const mods = nav.indexOf('href="#mods">Mods');
-    const repacks = nav.indexOf('href="#repacks">Repacks');
+    const apps = nav.indexOf('href="#worlds">Apps');
+    const games = nav.indexOf('href="#games">Games');
+    const workshop = nav.indexOf('href="#mods">Workshop');
+    const platform = nav.indexOf('href="#platform">Platform');
     const scale = nav.indexOf('href="#funds">Scale');
-    assert.ok(mods !== -1 && repacks !== -1 && scale !== -1, nav.slice(0, 80));
-    assert.ok(mods < repacks && repacks < scale);
+    assert.ok(apps !== -1 && games !== -1 && workshop !== -1 && platform !== -1 && scale !== -1, nav.slice(0, 120));
+    assert.ok(apps < games && games < workshop && workshop < platform && platform < scale);
   }
   const modsSection = html.indexOf('id="mods"');
   const repacksSection = html.indexOf('id="repacks" aria-labelledby="repacks-title"');
-  const fundsSection = html.indexOf('id="funds"');
-  assert.ok(modsSection < repacksSection && repacksSection < fundsSection);
-  const section = html.slice(repacksSection, fundsSection);
+  const platformSection = html.indexOf('id="platform"');
+  assert.ok(modsSection < repacksSection && repacksSection < platformSection);
+  const section = html.slice(repacksSection, platformSection);
   assert.match(section, /id="repacks-title">Repacks</);
-  assert.match(section, /class="mod-grid"/);
+  assert.match(section, /class="mod-grid mod-grid-4"/);
   const cards = [
     ['3817814674', 'White Knuckle Prop Pack', '60 Active Subscribers', 'Last Updated Oct 13, 2026', 'white-knuckle-prop-pack.webp', 'white-knuckle-prop-pack.jpg'],
     ['3832775332', 'Hood Warfare Character Pack', '19 Active Subscribers', 'Last Updated Nov 9, 2026', 'hood-warfare-character-pack.webp', 'hood-warfare-character-pack.jpg'],
@@ -58,7 +60,7 @@ test('Repacks sits between Mods and Scale in both navs, the page, and the embed 
     assert.ok(fs.existsSync(path.join(__dirname, '../assets/mods', original)));
   }
   const embed = fs.readFileSync(path.join(__dirname, '../mmm-embed.html'), 'utf8');
-  assert.match(embed, /#\(\?:home\|platform\|worlds\|mods\|repacks\|funds\|donate\|about\|contact\|crypto-\(\?:btc\|eth\|sol\|tron\|stellar\)\)/);
+  assert.match(embed, /#\(\?:home\|platform\|worlds\|games\|credits\|mods\|repacks\|funds\|donate\|about\|contact\|crypto-\(\?:btc\|eth\|sol\|tron\|stellar\)\)/);
 });
 test('workshop titles wrap in full beside a top-aligned icon, with stats sharing the row bottom', () => {
   assert.match(html, /\.mod-grid > li \{ display:flex; min-width:0; \}/);
@@ -95,18 +97,32 @@ test('sun and moon use centered SVG boxes instead of font-dependent glyphs', () 
   assert.match(html, /data-theme="light"\] \.theme-toggle \.theme-moon \{ display:block/);
   assert.doesNotMatch(html, /themeToggle.textContent|☀|☾/);
 });
-test('homepage links every current world with its own mark and concise moniker', () => {
+test('homepage showcases active apps, LockLink 18+, Spawn games, and industry credits', () => {
   for (const [href, name, moniker] of [
+    ['https://omerta.chat/', 'Omerta Chat', 'One coin, many worlds...'],
     ['https://www.cod.city/', 'Cod City', 'Call it what you want...'],
-    ['https://www.gk.style/', 'gKnuckle', 'A mix of old &amp; new...']
+    ['https://www.gk.style/', 'gKnuckle', 'A mix of old &amp; new...'],
+    ['https://github.com/mobs2r/saskanuisance', 'Saskanuisance', 'YXE Field Guide']
   ]) {
-    assert.match(html, new RegExp(`href="${href.replaceAll('.', '\\.')}`));
-    assert.match(html, new RegExp(`<h3>${name}</h3><p>${moniker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+    assert.match(html, new RegExp(`href="${href.replaceAll('.', '\\.')}"`));
+    assert.match(html, new RegExp(`<h3>${name}</h3>\\s*<p>${moniker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
   }
+  assert.match(html, /href="https:\/\/vandambash\.com\/"/);
+  assert.match(html, /href="https:\/\/vandamebash\.com\/"/);
+  assert.match(html, /<h3>LockLink<\/h3>/);
+  assert.match(html, /class="badge badge-adult">18\+</);
+  assert.match(html, /id="locklink-dialog"/);
+  assert.match(html, /href="https:\/\/www\.spawn\.co\/@mobs2r\/midnight-eight"/);
+  assert.match(html, /href="https:\/\/www\.spawn\.co\/@offmylawn\/moving-day"/);
+  assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/1786950\/Klaus_Veens_Treason\/"/);
+  assert.match(html, /href="https:\/\/xplay\.gg\/"/);
+  assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/906930\/LEAP\/"/);
+  assert.doesNotMatch(html, /Atlantis Chat|BestBot|Vista Hearts|LimbLab|Lil Orb/i);
   assert.match(html, /class="world-symbol codcity-skull"/);
   assert.match(html, /class="world-symbol gknuckle-mark"/);
   assert.match(html, /Build #e0f83a3/);
   assert.match(html, /Build #6b7e0a4/);
+  assert.doesNotMatch(html, /--omerta-mark:\s*#39ff14/i);
 });
 
 test('the mmm.page embed lives at the repository root and frames the published site', () => {
