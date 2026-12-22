@@ -314,7 +314,7 @@
     :root[data-theme="light"] .world.gknuckle { background:radial-gradient(circle at 86% 48%, rgba(255, 152, 48, 0.22), transparent 44%), linear-gradient(118deg, #fff6eb, #ffffff); }
 
     .world-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; max-width:calc(100% - 126px); }
-    .badge { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--chip-bg); color:var(--copy); font-family:var(--mono); font-size:11px; letter-spacing:.05em; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--chip-bg); color:var(--copy); font-family:var(--mono); font-size:11px; letter-spacing:.05em; white-space:nowrap; }
     .badge-build { color:var(--gold); border-color:color-mix(in srgb, var(--gold) 44%, var(--line)); }
 
     /* Matching Iconic Vector Silhouette Sigils (Lightning, Ghost, Skull, g, Bridge) */
@@ -390,7 +390,8 @@
     .repack-modal::backdrop { background:rgba(12, 4, 22, 0.76); backdrop-filter:blur(10px); }
     :root[data-theme="light"] .repack-modal::backdrop { background:rgba(70, 18, 62, 0.36); }
     .rm-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; }
-    .rm-title-wrap { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .rm-title-wrap { display:flex; flex:1; flex-direction:column; gap:6px; min-width:0; }
+    .rm-title-wrap .world-meta { max-width:none; }
     .rm-title-wrap h2 { margin:0; font-size:28px; font-weight:400; letter-spacing:-.03em; line-height:1.1; }
     .rm-credits { color:var(--muted); font-size:13.5px; }
     .rm-close { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border:1px solid var(--line-strong); border-radius:999px; background:var(--chip-bg); color:var(--text); font-size:22px; line-height:1; cursor:pointer; }
@@ -593,6 +594,7 @@
       .illicit-footer { align-items:flex-start; flex-direction:column; padding:16px; }
       .illicit-footer .illicit-links { justify-content:flex-start; }
       .repack-modal { padding:20px; }
+      .rm-links .badge { white-space:normal; }
     }
     @media (prefers-reduced-motion:reduce) {
       html { scroll-behavior:auto; }
