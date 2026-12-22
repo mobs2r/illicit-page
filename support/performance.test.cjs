@@ -16,9 +16,9 @@ test('Questrial is self-hosted, preloaded and licensed; no render-blocking font 
   assert.match(fs.readFileSync(path.join(root, 'assets/fonts/OFL.txt'), 'utf8'), /SIL Open Font License/);
 });
 
-test('every Workshop preview offers a smaller WebP with the original as fallback', () => {
+test('every Workshop mod preview offers a smaller WebP with the original as fallback', () => {
   const shots = [...html.matchAll(/<picture><source srcset="([^"]+\.webp)" type="image\/webp"><img class="mod-shot" src="([^"]+)"[^>]*loading="lazy"[^>]*><\/picture>/g)];
-  assert.equal(shots.length, 7);
+  assert.equal(shots.length, 3);
   for (const [, webp, original] of shots) {
     assert.ok(fs.statSync(local(webp)).size < fs.statSync(local(original)).size, webp);
   }

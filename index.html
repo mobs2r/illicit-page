@@ -171,17 +171,17 @@
     .skip:focus { top:12px; }
 
     /* Shared Chrome-Gel Surfaces */
-    .site-header, .product, .mod-grid a, .cost-list, .cost-total, .action, .currency-switch, .header-link, .theme-toggle, .nav-toggle, .illicit-footer, .game-card, .credit-card {
+    .site-header, .product, .mod-grid a, .cost-list, .cost-total, .action, .currency-switch, .header-link, .theme-toggle, .nav-toggle, .illicit-footer, .game-card, .repack-card {
       background:var(--glass-strong);
       border:1px solid var(--line);
       box-shadow:var(--glass-shadow);
     }
     @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
-      .site-header, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart, .action, .currency-switch, .header-link, .theme-toggle, .nav-toggle, .site-nav, .illicit-footer, .world, .game-card, .credit-card {
+      .site-header, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart, .action, .currency-switch, .header-link, .theme-toggle, .nav-toggle, .site-nav, .illicit-footer, .world, .game-card, .repack-card {
         -webkit-backdrop-filter:blur(18px) saturate(1.75);
         backdrop-filter:blur(18px) saturate(1.75);
       }
-      .site-header, .site-nav, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart, .game-card, .credit-card { background:var(--glass); }
+      .site-header, .site-nav, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart, .game-card, .repack-card { background:var(--glass); }
     }
 
     /* Header & Glossy Capsule Navigation */
@@ -278,18 +278,18 @@
     .sub-heading:first-of-type { margin-top:0; }
 
     /* Gloss Sheen & 3D Tilt on Cards */
-    .product, .world, .mod-grid a, .game-card, .credit-card { position:relative; overflow:hidden; }
-    .product::before, .world::before, .mod-grid a::before, .game-card::before, .credit-card::before {
+    .product, .world, .mod-grid a, .game-card, .repack-card { position:relative; overflow:hidden; }
+    .product::before, .world::before, .mod-grid a::before, .game-card::before, .repack-card::before {
       content:""; position:absolute; z-index:0; inset:0; border-radius:inherit; pointer-events:none;
       background:var(--glass-sheen);
     }
-    .product > *, .world > *, .mod-grid a > *, .game-card > *, .credit-card > * { position:relative; z-index:2; }
-    .product::after, .world::after, .mod-grid a::after, .game-card::after, .credit-card::after {
+    .product > *, .world > *, .mod-grid a > *, .game-card > *, .repack-card > * { position:relative; z-index:2; }
+    .product::after, .world::after, .mod-grid a::after, .game-card::after, .repack-card::after {
       content:""; position:absolute; z-index:1; top:-20%; bottom:-20%; left:-40%; width:34%; pointer-events:none;
       background:linear-gradient(90deg, transparent, rgba(255, 224, 248, 0.34), transparent);
       transform:translateX(-160%) rotate(14deg); transition:transform .72s ease;
     }
-    .product:hover::after, .world:hover::after, .mod-grid a:hover::after, .game-card:hover::after, .credit-card:hover::after { transform:translateX(440%) rotate(14deg); }
+    .product:hover::after, .world:hover::after, .mod-grid a:hover::after, .game-card:hover::after, .repack-card:hover::after { transform:translateX(440%) rotate(14deg); }
     .tilt { transform:perspective(960px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition:transform .4s cubic-bezier(.2,.8,.2,1), border-color .2s ease, box-shadow .3s ease; }
     .tilt:hover { --lift:-4px; }
     .tilt:active { --lift:1px; }
@@ -356,33 +356,60 @@
     }
     .world-sublink:hover { color:var(--text); border-color:var(--line-hover); background:var(--chip-hover); }
 
-    /* Spawn Games & Industry Credits */
-    .game-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+    /* Unified Games Grid & Game-Only Repacks Grid */
+    .game-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:0; padding:0; list-style:none; align-items:stretch; }
+    .game-grid > li { display:flex; min-width:0; }
     .game-card {
-      display:grid; grid-template-columns:124px minmax(0, 1fr); gap:18px; align-items:center;
-      padding:18px; border-radius:20px; text-decoration:none; transition:border-color .2s ease, transform .2s ease;
+      display:flex; flex:1; flex-direction:column; gap:8px; width:100%; min-width:0;
+      padding:16px 18px; border-radius:18px; text-decoration:none; transition:border-color .2s ease, transform .2s ease;
     }
     .game-card:hover { border-color:var(--line-hover); }
-    .game-art { width:124px; aspect-ratio:1; overflow:hidden; border:1.5px solid var(--line-strong); border-radius:14px; background:var(--frame-bg); flex:0 0 auto; box-shadow:0 8px 18px -8px rgba(0,0,0,0.45); }
-    .game-art img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
-    .game-body { display:flex; flex-direction:column; gap:6px; min-width:0; }
-    .game-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-    .badge-spawn { color:var(--rose); border-color:color-mix(in srgb, var(--rose) 48%, var(--line)); background:color-mix(in srgb, var(--rose) 14%, transparent); }
-    .game-body h3 { margin:2px 0 0; font-size:23px; font-weight:400; letter-spacing:-.025em; }
-    .game-body p { margin:0; color:var(--copy); font-size:14.5px; line-height:1.45; }
-    .game-go { display:inline-flex; align-items:center; gap:5px; margin-top:2px; color:var(--pink); font-size:14px; }
+    .game-frame { overflow:hidden; border-radius:12px; background:var(--frame-bg); aspect-ratio:460 / 215; border:1px solid var(--line); }
+    .game-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
 
-    .credit-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
-    .credit-card {
-      display:flex; flex-direction:column; gap:10px; padding:20px; border-radius:18px;
-      text-decoration:none; transition:border-color .2s ease, transform .2s ease;
+    .repack-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; margin:0; padding:0; list-style:none; align-items:stretch; }
+    .repack-grid > li { display:flex; min-width:0; }
+    .repack-card {
+      display:flex; flex:1; flex-direction:column; gap:10px; width:100%; min-width:0;
+      padding:12px; border-radius:18px; color:var(--text); text-align:left; cursor:pointer;
+      transition:border-color .2s ease, transform .2s ease;
     }
-    .credit-card:hover { border-color:var(--line-hover); }
-    .credit-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .credit-icon { width:36px; height:36px; border-radius:10px; border:1px solid var(--line-strong); object-fit:contain; background:var(--frame-bg); padding:4px; flex:0 0 auto; }
-    .credit-card h3 { margin:2px 0 0; font-size:20px; font-weight:400; letter-spacing:-.02em; }
-    .credit-card p { margin:0; color:var(--copy); font-size:14px; line-height:1.45; }
-    .credit-foot { margin-top:auto; padding-top:2px; color:var(--pink); font-size:13.5px; }
+    .repack-card:hover { border-color:var(--line-hover); }
+    .repack-frame { overflow:hidden; border-radius:10px; background:var(--frame-bg); aspect-ratio:460 / 215; border:1px solid var(--line); }
+    .repack-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+    .repack-name { font-size:16px; line-height:1.25; letter-spacing:-.02em; }
+
+    /* Repack Game Overlay Modal */
+    .repack-modal {
+      width:min(680px, calc(100% - 32px)); max-height:calc(100dvh - 40px); padding:26px;
+      border:1.5px solid var(--line-strong); border-radius:24px;
+      background:var(--surface); color:var(--text);
+      box-shadow:0 30px 90px rgba(0, 0, 0, 0.65), 0 0 44px -12px color-mix(in srgb, var(--pink) 50%, transparent);
+      overscroll-behavior:contain;
+    }
+    .repack-modal::backdrop { background:rgba(12, 4, 22, 0.76); backdrop-filter:blur(10px); }
+    :root[data-theme="light"] .repack-modal::backdrop { background:rgba(70, 18, 62, 0.36); }
+    .rm-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; }
+    .rm-title-wrap { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .rm-title-wrap h2 { margin:0; font-size:28px; font-weight:400; letter-spacing:-.03em; line-height:1.1; }
+    .rm-credits { color:var(--muted); font-size:13.5px; }
+    .rm-close { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border:1px solid var(--line-strong); border-radius:999px; background:var(--chip-bg); color:var(--text); font-size:22px; line-height:1; cursor:pointer; }
+    .rm-close:hover { border-color:var(--line-hover); background:var(--chip-hover); }
+    .rm-banner { width:100%; aspect-ratio:460 / 215; max-height:200px; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--frame-bg); margin-bottom:16px; }
+    .rm-banner img { display:block; width:100%; height:100%; object-fit:contain; }
+    .rm-desc { margin:0 0 16px; color:var(--copy); font-size:15px; line-height:1.5; }
+    .rm-block { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+    .rm-label { margin:0 0 10px; color:var(--pink); font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; }
+    .rm-links { display:flex; flex-wrap:wrap; gap:8px; }
+    .rm-pill { display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border:1px solid var(--line-strong); border-radius:999px; background:var(--chip-bg); color:var(--text); font-size:13.5px; text-decoration:none; transition:background .15s ease, border-color .15s ease; }
+    .rm-pill:hover { background:var(--chip-hover); border-color:var(--line-hover); }
+    .rm-pill-muted { opacity:.74; border-style:dashed; cursor:default; }
+    .rm-pill-muted:hover { background:var(--chip-bg); border-color:var(--line-strong); }
+    .rm-mount { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--chip-bg); }
+    .rm-mount code { font-family:var(--mono); font-size:12.5px; color:var(--cyan); }
+    .rm-mount small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+    .rm-policy { margin:0; color:var(--muted); font-size:12.5px; line-height:1.5; }
+    .rm-policy a { color:var(--pink); }
 
     /* Workshop (Mods + Repacks) */
     .mods-group + .mods-group { margin-top:30px; }
@@ -527,9 +554,8 @@
 
     @media (min-width:901px) { .cost-chart { position:sticky; top:calc(var(--section-offset, 90px) + 20px); } }
     @media (max-width:1024px) {
-      .product-grid, .credit-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .mod-grid.mod-grid-4 { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .game-grid { grid-template-columns:1fr; }
+      .product-grid, .game-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .repack-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width:900px) {
       .shell { width:min(740px, calc(100% - 36px)); }
@@ -537,6 +563,7 @@
       .funds-board, .funds-top { grid-template-columns:1fr; }
       .support-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .mod-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .repack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .nav-toggle { display:grid; place-items:center; }
       .site-nav { position:absolute; z-index:30; top:calc(100% + 8px); right:16px; left:16px; width:auto; display:flex; flex-direction:column; align-items:stretch; gap:4px; padding:12px; border-radius:22px; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-10px) scale(.98); transition:opacity .25s ease, transform .25s cubic-bezier(.2,.8,.2,1), visibility .25s ease; }
       .site-header.is-menu-open .site-nav { opacity:1; visibility:visible; pointer-events:auto; transform:none; }
@@ -554,21 +581,20 @@
       .hero { padding:54px 0 44px; }
       h1 { font-size:clamp(38px, 11vw, 52px); }
       .section { padding:48px 0; }
-      .product-grid, .world-grid, .mod-grid, .mod-grid.mod-grid-4, .support-grid, .credit-grid { grid-template-columns:1fr; }
+      .product-grid, .world-grid, .mod-grid, .game-grid, .repack-grid, .support-grid { grid-template-columns:1fr; }
       .world { min-height:0; padding:22px; }
       .world > .world-sigil { position:static; transform:none; width:66px; height:66px; margin:14px 0 4px; }
       .world > .world-sigil > svg { width:36px; height:36px; }
       .world-meta, .world h3, .world p, .world-links { max-width:100%; }
       .world h3 { margin-top:10px; font-size:26px; }
-      .game-card { grid-template-columns:1fr; gap:14px; }
-      .game-art { width:100%; max-width:200px; }
       .illicit-footer { align-items:flex-start; flex-direction:column; padding:16px; }
       .illicit-footer .illicit-links { justify-content:flex-start; }
+      .repack-modal { padding:20px; }
     }
     @media (prefers-reduced-motion:reduce) {
       html { scroll-behavior:auto; }
-      .action, .world, .hero-word, .mod-shot, .support-grid .pill, .nav-indicator, .product, .mod-grid a, .game-card, .credit-card, .product::after, .world::after, .mod-grid a::after, .game-card::after, .credit-card::after, .site-nav, .tilt, .donut-slice, .cost-list li { transition:none; }
-      .product:hover::after, .world:hover::after, .mod-grid a:hover::after, .game-card:hover::after, .credit-card:hover::after { transform:none; }
+      .action, .world, .hero-word, .mod-shot, .support-grid .pill, .nav-indicator, .product, .mod-grid a, .game-card, .repack-card, .product::after, .world::after, .mod-grid a::after, .game-card::after, .repack-card::after, .site-nav, .tilt, .donut-slice, .cost-list li { transition:none; }
+      .product:hover::after, .world:hover::after, .mod-grid a:hover::after, .game-card:hover::after, .repack-card:hover::after { transform:none; }
       .tilt, .tilt:hover, .action:active { transform:none; }
       .brand-mark::before, .brand-mark::after { animation:none; }
       .brand-mark::after { offset-distance:50%; }
@@ -654,71 +680,14 @@
     </section>
 
     <section class="section shell" id="games" aria-labelledby="games-title">
-      <header class="section-head"><h2 id="games-title">Games &amp; Credits</h2></header>
-
-      <h3 class="sub-heading">Spawn</h3>
-      <div class="game-grid">
-        <a class="game-card" href="https://www.spawn.co/@mobs2r/midnight-eight" target="_blank" rel="noopener noreferrer">
-          <div class="game-art"><img src="./assets/games/midnight-eight.jpg" width="600" height="600" alt="Midnight Eight cover artwork" loading="lazy" decoding="async"></div>
-          <div class="game-body">
-            <div class="game-meta">
-              <span class="badge badge-spawn">Spawn</span>
-              <span class="badge">Pool · RPG</span>
-            </div>
-            <h3>Midnight Eight</h3>
-            <p>42 nights, one cue, $9,000 owed.</p>
-            <span class="game-go">Play <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-
-        <a class="game-card" href="https://www.spawn.co/@offmylawn/moving-day" target="_blank" rel="noopener noreferrer">
-          <div class="game-art"><img src="./assets/games/moving-day.jpg" width="330" height="330" alt="Moving Day gameplay character artwork" loading="lazy" decoding="async"></div>
-          <div class="game-body">
-            <div class="game-meta">
-              <span class="badge badge-spawn">Spawn · Builder</span>
-              <span class="badge">Party · Co-op</span>
-            </div>
-            <h3>Moving Day</h3>
-            <p>180 kg piano. Six flights of stairs.</p>
-            <span class="game-go">Play <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-      </div>
-
-      <div id="credits">
-        <h3 class="sub-heading">Credits</h3>
-        <div class="credit-grid">
-          <a class="credit-card" href="https://store.steampowered.com/app/1786950/Klaus_Veens_Treason/" target="_blank" rel="noopener noreferrer">
-            <div class="credit-top">
-              <img class="credit-icon" src="./assets/icons/treason.svg" width="36" height="36" alt="">
-              <span class="badge">Level Design</span>
-            </div>
-            <h3>Klaus Veen's Treason</h3>
-            <p>Map optimization &amp; power box design.</p>
-            <span class="credit-foot">Steam <span aria-hidden="true">↗</span></span>
-          </a>
-
-          <a class="credit-card" href="https://xplay.gg/" target="_blank" rel="noopener noreferrer">
-            <div class="credit-top">
-              <img class="credit-icon" src="./assets/icons/xplay.png" width="36" height="36" alt="">
-              <span class="badge">Design &amp; Security</span>
-            </div>
-            <h3>XPlay</h3>
-            <p>NA Season 3 design &amp; security · Ex Corp.</p>
-            <span class="credit-foot">xplay.gg <span aria-hidden="true">↗</span></span>
-          </a>
-
-          <a class="credit-card" href="https://store.steampowered.com/app/906930/LEAP/" target="_blank" rel="noopener noreferrer">
-            <div class="credit-top">
-              <img class="credit-icon" src="./assets/icons/leap.svg" width="36" height="36" alt="">
-              <span class="badge">Official QA</span>
-            </div>
-            <h3>LEAP</h3>
-            <p>UE4 Mod Editor &amp; build QA · Blue Isle.</p>
-            <span class="credit-foot">Steam <span aria-hidden="true">↗</span></span>
-          </a>
-        </div>
-      </div>
+      <header class="section-head"><h2 id="games-title">Games</h2></header>
+      <ul class="game-grid">
+        <li><a class="game-card" href="https://www.spawn.co/@mobs2r/midnight-eight" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/midnight-eight.jpg" width="460" height="215" alt="Midnight Eight" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.svg" width="32" height="32" alt="Spawn"><span class="mod-name">Midnight Eight</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 18, 2026</span></a></li>
+        <li><a class="game-card" href="https://www.spawn.co/@offmylawn/moving-day" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/moving-day.jpg" width="460" height="215" alt="Moving Day" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.svg" width="32" height="32" alt="Spawn"><span class="mod-name">Moving Day</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 14, 2026</span></a></li>
+        <li><a class="game-card" href="https://store.steampowered.com/app/1786950/Klaus_Veens_Treason/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/treason.jpg" width="460" height="215" alt="Klaus Veen's Treason" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">Klaus Veen's Treason</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 17, 2025</span></a></li>
+        <li><a class="game-card" href="https://xplay.gg/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/xplay.jpg" width="460" height="215" alt="XPlay" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/xplay.png" width="32" height="32" alt="XPlay"><span class="mod-name">XPlay</span></span><span class="mod-stat">2,400+ Online</span><span class="mod-stat">Last Updated Dec 2026</span></a></li>
+        <li><a class="game-card" href="https://store.steampowered.com/app/906930/LEAP/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/leap.jpg" width="460" height="215" alt="LEAP" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">LEAP</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 16, 2025</span></a></li>
+      </ul>
     </section>
 
     <section class="section shell" id="mods" aria-labelledby="mods-title">
@@ -735,11 +704,12 @@
 
       <div class="mods-group" id="repacks" aria-labelledby="repacks-title">
         <h3 id="repacks-title">Repacks</h3>
-        <ul class="mod-grid mod-grid-4">
-          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3817814674" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/white-knuckle-prop-pack.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/white-knuckle-prop-pack.jpg" width="512" height="512" alt="Workshop preview of White Knuckle Prop Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">White Knuckle Prop Pack</span></span><span class="mod-stat">60 Active Subscribers</span><span class="mod-stat">Last Updated Oct 13, 2026</span></a></li>
-          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832775332" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/hood-warfare-character-pack.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/hood-warfare-character-pack.jpg" width="512" height="512" alt="Workshop preview of Hood Warfare Character Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Hood Warfare Character Pack</span></span><span class="mod-stat">19 Active Subscribers</span><span class="mod-stat">Last Updated Nov 9, 2026</span></a></li>
-          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832776416" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/world-war-legion-characters.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/world-war-legion-characters.png" width="512" height="512" alt="Workshop preview of World War Legion Character Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">World War Legion Character Pack</span></span><span class="mod-stat">18 Active Subscribers</span><span class="mod-stat">Last Updated Nov 3, 2026</span></a></li>
-          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832764386" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/milo-character-pack.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/milo-character-pack.jpg" width="600" height="600" alt="Workshop preview of Milo Character Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Milo Character Pack</span></span><span class="mod-stat">13 Active Subscribers</span><span class="mod-stat">Last Updated Nov 4, 2026</span></a></li>
+        <ul class="repack-grid">
+          <li><button type="button" class="repack-card" data-repack-game="white-knuckle"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/white-knuckle.jpg" width="460" height="215" alt="White Knuckle" loading="lazy" decoding="async"></span><span class="repack-name">White Knuckle</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="hood-warfare"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/hood-warfare.jpg" width="460" height="215" alt="Hood Warfare" loading="lazy" decoding="async"></span><span class="repack-name">Hood Warfare</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="world-war-legion"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/world-war-legion.jpg" width="460" height="215" alt="World War Legion" loading="lazy" decoding="async"></span><span class="repack-name">World War Legion</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="milo"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/milo.jpg" width="460" height="215" alt="Milo" loading="lazy" decoding="async"></span><span class="repack-name">Milo</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="twisted-tower"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/twisted-tower.jpg" width="460" height="215" alt="Twisted Tower" loading="lazy" decoding="async"></span><span class="repack-name">Twisted Tower</span></button></li>
         </ul>
       </div>
     </section>
@@ -859,6 +829,35 @@
     </div>
   </footer>
 
+  <dialog class="repack-modal" id="repack-dialog" aria-labelledby="repack-dialog-title">
+    <div class="rm-head">
+      <div class="rm-title-wrap">
+        <div class="world-meta"><span class="badge" id="rm-engine"></span></div>
+        <h2 id="repack-dialog-title"></h2>
+        <span class="rm-credits" id="rm-credits"></span>
+      </div>
+      <button type="button" class="rm-close" id="repack-close" aria-label="Close game overlay">×</button>
+    </div>
+    <div class="rm-banner"><img id="rm-image" src="./assets/repacks/white-knuckle.jpg" width="460" height="215" alt=""></div>
+    <p class="rm-desc" id="rm-desc"></p>
+    <div class="rm-block">
+      <h3 class="rm-label">Original Game</h3>
+      <div class="rm-links" id="rm-platforms"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">Garry's Mod Packs</h3>
+      <div class="rm-links" id="rm-gmod-packs"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">s&amp;box Mount</h3>
+      <div class="rm-mount" id="rm-sbox"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">Takedown Policy</h3>
+      <p class="rm-policy">All game assets remain copyright of their original developers. Community repacks and runtime mounts are distributed free with zero paywalling; servers must credit original developers. Rights holders may request immediate removal via <a href="mailto:biz@illicit.page">biz@illicit.page</a> or mail to Illicit Interactive Corporation, 310 Wall Street, Saskatoon, Saskatchewan S7K 1N7, Canada.</p>
+    </div>
+  </dialog>
+
   <script type="module">
     import { currencyOptions, formatMoney } from './assets/scale-pricing.mjs?v=major-currencies-3';
     import { groupAnnualCosts } from './assets/scale-groups.mjs?v=1';
@@ -870,6 +869,152 @@
         window.addEventListener(type, () => { userNavigated = true; }, { once: true, passive: true });
       }
       const donationsReady = mountDonations(document.querySelector('#donate'));
+
+      const repackCatalog = {
+        'white-knuckle': {
+          title: 'White Knuckle',
+          engine: 'Unity',
+          credits: 'Dark Machine Games · Published by DreadXP',
+          image: './assets/repacks/white-knuckle.jpg',
+          desc: 'First-person roguelite speed-climbing horror set inside SUB-STRUCTURE 17.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/3195790/White_Knuckle/' },
+            { label: 'Website', href: 'https://whiteknuckle.net/' }
+          ],
+          packs: [
+            { label: 'Prop Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3817814674' },
+            { label: 'NPC Pack (Staging)', href: null }
+          ],
+          sbox: { ident: 'mount://whiteknuckle', note: 'Unity mount · Requires Steam AppID 3195790', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'hood-warfare': {
+          title: 'Hood Warfare',
+          engine: 'Unity & Unreal',
+          credits: 'Trapstar Games',
+          image: './assets/repacks/hood-warfare.jpg',
+          desc: 'Fast-paced urban multiplayer FPS series (Hood Warfare & Hood Warfare 2).',
+          platforms: [
+            { label: 'Hood Warfare (Steam)', href: 'https://store.steampowered.com/app/2274510/Hood_Warfare/' },
+            { label: 'Hood Warfare 2 (Steam)', href: 'https://store.steampowered.com/app/5155360/Hood_Warfare_2/' }
+          ],
+          packs: [
+            { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832775332' }
+          ],
+          sbox: { ident: 'mount://hoodwarfare', note: 'Unity / Unreal mount · Steam AppIDs 2274510 / 5155360', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'world-war-legion': {
+          title: 'World War Legion',
+          engine: 'Unity',
+          credits: 'Alfa Bravo Inc.',
+          image: './assets/repacks/world-war-legion.jpg',
+          desc: 'Fast-paced World War II multiplayer tactical shooter and gunsmith sandbox.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/3577060/World_War_Legion/' },
+            { label: 'Alfa Bravo', href: 'https://www.alfabravo.us' }
+          ],
+          packs: [
+            { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832776416' },
+            { label: 'Weapon Pack (Staging)', href: null },
+            { label: 'Prop Pack (Planned)', href: null }
+          ],
+          sbox: { ident: 'mount://worldwarlegion', note: 'Unity mount · Requires Steam AppID 3577060', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'milo': {
+          title: 'Milo',
+          engine: 'Unreal Engine',
+          credits: 'rat cream games (ammoburger) · Published by Yarrawah Interactive',
+          image: './assets/repacks/milo.jpg',
+          desc: '1–4 player co-op WWII cult horror horde shooter with rat allies.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/2665020/Milo/' },
+            { label: 'Website', href: 'https://milothegame.com/' }
+          ],
+          packs: [
+            { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832764386' },
+            { label: 'Weapon Pack (Staging)', href: null }
+          ],
+          sbox: { ident: 'mount://milo', note: 'Unreal mount · Requires Steam AppID 2665020', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'twisted-tower': {
+          title: 'Twisted Tower',
+          engine: 'Unity',
+          credits: 'Atmos Games · Published by 3D Realms',
+          image: './assets/repacks/twisted-tower.jpg',
+          desc: 'First-person action-horror shooter set in an abandoned 1950s fairy-tale theme park.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/1575990/Twisted_Tower/' },
+            { label: 'Atmos Games', href: 'https://atmosgames.com/' }
+          ],
+          packs: [
+            { label: 'Prop Pack (RC1 Staging)', href: null },
+            { label: 'Weapon Pack (Staging)', href: null },
+            { label: 'Character Pack (Staging)', href: null }
+          ],
+          sbox: { ident: 'mount://twistedtower', note: 'Unity mount · Requires Steam AppID 1575990', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        }
+      };
+
+      const repackDialog = document.getElementById('repack-dialog');
+      const repackClose = document.getElementById('repack-close');
+      let lastRepackTrigger = null;
+      const openRepackGame = (id, trigger) => {
+        const game = repackCatalog[id];
+        if (!game || !repackDialog) return;
+        lastRepackTrigger = trigger || null;
+        document.getElementById('rm-engine').textContent = game.engine;
+        document.getElementById('repack-dialog-title').textContent = game.title;
+        document.getElementById('rm-credits').textContent = game.credits;
+        const img = document.getElementById('rm-image');
+        img.src = game.image;
+        img.alt = game.title;
+        document.getElementById('rm-desc').textContent = game.desc;
+        const fillLinks = (elId, items) => {
+          const box = document.getElementById(elId);
+          box.replaceChildren();
+          for (const item of items) {
+            if (item.href) {
+              const a = document.createElement('a');
+              a.className = 'rm-pill';
+              a.href = item.href;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = `${item.label} ↗`;
+              box.append(a);
+            } else {
+              const span = document.createElement('span');
+              span.className = 'rm-pill rm-pill-muted';
+              span.textContent = item.label;
+              box.append(span);
+            }
+          }
+        };
+        fillLinks('rm-platforms', game.platforms);
+        fillLinks('rm-gmod-packs', game.packs);
+        const sboxBox = document.getElementById('rm-sbox');
+        sboxBox.replaceChildren();
+        const info = document.createElement('div');
+        const code = document.createElement('code');
+        code.textContent = game.sbox.ident;
+        const small = document.createElement('small');
+        small.textContent = game.sbox.note;
+        info.append(code, small);
+        const mLink = document.createElement('a');
+        mLink.className = 'rm-pill';
+        mLink.href = game.sbox.href;
+        mLink.target = '_blank';
+        mLink.rel = 'noopener noreferrer';
+        mLink.textContent = 's&box Mount ↗';
+        sboxBox.append(info, mLink);
+        if (typeof repackDialog.showModal === 'function') repackDialog.showModal();
+      };
+      if (repackDialog && repackClose) {
+        for (const btn of document.querySelectorAll('[data-repack-game]')) {
+          btn.addEventListener('click', () => openRepackGame(btn.dataset.repackGame, btn));
+        }
+        repackClose.addEventListener('click', () => repackDialog.close());
+        repackDialog.addEventListener('click', event => { if (event.target === repackDialog) repackDialog.close(); });
+        repackDialog.addEventListener('close', () => lastRepackTrigger?.focus());
+      }
 
       const themeToggle = document.getElementById('theme-toggle');
       let renderFundsRef = () => {};
@@ -1449,7 +1594,7 @@
       }));
       const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
       if (!motionQuery?.matches) {
-        document.querySelectorAll('.product, .world, .mod-grid a, .game-card, .credit-card').forEach(card => {
+        document.querySelectorAll('.product, .world, .mod-grid a, .game-card, .repack-card').forEach(card => {
           card.classList.add('tilt');
           card.addEventListener('pointermove', event => {
             const bounds = card.getBoundingClientRect();
