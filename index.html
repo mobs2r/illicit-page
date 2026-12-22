@@ -301,20 +301,17 @@
       box-shadow:var(--glass-shadow); transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
     .world:hover { border-color:var(--line-hover); box-shadow:0 20px 44px -16px color-mix(in srgb, var(--pink) 36%, rgba(0,0,0,0.4)), inset 0 1px 0 rgba(255,255,255,0.45); }
-    .world-featured { grid-column:1 / -1; min-height:188px; }
 
     /* Hyper-Stylized Candy-Chrome Card Washes — Consistent Identity Across Dark & Light */
     .world.omerta { background:radial-gradient(circle at 86% 48%, rgba(255, 51, 102, 0.34), transparent 42%), linear-gradient(118deg, rgba(64, 14, 34, 0.90), rgba(26, 12, 42, 0.88)); }
     .world.locklink { background:radial-gradient(circle at 86% 48%, rgba(255, 118, 212, 0.34), transparent 42%), linear-gradient(118deg, rgba(60, 16, 66, 0.90), rgba(26, 12, 46, 0.88)); }
     .world.codcity { background:radial-gradient(circle at 86% 48%, rgba(104, 255, 189, 0.28), transparent 42%), linear-gradient(118deg, rgba(14, 46, 36, 0.90), rgba(16, 18, 36, 0.88)); }
     .world.gknuckle { background:radial-gradient(circle at 86% 48%, rgba(255, 174, 77, 0.30), transparent 42%), linear-gradient(118deg, rgba(56, 32, 18, 0.90), rgba(24, 14, 36, 0.88)); }
-    .world.saskanuisance { background:radial-gradient(circle at 86% 48%, rgba(92, 238, 255, 0.30), transparent 42%), linear-gradient(118deg, rgba(12, 42, 62, 0.90), rgba(20, 14, 42, 0.88)); }
 
     :root[data-theme="light"] .world.omerta { background:radial-gradient(circle at 86% 48%, rgba(255, 76, 124, 0.22), transparent 44%), linear-gradient(118deg, #fff0f5, #ffffff); }
     :root[data-theme="light"] .world.locklink { background:radial-gradient(circle at 86% 48%, rgba(255, 102, 204, 0.24), transparent 44%), linear-gradient(118deg, #fff0fb, #f9f0ff); }
     :root[data-theme="light"] .world.codcity { background:radial-gradient(circle at 86% 48%, rgba(36, 214, 138, 0.22), transparent 44%), linear-gradient(118deg, #ecfff6, #ffffff); }
     :root[data-theme="light"] .world.gknuckle { background:radial-gradient(circle at 86% 48%, rgba(255, 152, 48, 0.22), transparent 44%), linear-gradient(118deg, #fff6eb, #ffffff); }
-    :root[data-theme="light"] .world.saskanuisance { background:radial-gradient(circle at 86% 48%, rgba(44, 206, 255, 0.24), transparent 44%), linear-gradient(118deg, #ecfaff, #ffffff); }
 
     .world-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; max-width:calc(100% - 126px); }
     .badge { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--chip-bg); color:var(--copy); font-family:var(--mono); font-size:11px; letter-spacing:.05em; }
@@ -332,7 +329,7 @@
     .world > .world-sigil > svg { display:block; width:54px; height:54px; }
     .world-zap { fill:var(--omerta-mark); filter:drop-shadow(0 0 12px color-mix(in srgb, var(--omerta-mark) 65%, transparent)); }
     .world-symbol { overflow:visible; }
-    .codcity-skull, .locklink-ghost, .saskanuisance-bridge, .gknuckle-mark .gmod-g {
+    .codcity-skull, .locklink-ghost, .gknuckle-mark .gmod-g {
       fill:currentColor;
       filter:drop-shadow(0 0 10px color-mix(in srgb, currentColor 58%, transparent));
     }
@@ -340,7 +337,6 @@
     .locklink .world-sigil { color:var(--plum); }
     .codcity .world-sigil { color:var(--green); }
     .gknuckle .world-sigil { color:var(--amber); }
-    .saskanuisance .world-sigil { color:var(--teal); }
 
     .world h3 { margin:16px 0 6px; max-width:calc(100% - 126px); font-size:30px; font-weight:400; letter-spacing:-.03em; line-height:1.1; }
     .world p { margin:0 0 18px; max-width:calc(100% - 126px); color:var(--copy); font-size:15px; line-height:1.45; }
@@ -629,7 +625,7 @@
     <section class="section shell" id="worlds" aria-labelledby="worlds-title">
       <header class="section-head"><h2 id="worlds-title">Apps</h2></header>
       <div class="world-grid">
-        <article class="world omerta world-featured">
+        <article class="world omerta">
           <div class="world-meta">
             <span class="badge badge-build" data-build="omerta">Build #9770223</span>
             <span class="badge">Social · Arcade · Auth</span>
@@ -651,7 +647,7 @@
           </div>
           <span class="world-sigil" aria-hidden="true"><svg class="world-symbol locklink-ghost" viewBox="0 0 64 64" focusable="false"><path fill-rule="evenodd" d="M32 8C19.6 8 10.5 17.4 10.5 30v23.2c0 1.6 1.8 2.5 3.1 1.5l5.7-4.6 5.9 4.7c1 .8 2.4.8 3.4 0L32 51.8l3.4 3c1 .8 2.4.8 3.4 0l5.9-4.7 5.7 4.6c1.3 1 3.1.1 3.1-1.5V30C53.5 17.4 44.4 8 32 8Zm-7.5 17.5a4.2 4.8 0 1 0 0 9.6 4.2 4.8 0 1 0 0-9.6Zm15 0a4.2 4.8 0 1 0 0 9.6 4.2 4.8 0 1 0 0-9.6Z"/></svg></span>
           <h3>LockLink</h3>
-          <p>One link. Every game.</p>
+          <p>One lock, every game.</p>
           <div class="world-links">
             <button type="button" class="world-cta" id="locklink-open">Specs &amp; Safety</button>
             <a class="world-sublink" href="https://omerta.chat/" target="_blank" rel="noopener noreferrer">Omerta ↗</a>
@@ -681,19 +677,6 @@
           <p>A mix of old &amp; new...</p>
           <div class="world-links">
             <a class="world-cta" href="https://www.gk.style/" target="_blank" rel="noopener noreferrer">gk.style <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="world saskanuisance">
-          <div class="world-meta">
-            <span class="badge">v1.8.12</span>
-            <span class="badge">Windows</span>
-          </div>
-          <span class="world-sigil" aria-hidden="true"><svg class="world-symbol saskanuisance-bridge" viewBox="0 0 64 64" focusable="false"><path fill-rule="evenodd" d="M32 14c-11.8 0-21.5 8.2-23.7 19H4v5.5h5.5V50h6.5V38.5h32V50h6.5V38.5H60V33h-4.3C53.5 22.2 43.8 14 32 14Zm-17.6 19h6.6V23.2c-3 2.5-5.3 5.9-6.6 9.8Zm10.8 0h4.7V19.6c-1.7.3-3.3.9-4.7 1.6V33Zm8.9 0h4.7V21.2c-1.4-.7-3-1.3-4.7-1.6V33Zm8.9 0h6.6c-1.3-3.9-3.6-7.3-6.6-9.8V33Z"/></svg></span>
-          <h3>Saskanuisance</h3>
-          <p>YXE Field Guide.</p>
-          <div class="world-links">
-            <a class="world-cta" href="https://github.com/mobs2r/saskanuisance" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>

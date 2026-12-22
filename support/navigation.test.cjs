@@ -101,15 +101,14 @@ test('homepage showcases active apps, LockLink 18+, Spawn games, and industry cr
   for (const [href, name, moniker] of [
     ['https://omerta.chat/', 'Omerta Chat', 'One coin, many worlds...'],
     ['https://www.cod.city/', 'Cod City', 'Call it what you want...'],
-    ['https://www.gk.style/', 'gKnuckle', 'A mix of old &amp; new...'],
-    ['https://github.com/mobs2r/saskanuisance', 'Saskanuisance', 'YXE Field Guide']
+    ['https://www.gk.style/', 'gKnuckle', 'A mix of old &amp; new...']
   ]) {
     assert.match(html, new RegExp(`href="${href.replaceAll('.', '\\.')}"`));
     assert.match(html, new RegExp(`<h3>${name}</h3>\\s*<p>${moniker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
   }
   assert.match(html, /href="https:\/\/vandambash\.com\/"/);
   assert.match(html, /href="https:\/\/vandamebash\.com\/"/);
-  assert.match(html, /<h3>LockLink<\/h3>/);
+  assert.match(html, /<h3>LockLink<\/h3>\s*<p>One lock, every game\.<\/p>/);
   assert.match(html, /class="badge badge-adult">18\+</);
   assert.match(html, /id="locklink-dialog"/);
   assert.match(html, /href="https:\/\/www\.spawn\.co\/@mobs2r\/midnight-eight"/);
@@ -117,9 +116,8 @@ test('homepage showcases active apps, LockLink 18+, Spawn games, and industry cr
   assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/1786950\/Klaus_Veens_Treason\/"/);
   assert.match(html, /href="https:\/\/xplay\.gg\/"/);
   assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/906930\/LEAP\/"/);
-  assert.doesNotMatch(html, /Atlantis Chat|BestBot|Vista Hearts|LimbLab|Lil Orb/i);
+  assert.doesNotMatch(html, /Atlantis Chat|BestBot|Vista Hearts|LimbLab|Lil Orb|Saskanuisance/i);
   assert.match(html, /class="world-symbol locklink-ghost"/);
-  assert.match(html, /class="world-symbol saskanuisance-bridge"/);
   assert.match(html, /class="world-symbol codcity-skull"/);
   assert.match(html, /class="world-symbol gknuckle-mark"/);
   assert.match(html, /Build #e0f83a3/);
