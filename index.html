@@ -444,6 +444,13 @@
     .product h3 { margin:14px 0 6px; font-size:20px; font-weight:400; letter-spacing:-.02em; }
     .product p { margin:0; color:var(--copy); font-size:14.5px; line-height:1.45; }
 
+    /* Agents strip */
+    .sub-heading.agents-heading { margin-top:34px; }
+    .agent-strip { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+    .agent-chip { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; padding:6px 14px 6px 6px; border:1px solid var(--line-strong); border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,0.14), var(--chip-bg)); color:var(--text); font-size:14px; text-decoration:none; white-space:nowrap; box-shadow:inset 0 1px 0 rgba(255,255,255,0.4); transition:background .16s ease, border-color .16s ease, transform .16s ease; }
+    .agent-chip:hover { background:var(--chip-hover); border-color:var(--line-hover); transform:translateY(-1px); }
+    .agent-chip img { width:22px; height:22px; flex:0 0 auto; padding:2px; border-radius:999px; background:#fff; object-fit:contain; box-shadow:0 0 0 1px rgba(0,0,0,0.08); }
+
     /* Scale / Costs */
     .funds-top { display:grid; grid-template-columns:minmax(260px,340px) minmax(0,1fr); align-items:end; gap:16px 28px; margin-bottom:22px; }
     .funds-top .section-head { margin:0; }
@@ -737,6 +744,18 @@
         <article class="product"><div class="product-top"><span class="product-icon gold" aria-hidden="true">◇</span></div><h3>Faked CC</h3><p>Privacy-first spending across participating apps.</p></article>
         <article class="product"><div class="product-top"><span class="product-icon blue" aria-hidden="true"><svg class="analytics-icon" viewBox="0 0 24 24" focusable="false"><path d="M12 2a9 9 0 0 0-9 9v1h6v5a3 3 0 0 0 6 0v-5h6v-1a9 9 0 0 0-9-9Zm-5.8 8a6 6 0 0 1 11.6 0H6.2Z"/></svg></span></div><h3>Mushrüm</h3><p>Analytics for Omerta Chat &amp; Вандам(e)баш.</p></article>
       </div>
+      <h3 class="sub-heading agents-heading" id="agents">Agents</h3>
+      <ul class="agent-strip" aria-label="AI platforms we build with">
+        <li><a class="agent-chip" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-claude.png" width="20" height="20" alt=""><span>Claude</span></a></li>
+        <li><a class="agent-chip" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-chatgpt.png" width="20" height="20" alt=""><span>ChatGPT</span></a></li>
+        <li><a class="agent-chip" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-antigravity.jpg" width="20" height="20" alt=""><span>Antigravity</span></a></li>
+        <li><a class="agent-chip" href="https://x.com/i/grok" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-grok.png" width="20" height="20" alt=""><span>Grok</span></a></li>
+        <li><a class="agent-chip" href="https://www.spawn.co/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/spawn.png" width="20" height="20" alt=""><span>Savi</span></a></li>
+        <li><a class="agent-chip" href="https://venice.ai/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-venice.png" width="20" height="20" alt=""><span>Venice</span></a></li>
+        <li><a class="agent-chip" href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-deepseek.png" width="20" height="20" alt=""><span>DeepSeek</span></a></li>
+        <li><a class="agent-chip" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-elevenlabs.png" width="20" height="20" alt=""><span>ElevenLabs</span></a></li>
+        <li><a class="agent-chip" href="https://www.yeschat.ai/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-yeschat.jpg" width="20" height="20" alt=""><span>YesChat</span></a></li>
+      </ul>
     </section>
 
     <section class="section shell" id="funds" aria-labelledby="funds-title">
