@@ -1140,7 +1140,7 @@
             { label: 'Prop Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3817814674' },
             { label: 'NPC Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3818830408' }
           ],
-          sbox: { ident: 'mount://whiteknuckle', note: 'Unity mount · Requires Steam AppID 3195790', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+          sbox: { ident: 'mount://whiteknuckle', note: 'Unity mount · Requires Steam AppID 3195790', href: null }
         },
         'hood-warfare': {
           title: 'Hood Warfare',
@@ -1155,7 +1155,7 @@
           packs: [
             { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832775332' }
           ],
-          sbox: { ident: 'mount://hoodwarfare · mount://hoodwarfare2', note: 'Unity + Unreal mounts · Steam AppIDs 2274510 / 5155360', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+          sbox: { ident: 'mount://hoodwarfare · mount://hoodwarfare2', note: 'Unity + Unreal mounts · Steam AppIDs 2274510 / 5155360', href: null }
         },
         'world-war-legion': {
           title: 'World War Legion',
@@ -1172,7 +1172,7 @@
             { label: 'Weapon Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3833025989' },
             { label: 'Prop Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3833394012' }
           ],
-          sbox: { ident: 'mount://worldwarlegion', note: 'Unity mount · Requires Steam AppID 3577060', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+          sbox: { ident: 'mount://worldwarlegion', note: 'Unity mount · Requires Steam AppID 3577060', href: null }
         },
         'milo': {
           title: 'Milo',
@@ -1189,7 +1189,7 @@
             { label: 'Weapon Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832853171' },
             { label: 'Prop Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3833393446' }
           ],
-          sbox: { ident: 'mount://milo', note: 'Unreal mount · Requires Steam AppID 2665020', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+          sbox: { ident: 'mount://milo', note: 'Unreal mount · Requires Steam AppID 2665020', href: null }
         },
         'twisted-tower': {
           title: 'Twisted Tower',
@@ -1206,7 +1206,7 @@
             { label: 'Weapon Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3833399473' },
             { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3833410239' }
           ],
-          sbox: { ident: 'mount://twistedtower', note: 'Unity mount · Requires Steam AppID 1575990', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+          sbox: { ident: 'mount://twistedtower', note: 'Unity mount · Requires Steam AppID 1575990', href: null }
         }
       };
 
@@ -1254,12 +1254,19 @@
         const small = document.createElement('small');
         small.textContent = game.sbox.note;
         info.append(code, small);
-        const mLink = document.createElement('a');
-        mLink.className = 'rm-pill';
-        mLink.href = game.sbox.href;
-        mLink.target = '_blank';
-        mLink.rel = 'noopener noreferrer';
-        mLink.textContent = 's&box Mount ↗';
+        let mLink;
+        if (game.sbox.href) {
+          mLink = document.createElement('a');
+          mLink.className = 'rm-pill';
+          mLink.href = game.sbox.href;
+          mLink.target = '_blank';
+          mLink.rel = 'noopener noreferrer';
+          mLink.textContent = 's&box Mount ↗';
+        } else {
+          mLink = document.createElement('span');
+          mLink.className = 'rm-pill rm-pill-muted';
+          mLink.textContent = 'In Testing';
+        }
         sboxBox.append(info, mLink);
         if (typeof repackDialog.showModal === 'function') repackDialog.showModal();
       };
