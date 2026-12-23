@@ -19,46 +19,41 @@ test('Apps replaces the public Worlds label without breaking existing section li
   assert.match(html, /id="worlds" aria-labelledby="worlds-title"/);
   assert.doesNotMatch(html, />Worlds<|Many worlds\./);
 });
-test('Repacks sits between Mods and Scale in both navs, the page, and the embed hash allowlist', () => {
+test('Unified Workshop keeps Original Addons and game-only Repacks overlay with embed allowlist', () => {
   const header = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
   const footer = html.match(/<nav class="illicit-links"[\s\S]*?<\/nav>/)[0];
   for (const nav of [header, footer]) {
-    const mods = nav.indexOf('href="#mods">Mods');
-    const repacks = nav.indexOf('href="#repacks">Repacks');
+    const apps = nav.indexOf('href="#worlds">Apps');
+    const games = nav.indexOf('href="#games">Games');
+    const workshop = nav.indexOf('href="#mods">Workshop');
+    const platform = nav.indexOf('href="#platform">Platform');
     const scale = nav.indexOf('href="#funds">Scale');
-    assert.ok(mods !== -1 && repacks !== -1 && scale !== -1, nav.slice(0, 80));
-    assert.ok(mods < repacks && repacks < scale);
+    assert.ok(apps !== -1 && games !== -1 && workshop !== -1 && platform !== -1 && scale !== -1, nav.slice(0, 120));
+    assert.ok(apps < games && games < workshop && workshop < platform && platform < scale);
   }
   const modsSection = html.indexOf('id="mods"');
   const repacksSection = html.indexOf('id="repacks" aria-labelledby="repacks-title"');
-  const fundsSection = html.indexOf('id="funds"');
-  assert.ok(modsSection < repacksSection && repacksSection < fundsSection);
-  const section = html.slice(repacksSection, fundsSection);
+  const platformSection = html.indexOf('id="platform"');
+  assert.ok(modsSection < repacksSection && repacksSection < platformSection);
+  const section = html.slice(repacksSection, platformSection);
   assert.match(section, /id="repacks-title">Repacks</);
-  assert.match(section, /class="mod-grid"/);
-  const cards = [
-    ['3817814674', 'White Knuckle Prop Pack', '60 Active Subscribers', 'Last Updated Oct 13, 2026', 'white-knuckle-prop-pack.webp', 'white-knuckle-prop-pack.jpg'],
-    ['3832775332', 'Hood Warfare Character Pack', '19 Active Subscribers', 'Last Updated Nov 9, 2026', 'hood-warfare-character-pack.webp', 'hood-warfare-character-pack.jpg'],
-    ['3832776416', 'World War Legion Character Pack', '18 Active Subscribers', 'Last Updated Nov 3, 2026', 'world-war-legion-characters.webp', 'world-war-legion-characters.png'],
-    ['3832764386', 'Milo Character Pack', '13 Active Subscribers', 'Last Updated Nov 4, 2026', 'milo-character-pack.webp', 'milo-character-pack.jpg']
-  ];
-  let cursor = 0;
-  for (const [id, name, subscribers, updated, webp, original] of cards) {
-    const card = section.indexOf(`filedetails/?id=${id}`);
-    assert.ok(card > cursor, id);
-    cursor = card;
-    const item = section.slice(card, section.indexOf('</li>', card));
-    assert.match(item, new RegExp(`class="mod-name">${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span>`));
-    assert.match(item, new RegExp(subscribers));
-    assert.match(item, new RegExp(updated));
-    assert.match(item, /alt="Garry's Mod"/);
-    assert.match(item, new RegExp(`srcset="\\./assets/mods/${webp}"`));
-    assert.match(item, new RegExp(`src="\\./assets/mods/${original}"`));
-    assert.ok(fs.existsSync(path.join(__dirname, '../assets/mods', webp)));
-    assert.ok(fs.existsSync(path.join(__dirname, '../assets/mods', original)));
+  assert.match(section, /class="repack-grid"/);
+  for (const [slug, name, img] of [
+    ['white-knuckle', 'White Knuckle', 'white-knuckle.jpg'],
+    ['hood-warfare', 'Hood Warfare', 'hood-warfare.jpg'],
+    ['world-war-legion', 'World War Legion', 'world-war-legion.jpg'],
+    ['milo', 'Milo', 'milo.jpg'],
+    ['twisted-tower', 'Twisted Tower', 'twisted-tower.jpg']
+  ]) {
+    assert.match(section, new RegExp(`data-repack-game="${slug}"`));
+    assert.match(section, new RegExp(`class="repack-name">${name}</span>`));
+    assert.ok(fs.existsSync(path.join(__dirname, '../assets/repacks', img)));
   }
+  assert.match(html, /id="repack-dialog"/);
+  assert.match(html, /Takedown Policy/);
+  assert.match(html, /s&amp;box Mount/);
   const embed = fs.readFileSync(path.join(__dirname, '../mmm-embed.html'), 'utf8');
-  assert.match(embed, /#\(\?:home\|platform\|worlds\|mods\|repacks\|funds\|donate\|about\|contact\|crypto-\(\?:btc\|eth\|sol\|tron\|stellar\)\)/);
+  assert.match(embed, /#\(\?:home\|platform\|worlds\|games\|music\|credits\|mods\|repacks\|funds\|donate\|about\|contact\|crypto-\(\?:btc\|eth\|sol\|tron\|stellar\)\)/);
 });
 test('workshop titles wrap in full beside a top-aligned icon, with stats sharing the row bottom', () => {
   assert.match(html, /\.mod-grid > li \{ display:flex; min-width:0; \}/);
@@ -95,18 +90,40 @@ test('sun and moon use centered SVG boxes instead of font-dependent glyphs', () 
   assert.match(html, /data-theme="light"\] \.theme-toggle \.theme-moon \{ display:block/);
   assert.doesNotMatch(html, /themeToggle.textContent|☀|☾/);
 });
-test('homepage links every current world with its own mark and concise moniker', () => {
+test('homepage showcases active apps, LockLink, Spawn games, and industry credits', () => {
   for (const [href, name, moniker] of [
+    ['https://omerta.chat/', 'Omerta Chat', 'One coin, many worlds...'],
+    ['https://chaster.app/', 'LockLink', 'One lock, every game.'],
     ['https://www.cod.city/', 'Cod City', 'Call it what you want...'],
     ['https://www.gk.style/', 'gKnuckle', 'A mix of old &amp; new...']
   ]) {
-    assert.match(html, new RegExp(`href="${href.replaceAll('.', '\\.')}`));
-    assert.match(html, new RegExp(`<h3>${name}</h3><p>${moniker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+    assert.match(html, new RegExp(`href="${href.replaceAll('.', '\\.')}"`));
+    assert.match(html, new RegExp(`<h3>${name}</h3>\\s*<p>${moniker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
   }
+  assert.match(html, /href="https:\/\/vandambash\.com\/"/);
+  assert.match(html, /href="https:\/\/vandamebash\.com\/"/);
+  assert.match(html, /data-build="locklink">Build #e394c97</);
+  assert.match(html, />Chaster</);
+  assert.match(html, />ThreeJS</);
+  assert.match(html, /href="https:\/\/www\.spawn\.co\/@mobs2r\/midnight-eight"/);
+  assert.match(html, /href="https:\/\/www\.spawn\.co\/@offmylawn\/moving-day"/);
+  assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/1786950\/Klaus_Veens_Treason\/"/);
+  assert.match(html, /href="https:\/\/xplay\.gg\/"/);
+  assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/906930\/LEAP\/"/);
+  assert.doesNotMatch(html, />Credits<|Games &amp; Credits/);
+  assert.match(html, /Online<\/span><span class="mod-stat">Last Updated /);
+  assert.match(html, /5,327 In Game<\/span><span class="mod-stat">9,178,299 Users/);
+  assert.match(html, /id="music" aria-labelledby="music-title"/);
+  assert.match(html, /href="https:\/\/soundcloud\.com\/mobs2r\/sets\/lil-orb"/);
+  assert.match(html, /href="https:\/\/soundcloud\.com\/mobs2r\/calle_summer"/);
+  assert.match(html, /id="detail-dialog"/);
+  assert.doesNotMatch(html, /Atlantis Chat|BestBot|Vista Hearts|LimbLab|Saskanuisance/i);
+  assert.match(html, /class="world-symbol locklink-ghost"/);
   assert.match(html, /class="world-symbol codcity-skull"/);
   assert.match(html, /class="world-symbol gknuckle-mark"/);
   assert.match(html, /Build #e0f83a3/);
   assert.match(html, /Build #6b7e0a4/);
+  assert.doesNotMatch(html, /--omerta-mark:\s*#39ff14/i);
 });
 
 test('the mmm.page embed lives at the repository root and frames the published site', () => {

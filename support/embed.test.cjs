@@ -29,6 +29,10 @@ test('public embed has one viewport scroll owner and matching favicon', () => {
   assert.match(app.document.documentElement.style.cssText, /overflow:hidden/);
   assert.equal(app.src(), 'https://mobs2r.github.io/illicit-page/#donate');
   assert.equal(app.icon.href, 'https://mobs2r.github.io/illicit-page/assets/favicon.png');
+  app.location.hash = '#games'; app.events.hashchange();
+  assert.equal(app.src(), 'https://mobs2r.github.io/illicit-page/#games');
+  app.location.hash = '#credits'; app.events.hashchange();
+  assert.equal(app.src(), 'https://mobs2r.github.io/illicit-page/#credits');
   app.location.hash = '#repacks'; app.events.hashchange();
   assert.equal(app.src(), 'https://mobs2r.github.io/illicit-page/#repacks');
   app.location.hash = '#contact'; app.events.hashchange();

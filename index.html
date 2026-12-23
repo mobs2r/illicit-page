@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Illicit Corporation is a Métis-founded studio in Saskatoon. Identity, communities, games, and the tools that connect them.">
-  <meta name="theme-color" content="#101318">
+  <meta name="description" content="Illicit Corporation is a Métis-founded independent R&amp;D lab in Saskatoon. Apps, games, mods, and infrastructure.">
+  <meta name="theme-color" content="#11071a">
   <meta property="og:title" content="Illicit Corporation">
-  <meta property="og:description" content="A Métis-founded studio in Saskatoon. One foundation for chat, games, identity, and the tools underneath.">
+  <meta property="og:description" content="One foundation. Many apps. A Métis-founded lab in Saskatoon.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://illicit.page/">
   <meta property="og:site_name" content="Illicit Corporation">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Illicit Corporation wordmark">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Illicit Corporation">
-  <meta name="twitter:description" content="A Métis-founded studio in Saskatoon. One foundation for chat, games, identity, and the tools underneath.">
+  <meta name="twitter:description" content="One foundation. Many apps. A Métis-founded lab in Saskatoon.">
   <meta name="twitter:image" content="https://mobs2r.github.io/illicit-page/assets/og.png">
   <meta name="twitter:image:alt" content="Illicit Corporation wordmark">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
   <link rel="apple-touch-icon" href="./assets/favicon.png">
   <link rel="canonical" href="https://illicit.page/">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"Illicit Corporation","url":"https://illicit.page/","email":["biz@illicit.page","promo@illicit.page"],"address":{"@type":"PostalAddress","streetAddress":"310 Wall Street","addressLocality":"Saskatoon","addressRegion":"Saskatchewan","postalCode":"S7K 1N7","addressCountry":"CA"}}
+    {"@context":"https://schema.org","@type":"Organization","name":"Illicit Corporation","legalName":"Illicit Interactive Corporation","url":"https://illicit.page/","email":["biz@illicit.page","promo@illicit.page"],"address":{"@type":"PostalAddress","streetAddress":"310 Wall Street","addressLocality":"Saskatoon","addressRegion":"Saskatchewan","postalCode":"S7K 1N7","addressCountry":"CA"}}
   </script>
   <link rel="preload" href="./assets/fonts/questrial-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -52,408 +52,564 @@
     @font-face { font-family:Questrial; font-style:normal; font-weight:400; font-display:swap; src:url("./assets/fonts/questrial-vietnamese.woff2") format("woff2"); unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
     @font-face { font-family:Questrial; font-style:normal; font-weight:400; font-display:swap; src:url("./assets/fonts/questrial-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
     @font-face { font-family:Questrial; font-style:normal; font-weight:400; font-display:swap; src:url("./assets/fonts/questrial-latin.woff2") format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    /* Y2K Cyber-Girlypop Retro Gloss — Midnight Chrome (Dark) & Strawberry Milk (Light) */
     :root {
       color-scheme: dark;
-      --bg:#101318; --surface:#171b21; --raised:#1e242c; --line:#343b45;
-      --text:#f3f1ec; --muted:#b7c0ca; --copy:#d5dde6;
-      --red:#f1857d; --blue:#88bcf0; --gold:#f1cc86; --green:#92d7b1; --omerta-mark:#a51f24;
+      --bg: #11071a;
+      --surface: #1b0d2a;
+      --raised: #27133c;
+      --glass: rgba(31, 14, 48, 0.76);
+      --glass-strong: rgba(23, 10, 36, 0.92);
+      --line: rgba(255, 168, 224, 0.24);
+      --line-strong: rgba(255, 198, 238, 0.42);
+      --line-hover: rgba(112, 240, 255, 0.78);
+      --glass-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.78), 0 0 28px -14px rgba(255, 92, 184, 0.34), inset 0 1px 0 rgba(255, 235, 250, 0.32);
+      --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 180, 236, 0.06) 34%, transparent 50%);
+      --text: #fff5fc;
+      --copy: #e7d1f2;
+      --muted: #be9bd1;
+      --pink: #ff6ec7;
+      --cyan: #5ceeff;
+      --blue: #67d8ff;
+      --red: #ff5c8a;
+      --gold: #ffe066;
+      --green: #68ffbd;
+      --plum: #ff8ae2;
+      --rose: #ff77bd;
+      --teal: #5ceeff;
+      --amber: #ffae4d;
+      --omerta-mark: #ff3366;
+      --nav-pill: linear-gradient(180deg, rgba(255, 126, 206, 0.42), rgba(164, 88, 255, 0.32));
+      --nav-pill-border: rgba(255, 214, 242, 0.56);
+      --nav-pill-ink: #ffffff;
+      --chip-bg: rgba(255, 160, 226, 0.11);
+      --chip-hover: rgba(255, 160, 226, 0.22);
+      --frame-bg: #140822;
+      --hero-grad: linear-gradient(96deg, #ff79ce 0%, #ffe0f5 46%, #64f0ff 100%);
       --sans: Questrial, "Segoe UI", system-ui, sans-serif;
       --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
     }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fff1f9;
+      --surface: #ffffff;
+      --raised: #ffe2f3;
+      --glass: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 250, 254, 0.94);
+      --line: rgba(214, 56, 148, 0.22);
+      --line-strong: rgba(196, 36, 132, 0.38);
+      --line-hover: rgba(214, 31, 138, 0.72);
+      --glass-shadow: 0 16px 34px -16px rgba(176, 46, 140, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.85) inset, inset 0 2px 0 #ffffff;
+      --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 222, 244, 0.24) 36%, transparent 52%);
+      --text: #250b2e;
+      --copy: #4e275c;
+      --muted: #7c518b;
+      --pink: #d91b88;
+      --cyan: #0077cc;
+      --blue: #0077cc;
+      --red: #d4194b;
+      --gold: #a35900;
+      --green: #0a8254;
+      --plum: #b81e8c;
+      --rose: #cc1b78;
+      --teal: #0077a8;
+      --amber: #c25700;
+      --omerta-mark: #d41548;
+      --nav-pill: linear-gradient(180deg, #ff70c4, #d91b88);
+      --nav-pill-border: rgba(180, 14, 108, 0.45);
+      --nav-pill-ink: #ffffff;
+      --chip-bg: rgba(217, 27, 136, 0.08);
+      --chip-hover: rgba(217, 27, 136, 0.16);
+      --frame-bg: #fce8f5;
+      --hero-grad: linear-gradient(96deg, #d91b88 0%, #8b2be2 54%, #0077cc 100%);
+    }
+
     * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; min-width:320px; background:var(--bg); color:var(--text); font:16px/1.55 var(--sans); }
+    html { scroll-behavior:smooth; background:var(--bg); }
+    body { margin:0; min-width:320px; background:transparent; color:var(--text); font:16px/1.5 var(--sans); }
     button { font:inherit; }
-    button,a { -webkit-tap-highlight-color:transparent; }
+    button, a { -webkit-tap-highlight-color:transparent; }
     a { color:inherit; }
-    a:focus-visible,button:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
-    .shell { width:min(1120px,calc(100% - 48px)); margin:auto; }
-    .site-header { position:sticky; z-index:20; top:0; border-bottom:1px solid #ffffff16; background:#101318eb; backdrop-filter:blur(18px); }
-    .header-inner { display:flex; align-items:center; justify-content:space-between; gap:28px; min-height:82px; }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--pink); outline-offset:3px; box-shadow:0 0 0 6px color-mix(in srgb, var(--pink) 28%, transparent); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* Y2K Retro Grid + Dreamy Iridescent Slop Backdrop */
+    .page-texture {
+      position:fixed; z-index:-1; inset:0; pointer-events:none;
+      background-color:var(--bg);
+      background-image:
+        url("./assets/grain.png"),
+        linear-gradient(rgba(255, 110, 199, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(92, 238, 255, 0.055) 1px, transparent 1px),
+        radial-gradient(ellipse 62% 48% at 12% 8%, rgba(255, 72, 184, 0.34) 0%, transparent 60%),
+        radial-gradient(ellipse 56% 46% at 88% 20%, rgba(72, 224, 255, 0.24) 0%, transparent 58%),
+        radial-gradient(ellipse 60% 48% at 72% 94%, rgba(176, 86, 255, 0.30) 0%, transparent 60%),
+        linear-gradient(165deg, #13071f 0%, #1b0c2e 50%, #0d0719 100%);
+      background-repeat:repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      background-size:128px 128px, 34px 34px, 34px 34px, auto, auto, auto, auto;
+    }
+    .page-texture::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px);
+    }
+    :root[data-theme="light"] .page-texture {
+      background-image:
+        url("./assets/grain.png"),
+        linear-gradient(rgba(217, 27, 136, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 119, 204, 0.05) 1px, transparent 1px),
+        radial-gradient(ellipse 64% 48% at 10% 4%, rgba(255, 168, 224, 0.65) 0%, transparent 58%),
+        radial-gradient(ellipse 56% 48% at 92% 16%, rgba(164, 236, 255, 0.62) 0%, transparent 58%),
+        radial-gradient(ellipse 62% 46% at 75% 96%, rgba(214, 182, 255, 0.56) 0%, transparent 58%),
+        linear-gradient(165deg, #fff4fa 0%, #f6ecff 52%, #e9f7ff 100%);
+    }
+    :root[data-theme="light"] .page-texture::after { opacity:0.35; }
+
+    .shell { width:min(1120px, calc(100% - 48px)); margin:auto; }
+    .skip { position:absolute; left:16px; top:-52px; z-index:40; padding:10px 14px; border-radius:999px; background:var(--pink); color:#fff; text-decoration:none; }
+    .skip:focus { top:12px; }
+
+    /* Shared Chrome-Gel Surfaces */
+    .site-header, .product, .mod-grid a, .cost-list, .cost-total, .action, .currency-switch, .header-link, .theme-toggle, .nav-toggle, .illicit-footer, .game-card, .repack-card {
+      background:var(--glass-strong);
+      border:1px solid var(--line);
+      box-shadow:var(--glass-shadow);
+    }
+    @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+      .site-header, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart, .action, .currency-switch, .header-link, .theme-toggle, .nav-toggle, .site-nav, .illicit-footer, .world, .game-card, .repack-card {
+        -webkit-backdrop-filter:blur(18px) saturate(1.75);
+        backdrop-filter:blur(18px) saturate(1.75);
+      }
+      .site-header, .site-nav, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart, .game-card, .repack-card { background:var(--glass); }
+    }
+
+    /* Header & Glossy Capsule Navigation */
+    .site-header { position:sticky; z-index:20; top:0; border-width:0 0 1px; border-radius:0; }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:76px; }
     .brand { display:inline-flex; align-items:center; gap:13px; text-decoration:none; white-space:nowrap; }
-    .brand-mark { position:relative; display:grid; place-items:center; width:38px; height:38px; border:1px solid #67717d; border-radius:10px; font-size:20px; letter-spacing:-.04em; }
-    .brand-mark::before,.brand-mark::after { position:absolute; top:0; left:0; content:""; width:6px; height:6px; border-radius:50%; offset-path:path("M 10 .5 H 28 Q 37.5 .5 37.5 10 V 28 Q 37.5 37.5 28 37.5 H 10 Q .5 37.5 .5 28 V 10 Q .5 .5 10 .5 Z"); offset-rotate:0deg; animation:brand-orbit 12s linear infinite; pointer-events:none; }
-    .brand-mark::before { background:var(--red); box-shadow:0 0 12px var(--red); }
-    .brand-mark::after { background:var(--blue); box-shadow:0 0 12px var(--blue); animation-delay:-6s; }
+    .brand-mark {
+      position:relative; display:grid; place-items:center; width:39px; height:39px;
+      border:1px solid var(--line-strong); border-radius:12px;
+      background:linear-gradient(155deg, rgba(255, 110, 199, 0.24), rgba(92, 238, 255, 0.16));
+      box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 18px -4px color-mix(in srgb, var(--pink) 55%, transparent);
+      font-size:20px; letter-spacing:-.04em;
+    }
+    .brand-mark::before, .brand-mark::after {
+      position:absolute; top:0; left:0; content:""; width:6.5px; height:6.5px; border-radius:50%;
+      offset-path:path("M 10 .5 H 28 Q 37.5 .5 37.5 10 V 28 Q 37.5 37.5 28 37.5 H 10 Q .5 37.5 .5 28 V 10 Q .5 .5 10 .5 Z");
+      offset-rotate:0deg; animation:brand-orbit 10s linear infinite; pointer-events:none;
+    }
+    .brand-mark::before { background:var(--pink); box-shadow:0 0 12px var(--pink); }
+    .brand-mark::after { background:var(--cyan); box-shadow:0 0 12px var(--cyan); animation-delay:-5s; }
     @keyframes brand-orbit { from { offset-distance:0%; } to { offset-distance:100%; } }
-    .brand-copy { display:flex; flex-direction:column; font-size:15px; letter-spacing:.16em; line-height:1.1; text-transform:uppercase; }
-    .brand-copy small { margin-top:5px; color:var(--muted); font-size:10px; letter-spacing:.28em; }
+    .brand-copy { display:flex; flex-direction:column; font-size:15px; letter-spacing:.17em; line-height:1.1; text-transform:uppercase; }
+    .brand-copy small { margin-top:4px; color:var(--pink); font-size:10px; letter-spacing:.28em; }
     @media (hover:hover) and (prefers-reduced-motion:no-preference) {
       .brand:hover .brand-copy, .brand:focus-visible .brand-copy { animation:brand-glitch .42s steps(2, end) 1; }
     }
     @keyframes brand-glitch {
-      30% { transform:translateX(-1px); text-shadow:1px 0 #f1857d, -1px 0 #88bcf0; }
-      60% { transform:translateX(1px); text-shadow:-1px 0 #f1857d, 1px 0 #88bcf0; }
+      30% { transform:translateX(-1px); text-shadow:1.5px 0 var(--pink), -1.5px 0 var(--cyan); }
+      60% { transform:translateX(1px); text-shadow:-1.5px 0 var(--pink), 1.5px 0 var(--cyan); }
     }
-    .header-link,.theme-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #6a7d88; border-radius:10px; background:#ffffff06; color:var(--text); line-height:1; flex:0 0 44px; }
-    .header-link { text-decoration:none; color:#fff; }
-    .header-link svg { display:block; width:21px; height:21px; }
-    .header-link:hover,.theme-toggle:hover { background:#ffffff12; }
+
+    .site-nav { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:2px; padding:4px; border:1px solid var(--line-strong); border-radius:999px; background:var(--glass); box-shadow:inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 24px -12px color-mix(in srgb, var(--pink) 35%, transparent); }
+    .nav-indicator {
+      position:absolute; z-index:0; top:0; left:0; height:0; width:0; border-radius:999px; pointer-events:none;
+      background:var(--nav-pill);
+      border:1px solid var(--nav-pill-border);
+      box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px -4px color-mix(in srgb, var(--pink) 55%, transparent);
+      transition:transform .16s cubic-bezier(.2,.8,.2,1), width .16s cubic-bezier(.2,.8,.2,1), height .16s cubic-bezier(.2,.8,.2,1);
+    }
+    .site-nav a { position:relative; z-index:1; padding:8px 13px; border:0; border-radius:999px; color:var(--muted); font-size:14px; text-decoration:none; overflow:hidden; transition:color .16s ease; }
+    .site-nav a:hover { color:var(--text); }
+    .site-nav a.is-current { color:var(--nav-pill-ink); text-shadow:0 1px 8px rgba(0, 0, 0, 0.25); }
+    .site-nav a::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; background:radial-gradient(64px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--pink) 28%, transparent), transparent 65%); transition:opacity .2s ease; }
+    .site-nav a:hover::after, .site-nav a:focus-visible::after { opacity:1; }
+
     .header-tools { display:flex; align-items:center; gap:8px; }
+    .header-link, .theme-toggle { display:grid; place-items:center; width:42px; height:42px; padding:0; border-radius:999px; color:var(--text); line-height:1; flex:0 0 42px; transition:background .16s ease, border-color .16s ease, transform .14s ease; }
+    .header-link { text-decoration:none; }
+    .header-link svg { display:block; width:20px; height:20px; }
+    .header-link:hover, .theme-toggle:hover { border-color:var(--line-hover); background:var(--chip-hover); }
     .theme-toggle { cursor:pointer; }
     .theme-toggle svg { display:block; width:22px; height:22px; grid-area:1 / 1; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
     .theme-toggle .theme-moon { display:none; }
     :root[data-theme="light"] .theme-toggle .theme-sun { display:none; }
     :root[data-theme="light"] .theme-toggle .theme-moon { display:block; }
-    .hero { position:relative; overflow:hidden; isolation:isolate; padding:88px 0 76px; border-bottom:1px solid #ffffff12; background:radial-gradient(ellipse at 78% 48%,#24324b 0%,#111927 53%,#101318 88%); }
-    .hero-canvas { position:absolute; z-index:0; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
-    .hero::before { position:absolute; z-index:1; inset:0; content:""; pointer-events:none; background:linear-gradient(90deg,#101318 0%,#101318ee 25%,#101318a8 47%,transparent 83%),linear-gradient(0deg,#101318 0%,transparent 18%); }
-    .hero > .shell { position:relative; z-index:2; }
-    h1,h2,h3,p { margin-top:0; }
-    h1 { max-width:16ch; margin:0 0 18px; font-size:clamp(46px,6.6vw,92px); font-weight:400; line-height:1.02; letter-spacing:-.03em; }
-    h1 em { display:block; color:var(--blue); font-style:normal; }
-    .hero-intro { max-width:38rem; margin-bottom:28px; color:#d5dde6; font-size:clamp(17px,1.5vw,20px); line-height:1.5; }
-    .hero-word-window { position:relative; display:inline-block; width:15ch; height:1.55em; overflow:hidden; vertical-align:bottom; white-space:nowrap; }
-    .hero-word { position:absolute; inset:0 auto auto 0; color:var(--blue); font-weight:400; opacity:0; transform:translate3d(0,105%,0); transition:transform .8s cubic-bezier(.37,0,.22,1),opacity .8s ease; will-change:transform,opacity; }
-    .hero-word.is-current { opacity:1; transform:translate3d(0,0,0); }
-    .hero-word.is-leaving { opacity:0; transform:translate3d(0,-105%,0); }
-    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    .actions { display:flex; flex-wrap:wrap; gap:10px; }
-    .action { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:50px; padding:12px 18px; border:1px solid #596676; border-radius:10px; background:#ffffff06; font-size:17px; text-decoration:none; transition:transform .18s ease,background .18s ease,border-color .18s ease; }
-    .action:hover { transform:translateY(-2px); border-color:#b1c3d6; background:#ffffff12; }
-    .action-primary { border-color:#aec8e5; background:#b9d5ef; color:#101820; }
-    .action-primary:hover { background:#d4e7f8; }
-    section { scroll-margin-top:100px; }
-    .section { padding:72px 0; }
-    .label { color:var(--gold); font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
-    .product-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-    .product { display:flex; flex-direction:column; min-width:0; min-height:188px; padding:24px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,#1c2229,#15191f); }
-    .product-top { display:flex; justify-content:space-between; gap:14px; align-items:start; }
-    .product-icon { display:grid; place-items:center; width:36px; height:36px; border:1px solid currentColor; border-radius:9px; font-size:16px; }
-    .product-icon.blue { color:var(--blue); } .product-icon.red { color:var(--red); } .product-icon.gold { color:var(--gold); } .product-icon.green { color:var(--green); }
-    .analytics-icon { width:20px; height:20px; fill:currentColor; }
-    .product h3 { margin:22px 0 8px; font-size:22px; font-weight:400; letter-spacing:-.02em; }
-    .product p { margin:0; color:var(--copy); font-size:15px; line-height:1.5; }
-    .product p + p { margin-top:10px; }
-    .product a { color:var(--blue); }
-    .worlds { padding-top:0; }
-    .world-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .world { position:relative; min-height:236px; overflow:hidden; padding:28px; border:1px solid var(--line); border-radius:16px; text-decoration:none; transition:border-color .2s ease,transform .2s ease; }
-    .world:hover { transform:translateY(-3px); border-color:#9daab8; }
-    .world.omerta { background:radial-gradient(circle at 83% 48%,#8f302c55,transparent 35%),linear-gradient(110deg,#2b1c1d,#17191e); }
-    .world.atlantis { background:radial-gradient(circle at 84% 50%,#2e73b055,transparent 35%),linear-gradient(110deg,#1b2532,#17191e); }
-    .world.codcity { background:radial-gradient(circle at 84% 50%,#a4d8bd3d,transparent 36%),linear-gradient(110deg,#102319,#07120b); }
-    .world.gknuckle { background:radial-gradient(circle at 84% 50%,#c5ced74a,transparent 36%),linear-gradient(110deg,#252b31,#17191e); }
-    .world > .world-sigil { position:absolute; z-index:2; top:50%; right:28px; left:auto; display:grid; place-items:center; width:112px; height:112px; margin:0; transform:translateY(-50%); border:1px solid currentColor; border-radius:50%; font:40px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif; font-variant-emoji:emoji; text-shadow:0 0 18px currentColor; }
-    .world > .world-sigil > svg { display:block; width:52px; height:52px; }
-    .world-zap { fill:var(--omerta-mark); filter:drop-shadow(0 0 12px var(--omerta-mark)); }
-    .world-symbol { overflow:visible; }
-    .codcity-skull { fill:currentColor; filter:drop-shadow(0 0 9px currentColor); }
-    .gknuckle-mark { filter:drop-shadow(0 0 8px #c7d0d866); }
-    .gknuckle-mark .gmod-g { fill:currentColor; }
-    .omerta .world-sigil { color:var(--red); } .atlantis .world-sigil { color:var(--blue); } .codcity .world-sigil { color:#a4d8bd; } .gknuckle .world-sigil { color:#c7d0d8; }
-    .world .label { color:#d9dadb; }
-    .world .build-label { color:var(--gold); text-transform:none; letter-spacing:.04em; font-size:13px; }
-    .world h3 { position:relative; max-width:calc(100% - 148px); margin:56px 0 6px; font-size:32px; font-weight:400; letter-spacing:-.03em; }
-    .world p { position:relative; max-width:calc(100% - 148px); margin:0; color:#d5dde4; font-size:15px; line-height:1.45; }
-    .world .arrow { position:absolute; right:22px; bottom:18px; font-size:20px; }
-    .mods { padding-top:8px; }
-    .mods-head { display:flex; align-items:end; justify-content:space-between; gap:24px 40px; margin-bottom:28px; }
-    .mods-copy { max-width:40rem; }
-    .mods h2 { margin:0 0 10px; font-size:clamp(32px,4vw,44px); font-weight:400; letter-spacing:-.03em; }
-    .mods-intro { margin:0; color:var(--copy); font-size:16px; }
-    .mods-group + .mods-group { margin-top:28px; }
-    .mods-group h3,.panel-label { margin:0 0 12px; color:var(--gold); font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; }
-    .panel-label { margin-top:28px; }
-    .mod-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; align-items:stretch; }
-    .mod-grid > li { display:flex; min-width:0; }
-    .mod-grid a { display:flex; flex:1; flex-direction:column; gap:6px; width:100%; min-width:0; padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg,#1c2229,#15191f); text-decoration:none; transition:border-color .2s ease,transform .2s ease; }
-    .mod-grid a:hover { transform:translateY(-2px); border-color:#9daab8; }
-    .mod-heading { display:flex; align-items:flex-start; gap:8px; min-width:0; }
-    .mod-game { width:20px; height:20px; flex:0 0 auto; margin-top:2px; border-radius:4px; }
-    .mod-name { min-width:0; flex:1; font-size:18px; line-height:1.3; letter-spacing:-.02em; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:break-word; }
-    .mod-stat { color:var(--muted); font-size:14px; }
-    .mod-heading + .mod-stat { margin-top:auto; }
-    .skip { position:absolute; left:16px; top:-48px; z-index:40; padding:10px 14px; border-radius:9px; background:var(--blue); color:#101318; text-decoration:none; }
-    .skip:focus { top:12px; }
-    .site-nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
-    .site-nav a { color:var(--muted); font-size:14px; text-decoration:none; padding-bottom:3px; border-bottom:2px solid transparent; }
-    .site-nav a:hover { color:var(--text); }
-    .site-nav a.is-current { color:var(--text); border-bottom-color:var(--gold); }
-    section[id] { scroll-margin-top:var(--section-offset,92px); }
-    .section-head { max-width:44rem; margin-bottom:28px; }
-    .section-head h2 { margin:0 0 10px; font-size:clamp(32px,4vw,48px); font-weight:400; letter-spacing:-.03em; }
-    .lede { margin:0; color:var(--copy); font-size:18px; line-height:1.5; }
-    .about-copy { max-width:46rem; margin:0; color:var(--copy); font-size:18px; line-height:1.55; }
-    .about-copy + .about-copy { margin-top:20px; }
-    .stack { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
-    .stack li { padding:6px 10px; border:1px solid var(--line); border-radius:999px; color:var(--copy); font-size:14px; }
-    .funds-top { display:grid; grid-template-columns:minmax(260px,340px) minmax(0,1fr); align-items:end; gap:16px 28px; margin-bottom:22px; }
-    .funds-top .section-head { margin:0; }
-    .funds-top h2 { margin:0; }
-    .currency-switch { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); width:100%; gap:3px; padding:4px; border:1px solid var(--line); border-radius:22px; background:#ffffff08; }
-    .currency-switch button { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:38px; padding:4px; border:0; border-radius:999px; background:transparent; color:var(--muted); cursor:pointer; font-size:14px; }
-    .currency-symbol { opacity:.8; }
-    :root[data-theme="light"] .currency-symbol { opacity:1; }
-    .currency-switch button[aria-checked="true"] { background:var(--text); color:var(--bg); }
-    .funds-board { display:grid; grid-template-columns:minmax(260px,340px) minmax(0,1fr); gap:28px; align-items:start; }
-    .cost-chart { position:relative; width:min(100%,340px); margin:0 auto; padding:10px; border:1px solid var(--glass-line); border-radius:50%; background:var(--glass-strong); box-shadow:var(--glass-shadow); }
-    .cost-chart svg { display:block; width:100%; height:auto; }
-    .cost-readout { position:absolute; left:50%; top:50%; width:44%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; pointer-events:none; }
-    .cost-readout strong { font-size:clamp(15px,1.6vw,20px); font-weight:400; letter-spacing:-.03em; line-height:1.15; text-wrap:balance; }
-    .cost-readout span { color:var(--muted); font-size:12px; line-height:1.3; }
-    .donut-slice { transition:opacity .2s ease, filter .2s ease; }
-    .cost-chart.is-active [data-slice] .donut-slice { opacity:.38; }
-    .cost-chart.is-active [data-slice].is-hot .donut-slice { opacity:1; filter:brightness(1.14); }
-    .cost-chart [data-slice]:focus-visible .donut-slice { outline:2px solid var(--blue); outline-offset:2px; }
-    .cost-list { margin:0; padding:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:linear-gradient(145deg,#1c2229,#15191f); }
-    .cost-group + .cost-group { border-top:1px solid var(--line); }
-    .cost-group h3 { margin:0; padding:12px 16px; background:#ffffff06; color:var(--muted); font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.08em; }
-    .cost-rows { margin:0; padding:0; list-style:none; }
-    .cost-rows li + li { border-top:1px solid var(--line); }
-    .cost-list li { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 16px; }
-    .cost-list li:hover, .cost-list li.is-hot { background:rgba(136,188,240,.16); }
-    .cost-list.is-active li { opacity:.55; }
-    .cost-list.is-active li.is-hot, .cost-list.is-active li:hover { opacity:1; }
-    .cost-name { min-width:0; overflow-wrap:anywhere; }
-    .cost-amount { color:var(--text); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .cost-total { display:flex; justify-content:space-between; gap:16px; margin:12px 0 0; padding:12px 16px; border:1px solid var(--line); border-radius:14px; background:#ffffff08; }
-    .support-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0 0; padding:0; list-style:none; }
-    .support-grid .pill { display:flex; align-items:center; gap:12px; min-height:76px; padding:14px 16px; border-radius:16px; font-size:18px; text-decoration:none; }
-    .support-grid .pill:hover { transform:translateY(-2px); }
-    .support-grid button.pill { width:100%; border:0; text-align:left; cursor:pointer; }
-    .support-grid button.pill:disabled { opacity:.55; cursor:wait; }
-    .support-grid img { width:25px; height:25px; flex:0 0 auto; border-radius:6px; }
-    .support-grid small { display:block; font-size:14px; line-height:1.2; }
-    .support-grid .pill[data-brand="kofi"] { background:#ff6433; color:#202020; }
-    .support-grid .pill[data-brand="patreon"] { background:#000; color:#fff; }
-    .support-grid .pill[data-brand="twitch"] { background:#9146ff; color:#fff; }
-    .support-grid .pill[data-brand="paypal"] { background:#002991; color:#fff; }
-    .support-grid .pill[data-brand="streamlabs"] { background:#80f5d2; color:#06221c; }
-    .support-grid .pill[data-brand="bmc"] { background:#ffdd00; color:#1a1400; }
-    .support-grid .pill[data-brand="github"] { background:#181717; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .pill[data-brand="throne"] { background:#7065f2; color:#0e0b1a; }
-    .support-grid .pill[data-brand="btc"] { background:#f7931a; color:#fff; }
-    .support-grid .pill[data-brand="eth"] { background:#627eea; color:#fff; }
-    .support-grid .pill[data-brand="sol"] { background:#9945ff; color:#fff; }
-    .support-grid .pill[data-brand="tron"] { background:#ef0027; color:#fff; }
-    .support-grid .pill[data-brand="stellar"] { background:#000; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .pill[data-crypto-wallet] img { filter:brightness(0) invert(1); }
-    :root[data-theme="light"] .support-grid .pill[data-crypto-wallet] { color:#111; }
-    :root[data-theme="light"] .support-grid .pill[data-crypto-wallet] img { filter:brightness(0); }
-    :root[data-theme="light"] .support-grid .pill[data-brand="stellar"] { background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgba(0,0,0,.18), inset 0 1px 0 #fff, 0 10px 22px rgba(0,0,0,.12); }
-    .support-grid button[data-copy-state="copied"] { outline:2px solid var(--text); outline-offset:3px; filter:brightness(1.12); }
-    .support-grid button[data-copy-state="error"] { outline:2px solid var(--red); outline-offset:3px; }
-    .support-grid .pill[data-brand="boosty"] { background:#141414; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .pill[data-brand="steam"] { background:#171a21; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .pill[data-brand="supertripland"] { background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgba(0,0,0,.18), inset 0 1px 0 #fff, 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .pill[data-brand="redcross"] { background:#cc0000; color:#fff; }
-    .support-grid .pill[data-brand="wwf"] { background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgba(0,0,0,.18), inset 0 1px 0 #fff, 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .pill[data-brand="salvation-army"] { background:#cc0000; color:#fff; }
-    .support-grid .pill[data-brand="extra-life"] { background:#0e7ca2; color:#fff; }
-    .support-grid .pill[data-brand="cinch"] { background:#111; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .pill[data-brand="rampage"] { background:#f8c705; color:#111; }
-    .support-grid .pill[data-brand="redcross"] img { padding:3px; background:#fff; }
-    .support-grid .pill[data-brand="salvation-army"] img { width:34px; height:40px; padding:0; border-radius:0; background:transparent; object-fit:contain; }
-    .support-grid .pill[data-brand="extra-life"] img { width:34px; height:34px; padding:0; border-radius:0; background:transparent; object-fit:contain; }
-    .pill-groups { display:flex; flex-direction:column; gap:26px; margin-top:32px; }
-    .group-label { margin:0 0 10px; color:var(--muted); font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.08em; }
-    .group-note { margin:0 0 10px; color:var(--copy); font-size:14px; line-height:1.45; }
-    .pill-group .support-grid { margin-top:0; }
-    .pill-mark { width:25px; height:25px; flex:0 0 auto; display:block; }
-    .support-grid .partner-pill { display:grid; grid-template-columns:25px minmax(0,1fr); grid-template-rows:auto auto; column-gap:12px; row-gap:2px; align-items:center; }
-    .support-grid .partner-pill .pill-link { display:contents; color:inherit; text-decoration:none; }
-    .support-grid .partner-pill img { grid-column:1; grid-row:1 / span 2; }
-    .support-grid .partner-pill .pill-name { grid-column:2; grid-row:1; min-width:0; text-transform:none; }
-    .support-grid .partner-pill .code-copy { grid-column:2; grid-row:2; justify-self:start; padding:0; border:0; background:transparent; color:inherit; font:inherit; font-size:14px; line-height:1.2; text-align:left; cursor:pointer; opacity:.8; }
-    .support-grid .partner-pill .code-copy:hover,
-    .support-grid .partner-pill .code-copy.is-copied { opacity:1; text-decoration:underline; text-underline-offset:2px; }
-    .support-grid .pill[data-brand="lis-skins"] { background:#ff7200; color:#161006; }
-    .support-grid .partner-pill[data-brand="lis-skins"] img { padding:2px; background:#111; border-radius:6px; }
-    .support-grid .pill[data-brand="xplay"] { background:#000; color:#f8f8f8; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(0,0,0,.16); }
-    .support-grid .partner-pill.has-no-icon { grid-template-columns:minmax(0,1fr); }
-    .support-grid .partner-pill.has-no-icon .pill-name,.support-grid .partner-pill.has-no-icon .code-copy { grid-column:1; }
-    .mod-frame { overflow:hidden; border-radius:10px; background:#12171e; aspect-ratio:1; }
-    .mod-frame picture { display:block; height:100%; }
-    .mod-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:transparent; }
-    :root[data-theme="light"] .mod-frame { background:#e6edf4; }
-    .studio { padding-top:36px; }
-    .studio-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:28px 64px; align-items:start; }
-    .studio h2 { margin:0 0 10px; color:var(--gold); font-size:12px; font-weight:400; letter-spacing:.16em; text-transform:uppercase; }
-    .studio-about { max-width:36rem; margin:0; font-size:20px; line-height:1.45; }
-    .contact-list { margin:0; padding:0; list-style:none; font-size:16px; line-height:1.5; }
-    .contact-list li + li { margin-top:8px; }
-    .contact-list a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
-    .contact-list a:hover { color:var(--text); }
-    .site-footer { padding:8px 0 48px; }
-    .illicit-footer { --if-ink:#f2f0eb; --if-dim:#c7cdd3; --if-soft:#aab2bc; --if-line:#ffffff1a; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding:18px 22px; border:1px solid var(--if-line); border-radius:18px; color:var(--if-ink); font:14px/1.5 var(--sans); }
-    .illicit-footer a { color:inherit; text-decoration:none; }
-    .illicit-footer .illicit-lockup { display:flex; align-items:center; gap:14px; }
-    .illicit-footer .illicit-mark { display:inline-flex; flex-direction:column; font-size:15px; letter-spacing:.16em; line-height:1.1; text-transform:uppercase; white-space:nowrap; }
-    .illicit-footer .illicit-mark small { margin-top:5px; color:var(--if-soft); font-size:10px; letter-spacing:.28em; }
-    .illicit-footer .illicit-links { display:flex; flex:1 1 auto; flex-wrap:wrap; justify-content:flex-end; gap:6px 18px; min-width:min(100%,16rem); font-size:14px; }
-    .illicit-footer .illicit-links a { padding:4px 0; color:var(--if-dim); }
-    .illicit-footer .illicit-links a > [aria-hidden="true"] { margin-left:.25em; }
-    .illicit-footer .illicit-links a[aria-current="page"] { color:var(--if-ink); }
-    .illicit-footer a:hover,.illicit-footer a:focus-visible { color:var(--if-ink); text-decoration:underline; text-underline-offset:4px; }
-    .illicit-footer a:focus-visible { outline:2px solid currentColor; outline-offset:3px; border-radius:2px; }
-    :root[data-theme="light"] { color-scheme:light; --bg:#f5f7fa; --surface:#fff; --raised:#eef2f6; --line:#cbd5e0; --text:#172332; --muted:#526173; --copy:#314556; --red:#a6333e; --blue:#2167a5; --gold:#80570d; --green:#1d7653; --omerta-mark:#39ff14; }
-    :root[data-theme="light"] .site-header { border-bottom-color:#d6dee7; background:#f9fbfce8; }
-    :root[data-theme="light"] .brand-mark::before { background:var(--green); box-shadow:0 0 12px var(--green); }
-    :root[data-theme="light"] .brand-mark::after { background:var(--gold); box-shadow:0 0 12px var(--gold); }
-    :root[data-theme="light"] .header-link,:root[data-theme="light"] .theme-toggle { border-color:#a9b8c8; background:#ffffffad; color:#1d2b3a; }
-    :root[data-theme="light"] .header-link { color:#181717; }
-    :root[data-theme="light"] .support-grid .pill[data-brand="github"] { background:#fff; color:#181717; box-shadow:inset 0 0 0 1px rgba(24,23,23,.22), inset 0 1px 0 #fff, 0 10px 22px rgba(0,0,0,.12); }
-    :root[data-theme="light"] .header-link:hover,:root[data-theme="light"] .theme-toggle:hover { background:#e9f0f7; }
-    :root[data-theme="light"] .hero { border-bottom-color:#dce4ed; background:radial-gradient(ellipse at 78% 48%,#dceafb 0%,#edf3fa 57%,#f5f7fa 90%); }
-    :root[data-theme="light"] .hero::before { background:linear-gradient(90deg,#f5f7fa 0%,#f5f7faf2 26%,#f5f7fab0 49%,transparent 85%),linear-gradient(0deg,#f5f7fa 0%,transparent 18%); }
-    :root[data-theme="light"] .hero-intro { color:#314556; }
-    :root[data-theme="light"] .action { border-color:#a7b8c9; background:#fff; color:#172332; }
-    :root[data-theme="light"] .action:hover { border-color:#5d7894; background:#eaf1f8; }
-    :root[data-theme="light"] .action-primary { border-color:#2167a5; background:#2167a5; color:#fff; }
-    :root[data-theme="light"] .action-primary:hover { background:#16558d; }
-    :root[data-theme="light"] .product { background:linear-gradient(145deg,#fff,#f3f6f9); }
-    :root[data-theme="light"] .mod-grid a,:root[data-theme="light"] .cost-list { background:linear-gradient(145deg,#fff,#f3f6f9); }
-    :root[data-theme="light"] .cost-total { background:#eef3f8; }
-    :root[data-theme="light"] .currency-switch { background:#fff; }
-    :root[data-theme="light"] .skip { color:#fff; }
-    :root[data-theme="light"] .mod-grid a:hover { border-color:#7b91a8; }
-    :root[data-theme="light"] .product p { color:#314556; }
-    :root[data-theme="light"] .world p { color:#314556; }
-    :root[data-theme="light"] .world.omerta { background:radial-gradient(circle at 83% 48%,#39ad3226,transparent 36%),linear-gradient(110deg,#f4fff2,#f3f6f9); }
-    :root[data-theme="light"] .world.atlantis { background:radial-gradient(circle at 84% 50%,#d2a13c2b,transparent 36%),linear-gradient(110deg,#fffaf0,#f3f6f9); }
-    :root[data-theme="light"] .world.codcity { background:radial-gradient(circle at 84% 50%,#a4d8bd66,transparent 36%),linear-gradient(110deg,#edf8f1,#e5eee9); }
-    :root[data-theme="light"] .world.gknuckle { background:radial-gradient(circle at 84% 50%,#aab6c25c,transparent 36%),linear-gradient(110deg,#f5f7f9,#e8edf1); }
-    :root[data-theme="light"] .omerta .world-sigil { color:var(--green); }
-    :root[data-theme="light"] .atlantis .world-sigil { color:var(--gold); }
-    :root[data-theme="light"] .codcity .world-sigil { color:#477b64; }
-    :root[data-theme="light"] .gknuckle .world-sigil { color:#667581; }
-    :root[data-theme="light"] .world:hover { border-color:#7b91a8; }
-    :root[data-theme="light"] .world .label { color:#425269; }
-    :root[data-theme="light"] .world .build-label { color:var(--gold); }
-    :root[data-theme="light"] .illicit-footer { --if-ink:#172332; --if-dim:#344a60; --if-soft:#526173; --if-line:#d5dee8; }
-    @media (min-width:901px) { .cost-chart { position:sticky; top:calc(var(--section-offset,92px) + 20px); } }
-    @media (max-width:900px) {
-      .shell { width:min(720px,calc(100% - 36px)); }
-      .header-link,.theme-toggle { width:44px; height:44px; }
-      .hero { padding:68px 0 56px; }
-      .studio-grid { grid-template-columns:1fr; gap:28px; }
-      .funds-board { grid-template-columns:1fr; }
-      .funds-top { grid-template-columns:1fr; }
-      .support-grid { grid-template-columns:1fr 1fr; }
-      .mod-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .site-nav { order:3; width:100%; padding-bottom:8px; }
-    }
-    @media (max-width:620px) {
-      .currency-switch { grid-template-columns:repeat(4,minmax(0,1fr)); }
-      .header-inner { min-height:70px; gap:10px; }
-      .brand-copy { font-size:13px; }
-      .brand-mark { width:33px; height:33px; }
-      .brand-mark::before,.brand-mark::after { offset-path:path("M 9 .5 H 24 Q 32.5 .5 32.5 9 V 24 Q 32.5 32.5 24 32.5 H 9 Q .5 32.5 .5 24 V 9 Q .5 .5 9 .5 Z"); }
-      .theme-toggle,.header-link { width:41px; height:41px; flex-basis:41px; }
-      .theme-toggle svg { width:20px; height:20px; }
-      .header-link svg { width:19px; height:19px; }
-      .site-footer { padding:4px 0 32px; }
-      .illicit-footer { align-items:flex-start; flex-direction:column; padding:16px; }
-      .illicit-footer .illicit-links { justify-content:flex-start; }
-      .hero { padding:56px 0 44px; }
-      h1 { font-size:clamp(38px,11vw,52px); }
-      .section { padding:52px 0; }
-      .product-grid,.world-grid,.mod-grid,.support-grid { grid-template-columns:1fr; }
-      .funds-top { align-items:flex-start; flex-direction:column; }
-      .mods-head { align-items:start; flex-direction:column; }
-      .product { min-height:0; }
-      .world { min-height:280px; }
-      .world p { max-width:16ch; }
-      .world > .world-sigil { right:18px; width:88px; height:88px; font-size:36px; }
-      .world > .world-sigil > svg { width:40px; height:40px; }
-      .world h3 { margin-top:40px; font-size:28px; }
-      .world h3,.world p { max-width:calc(100% - 112px); }
-      .illicit-footer .illicit-mark { font-size:14px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; }
-      .action,.world,.hero-word,.mod-shot,.support-grid .pill { transition:none; }
-      .brand-mark::before,.brand-mark::after { animation:none; }
-      .brand-mark::after { offset-distance:50%; }
-    }
-    :root {
-      --glass:rgba(18,22,28,.72);
-      --glass-strong:rgba(12,16,22,.84);
-      --glass-line:rgba(255,255,255,.28);
-      --glass-shadow:0 16px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.38);
-      --glass-sheen:linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.05) 26%, transparent 48%);
-    }
-    html { background:#07090c; }
-    html[data-theme="light"] { background:#e8edf1; }
-    html[data-theme="light"] {
-      --glass:rgba(255,255,255,.74);
-      --glass-strong:rgba(248,250,252,.88);
-      --glass-line:rgba(23,35,50,.16);
-      --glass-shadow:0 16px 36px rgba(40,60,90,.12), inset 0 1px 0 #fff;
-      --glass-sheen:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.28) 28%, transparent 50%);
-    }
-    body { background:transparent; }
-    .page-texture { position:fixed; z-index:-1; inset:0; pointer-events:none; background-color:#07090c; background-image:url("./assets/grain.png"), radial-gradient(ellipse at 18% 0%, #1a2420 0%, transparent 42%), radial-gradient(ellipse at 90% 100%, #2a181c 0%, transparent 36%), linear-gradient(165deg, #07090c, #10141a 55%, #0c1014); background-repeat:repeat, no-repeat, no-repeat, no-repeat; background-size:128px 128px, auto, auto, auto; }
-    .page-texture::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.55) 100%), repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 4px); opacity:.2; }
-    html[data-theme="light"] .page-texture { background-color:#e8edf1; background-image:url("./assets/grain.png"), radial-gradient(ellipse at 16% 0%, #d7e0e8 0%, transparent 46%), radial-gradient(ellipse at 86% 100%, #eadfe3 0%, transparent 40%), linear-gradient(165deg, #f2f4f6, #e8edf1 60%, #efeae6); }
-    html[data-theme="light"] .page-texture::after { background:radial-gradient(ellipse at center, transparent 58%, rgba(30,40,50,.28) 100%), repeating-linear-gradient(to bottom, rgba(20,30,40,.16) 0 1px, transparent 1px 4px); opacity:.14; }
-    .site-header, .product, .mod-grid a, .cost-list, .cost-total, .action, .currency-switch, .stack li, .header-link, .theme-toggle, .nav-toggle, .illicit-footer {
-      background:var(--glass-strong);
-      border-color:var(--glass-line);
-      box-shadow:var(--glass-shadow);
-    }
-    .world { border-color:var(--glass-line); box-shadow:var(--glass-shadow); }
-    .action-primary { background:linear-gradient(180deg,#e7f2fb,#9ec4e6); color:#101820; }
-    html[data-theme="light"] .action-primary { background:#2167a5; color:#fff; }
-    .hero { background:transparent; }
-    .hero::before { background:linear-gradient(90deg, rgba(12,16,22,.74), rgba(12,16,22,.28) 58%, transparent); }
-    html[data-theme="light"] .hero { background:transparent; }
-    html[data-theme="light"] .hero::before { background:linear-gradient(90deg, rgba(244,247,251,.86), rgba(244,247,251,.4) 58%, transparent); }
-    .site-header { border-bottom:1px solid var(--glass-line); }
-    .product, .world, .mod-grid a, .cost-list, .cost-total, .action, .currency-switch, .stack li, .header-link, .theme-toggle, .nav-toggle { position:relative; }
-    .product, .world, .mod-grid a { overflow:hidden; }
-    .product::before, .world::before, .mod-grid a::before {
-      content:""; position:absolute; z-index:0; inset:0; border-radius:inherit; pointer-events:none;
-      background:var(--glass-sheen);
-    }
-    .product > *, .world > *, .mod-grid a > * { position:relative; z-index:2; }
-    .product::after, .world::after, .mod-grid a::after {
-      content:""; position:absolute; z-index:1; top:-20%; bottom:-20%; left:-40%; width:34%; pointer-events:none;
-      background:linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
-      transform:translateX(-160%) rotate(14deg); transition:transform .75s ease;
-    }
-    .product:hover::after, .world:hover::after, .mod-grid a:hover::after { transform:translateX(420%) rotate(14deg); }
-    .tilt { transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
-    .tilt:hover { --lift:-4px; }
-    .tilt:active { --lift:1px; }
-    .action:active, .header-link:active, .theme-toggle:active, .nav-toggle:active, .support-grid .pill:active, .currency-switch button:active { transform:scale(.97); }
-    .support-grid .pill { position:relative; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 10px 22px rgba(0,0,0,.16); transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease; }
-    .support-grid .pill::before { content:""; position:absolute; inset:0 auto auto 0; width:100%; height:46%; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,.28), transparent); }
-    .support-grid .pill img, .support-grid .pill .pill-mark, .support-grid .pill span, .support-grid .pill .code-copy { position:relative; z-index:1; }
-    .site-nav { position:relative; align-items:center; gap:2px; padding:4px; border:1px solid var(--glass-line); border-radius:999px; background:var(--glass); box-shadow:inset 0 1px 0 rgba(255,255,255,.28); }
-    .nav-indicator { position:absolute; z-index:0; top:0; left:0; height:0; width:0; border-radius:999px; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.1)); box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px rgba(90,150,220,.28); transition:transform .2s ease, width .2s ease, height .2s ease; }
-    .site-nav a { position:relative; z-index:1; padding:8px 12px; border:0; border-radius:999px; overflow:hidden; }
-    .site-nav a.is-current { border-bottom-color:transparent; color:var(--text); text-shadow:0 0 12px rgba(170,210,255,.35); }
-    .site-nav a::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; background:radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.4), transparent 62%); transition:opacity .2s ease; }
-    .site-nav a:hover::after, .site-nav a:focus-visible::after { opacity:1; }
-    .site-nav a:focus-visible { background:linear-gradient(90deg, rgba(136,188,240,.38), rgba(255,255,255,.08)); box-shadow:0 0 0 1px rgba(190,220,255,.7), 0 0 16px rgba(120,180,255,.35); }
-    .nav-toggle { display:none; width:45px; height:45px; padding:0; border-radius:12px; color:var(--text); cursor:pointer; }
+
+    .nav-toggle { display:none; width:42px; height:42px; padding:0; border-radius:999px; color:var(--text); cursor:pointer; }
     .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display:block; width:16px; height:1.5px; border-radius:2px; background:currentColor; position:relative; }
     .nav-toggle span::before, .nav-toggle span::after { content:""; position:absolute; left:0; }
     .nav-toggle span::before { top:-5px; }
     .nav-toggle span::after { top:5px; }
-    a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-offset:3px; box-shadow:0 0 0 6px rgba(136,188,240,.22); }
-    @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
-      .site-header, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart, .action, .currency-switch, .stack li, .header-link, .theme-toggle, .nav-toggle, .site-nav, .illicit-footer, .world {
-        -webkit-backdrop-filter:blur(18px) saturate(1.5);
-        backdrop-filter:blur(18px) saturate(1.5);
-      }
-      .site-header, .site-nav, .product, .mod-grid a, .cost-list, .cost-total, .cost-chart { background:var(--glass); }
+
+    /* Hero */
+    .hero { position:relative; overflow:hidden; isolation:isolate; padding:88px 0 76px; border-bottom:1px solid var(--line); background:transparent; }
+    .hero-canvas { position:absolute; z-index:0; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+    .hero::before { position:absolute; z-index:1; inset:0; content:""; pointer-events:none; background:linear-gradient(90deg, rgba(17, 7, 26, 0.84) 0%, rgba(17, 7, 26, 0.36) 54%, transparent 86%), linear-gradient(0deg, var(--bg) 0%, transparent 18%); }
+    :root[data-theme="light"] .hero::before { background:linear-gradient(90deg, rgba(255, 241, 249, 0.90) 0%, rgba(255, 241, 249, 0.44) 54%, transparent 86%), linear-gradient(0deg, var(--bg) 0%, transparent 18%); }
+    .hero > .shell { position:relative; z-index:2; }
+    h1, h2, h3, p { margin-top:0; }
+    h1 { max-width:14ch; margin:0 0 18px; font-size:clamp(46px, 6.6vw, 90px); font-weight:400; line-height:1.01; letter-spacing:-.035em; text-shadow:0 4px 28px color-mix(in srgb, var(--pink) 24%, transparent); }
+    h1 em { display:block; font-style:normal; background:var(--hero-grad); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 22px color-mix(in srgb, var(--pink) 36%, transparent)); }
+    .hero-intro { max-width:36rem; margin-bottom:28px; color:var(--copy); font-size:clamp(17px, 1.5vw, 20px); line-height:1.5; }
+    .hero-word-window { position:relative; display:inline-block; width:15ch; height:1.55em; overflow:hidden; vertical-align:bottom; white-space:nowrap; }
+    .hero-word { position:absolute; inset:0 auto auto 0; color:var(--pink); font-weight:400; opacity:0; transform:translate3d(0, 105%, 0); transition:transform .8s cubic-bezier(.37,0,.22,1), opacity .8s ease; will-change:transform, opacity; text-shadow:0 0 14px color-mix(in srgb, var(--pink) 42%, transparent); }
+    .hero-word.is-current { opacity:1; transform:translate3d(0, 0, 0); }
+    .hero-word.is-leaving { opacity:0; transform:translate3d(0, -105%, 0); }
+
+    /* Y2K Gel Buttons */
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .action { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:11px 22px; border-radius:999px; font-size:16px; text-decoration:none; cursor:pointer; color:var(--text); transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease; }
+    .action::before { content:""; position:absolute; inset:1px 6px auto 6px; height:46%; border-radius:999px; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,0.42), transparent); }
+    .action:hover { transform:translateY(-2px); border-color:var(--line-hover); background:var(--chip-hover); }
+    .action-primary { border-color:#ffb8e6; background:linear-gradient(180deg, #ff96d8 0%, #f048aa 55%, #c92b96 100%); color:#ffffff; text-shadow:0 1px 2px rgba(72, 6, 48, 0.5); box-shadow:0 10px 26px -6px rgba(240, 72, 170, 0.65), inset 0 1px 0 rgba(255,255,255,0.75); }
+    .action-primary:hover { background:linear-gradient(180deg, #ffa8e0 0%, #ff57b8 55%, #d632a0 100%); border-color:#ffdcf3; box-shadow:0 14px 30px -6px rgba(255, 92, 184, 0.78), inset 0 1px 0 #fff; }
+    .action:active, .header-link:active, .theme-toggle:active, .nav-toggle:active, .support-grid .pill:active, .currency-switch button:active, .world-cta:active { transform:scale(.96); }
+
+    /* Sections */
+    section[id] { scroll-margin-top:var(--section-offset, 90px); }
+    .section { padding:62px 0; }
+    .section-head { margin-bottom:24px; }
+    .section-head h2 { margin:0; font-size:clamp(30px, 3.8vw, 44px); font-weight:400; letter-spacing:-.03em; }
+    .sub-heading { display:inline-flex; align-items:center; gap:7px; margin:30px 0 14px; color:var(--pink); font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.15em; text-transform:uppercase; }
+    .sub-heading::before { content:"✦"; font-size:11px; color:var(--cyan); }
+    .sub-heading:first-of-type { margin-top:0; }
+
+    /* Gloss Sheen & 3D Tilt on Cards */
+    .product, .world, .mod-grid a, .game-card, .repack-card { position:relative; overflow:hidden; }
+    .product::before, .world::before, .mod-grid a::before, .game-card::before, .repack-card::before {
+      content:""; position:absolute; z-index:0; inset:0; border-radius:inherit; pointer-events:none;
+      background:var(--glass-sheen);
+    }
+    .product > *, .world > *, .mod-grid a > *, .game-card > *, .repack-card > * { position:relative; z-index:2; }
+    .product::after, .world::after, .mod-grid a::after, .game-card::after, .repack-card::after {
+      content:""; position:absolute; z-index:1; top:-20%; bottom:-20%; left:-40%; width:34%; pointer-events:none;
+      background:linear-gradient(90deg, transparent, rgba(255, 224, 248, 0.34), transparent);
+      transform:translateX(-160%) rotate(14deg); transition:transform .72s ease;
+    }
+    .product:hover::after, .world:hover::after, .mod-grid a:hover::after, .game-card:hover::after, .repack-card:hover::after { transform:translateX(440%) rotate(14deg); }
+    .tilt { transform:perspective(960px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition:transform .4s cubic-bezier(.2,.8,.2,1), border-color .2s ease, box-shadow .3s ease; }
+    .tilt:hover { --lift:-4px; }
+    .tilt:active { --lift:1px; }
+
+    /* Apps & Worlds Grid */
+    .world-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+    .world {
+      display:flex; flex-direction:column; min-height:204px; padding:24px 26px; border:1px solid var(--line); border-radius:22px;
+      box-shadow:var(--glass-shadow); cursor:pointer; transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .world:hover { border-color:var(--line-hover); box-shadow:0 20px 44px -16px color-mix(in srgb, var(--pink) 36%, rgba(0,0,0,0.4)), inset 0 1px 0 rgba(255,255,255,0.45); }
+
+    /* Hyper-Stylized Candy-Chrome Card Washes — Consistent Identity Across Dark & Light */
+    .world.omerta { background:radial-gradient(circle at 86% 48%, rgba(255, 51, 102, 0.34), transparent 42%), linear-gradient(118deg, rgba(64, 14, 34, 0.90), rgba(26, 12, 42, 0.88)); }
+    .world.locklink { background:radial-gradient(circle at 86% 48%, rgba(255, 118, 212, 0.34), transparent 42%), linear-gradient(118deg, rgba(60, 16, 66, 0.90), rgba(26, 12, 46, 0.88)); }
+    .world.codcity { background:radial-gradient(circle at 86% 48%, rgba(104, 255, 189, 0.28), transparent 42%), linear-gradient(118deg, rgba(14, 46, 36, 0.90), rgba(16, 18, 36, 0.88)); }
+    .world.gknuckle { background:radial-gradient(circle at 86% 48%, rgba(255, 174, 77, 0.30), transparent 42%), linear-gradient(118deg, rgba(56, 32, 18, 0.90), rgba(24, 14, 36, 0.88)); }
+
+    :root[data-theme="light"] .world.omerta { background:radial-gradient(circle at 86% 48%, rgba(255, 76, 124, 0.22), transparent 44%), linear-gradient(118deg, #fff0f5, #ffffff); }
+    :root[data-theme="light"] .world.locklink { background:radial-gradient(circle at 86% 48%, rgba(255, 102, 204, 0.24), transparent 44%), linear-gradient(118deg, #fff0fb, #f9f0ff); }
+    :root[data-theme="light"] .world.codcity { background:radial-gradient(circle at 86% 48%, rgba(36, 214, 138, 0.22), transparent 44%), linear-gradient(118deg, #ecfff6, #ffffff); }
+    :root[data-theme="light"] .world.gknuckle { background:radial-gradient(circle at 86% 48%, rgba(255, 152, 48, 0.22), transparent 44%), linear-gradient(118deg, #fff6eb, #ffffff); }
+
+    .world-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; max-width:calc(100% - 126px); }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--chip-bg); color:var(--copy); font-family:var(--mono); font-size:11px; letter-spacing:.05em; white-space:nowrap; }
+    .badge-build { color:var(--gold); border-color:color-mix(in srgb, var(--gold) 44%, var(--line)); }
+
+    /* Matching Iconic Vector Silhouette Sigils (Lightning, Ghost, Skull, g, Bridge) */
+    .world > .world-sigil {
+      position:absolute; z-index:2; top:50%; right:26px; display:grid; place-items:center;
+      width:104px; height:104px; transform:translateY(-50%);
+      border:1.5px solid color-mix(in srgb, currentColor 58%, transparent); border-radius:50%;
+      background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.22), color-mix(in srgb, currentColor 12%, transparent) 68%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), 0 0 26px -6px color-mix(in srgb, currentColor 55%, transparent);
+    }
+    .world > .world-sigil > svg { display:block; width:54px; height:54px; }
+    .world-zap { fill:var(--omerta-mark); filter:drop-shadow(0 0 12px color-mix(in srgb, var(--omerta-mark) 65%, transparent)); }
+    .world-symbol { overflow:visible; }
+    .codcity-skull, .locklink-ghost, .gknuckle-mark .gmod-g {
+      fill:currentColor;
+      filter:drop-shadow(0 0 10px color-mix(in srgb, currentColor 58%, transparent));
+    }
+    .omerta .world-sigil { color:var(--omerta-mark); }
+    .locklink .world-sigil { color:var(--plum); }
+    .codcity .world-sigil { color:var(--green); }
+    .gknuckle .world-sigil { color:var(--amber); }
+
+    .world h3 { margin:16px 0 6px; max-width:calc(100% - 126px); font-size:30px; font-weight:400; letter-spacing:-.03em; line-height:1.1; }
+    .world p { margin:0 0 18px; max-width:calc(100% - 126px); color:var(--copy); font-size:15px; line-height:1.45; }
+    .world-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; max-width:calc(100% - 120px); }
+    .world-cta {
+      position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:7px; padding:7px 15px;
+      border:1px solid var(--line-strong); border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.16), var(--chip-bg));
+      color:var(--text); font-size:14px; text-decoration:none; cursor:pointer;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.4);
+      transition:background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .world-cta:hover { background:var(--chip-hover); border-color:var(--line-hover); transform:translateY(-1px); }
+    .world-sublink {
+      display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border:1px solid var(--line); border-radius:999px;
+      background:color-mix(in srgb, var(--chip-bg) 70%, transparent); color:var(--copy); font-family:var(--mono); font-size:12px; text-decoration:none;
+      transition:color .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .world-sublink:hover { color:var(--text); border-color:var(--line-hover); background:var(--chip-hover); }
+
+    /* Unified Games Grid & Game-Only Repacks Grid */
+    .game-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:0; padding:0; list-style:none; align-items:stretch; }
+    .game-grid > li { display:flex; min-width:0; }
+    .game-card {
+      display:flex; flex:1; flex-direction:column; gap:8px; width:100%; min-width:0;
+      padding:16px 18px; border-radius:18px; text-decoration:none; transition:border-color .2s ease, transform .2s ease;
+    }
+    .game-card:hover { border-color:var(--line-hover); }
+    .game-frame { overflow:hidden; border-radius:12px; background:var(--frame-bg); aspect-ratio:460 / 215; border:1px solid var(--line); }
+    .game-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+
+    .repack-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; margin:0; padding:0; list-style:none; align-items:stretch; }
+    .repack-grid > li { display:flex; min-width:0; }
+    .repack-card {
+      display:flex; flex:1; flex-direction:column; gap:10px; width:100%; min-width:0;
+      padding:12px; border-radius:18px; color:var(--text); text-align:left; cursor:pointer;
+      transition:border-color .2s ease, transform .2s ease;
+    }
+    .repack-card:hover { border-color:var(--line-hover); }
+    .repack-frame { overflow:hidden; border-radius:10px; background:var(--frame-bg); aspect-ratio:460 / 215; border:1px solid var(--line); }
+    .repack-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+    .repack-name { font-size:16px; line-height:1.25; letter-spacing:-.02em; }
+
+    /* Repack Game Overlay Modal */
+    .repack-modal {
+      width:min(680px, calc(100% - 32px)); max-height:calc(100dvh - 40px); padding:26px;
+      border:1.5px solid var(--line-strong); border-radius:24px;
+      background:var(--surface); color:var(--text);
+      box-shadow:0 30px 90px rgba(0, 0, 0, 0.65), 0 0 44px -12px color-mix(in srgb, var(--pink) 50%, transparent);
+      overscroll-behavior:contain;
+    }
+    .repack-modal::backdrop { background:rgba(12, 4, 22, 0.76); backdrop-filter:blur(10px); }
+    :root[data-theme="light"] .repack-modal::backdrop { background:rgba(70, 18, 62, 0.36); }
+    .rm-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; }
+    .rm-title-wrap { display:flex; flex:1; flex-direction:column; gap:6px; min-width:0; }
+    .rm-title-wrap .world-meta { max-width:none; }
+    .rm-title-wrap h2 { margin:0; font-size:28px; font-weight:400; letter-spacing:-.03em; line-height:1.1; }
+    .rm-credits { color:var(--muted); font-size:13.5px; }
+    .rm-close { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border:1px solid var(--line-strong); border-radius:999px; background:var(--chip-bg); color:var(--text); font-size:22px; line-height:1; cursor:pointer; }
+    .rm-close:hover { border-color:var(--line-hover); background:var(--chip-hover); }
+    .rm-banner { width:100%; aspect-ratio:460 / 215; max-height:200px; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--frame-bg); margin-bottom:16px; }
+    .rm-banner img { display:block; width:100%; height:100%; object-fit:contain; }
+    .rm-desc { margin:0 0 16px; color:var(--copy); font-size:15px; line-height:1.5; }
+    .rm-block { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+    .rm-label { margin:0 0 10px; color:var(--pink); font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; }
+    .rm-links { display:flex; flex-wrap:wrap; gap:8px; }
+    .rm-pill { display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border:1px solid var(--line-strong); border-radius:999px; background:var(--chip-bg); color:var(--text); font-size:13.5px; text-decoration:none; transition:background .15s ease, border-color .15s ease; }
+    .rm-pill:hover { background:var(--chip-hover); border-color:var(--line-hover); }
+    .rm-pill-primary { border-color:#ffb8e6; background:linear-gradient(180deg, #ff96d8 0%, #f048aa 55%, #c92b96 100%); color:#ffffff; text-shadow:0 1px 2px rgba(72, 6, 48, 0.5); box-shadow:0 8px 20px -6px rgba(240, 72, 170, 0.58), inset 0 1px 0 rgba(255,255,255,0.7); }
+    .rm-pill-primary:hover { background:linear-gradient(180deg, #ffa8e0 0%, #ff57b8 55%, #d632a0 100%); border-color:#ffdcf3; }
+    .rm-pill-muted { opacity:.74; border-style:dashed; cursor:default; }
+    .rm-pill-muted:hover { background:var(--chip-bg); border-color:var(--line-strong); }
+    .rm-mount { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--chip-bg); }
+    .rm-mount code { font-family:var(--mono); font-size:12.5px; color:var(--cyan); }
+    .rm-mount small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+    .rm-policy { margin:0; color:var(--muted); font-size:12.5px; line-height:1.5; }
+    .rm-policy a { color:var(--pink); }
+
+    /* Workshop (Mods + Repacks) */
+    .mods-group + .mods-group { margin-top:30px; }
+    .mods-group h3 { display:inline-flex; align-items:center; gap:7px; margin:0 0 14px; color:var(--pink); font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.15em; text-transform:uppercase; }
+    .mods-group h3::before { content:"✦"; font-size:11px; color:var(--cyan); }
+    .mod-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:0; padding:0; list-style:none; align-items:stretch; }
+    .mod-grid.mod-grid-4 { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+    .mod-grid > li { display:flex; min-width:0; }
+    .mod-grid a { display:flex; flex:1; flex-direction:column; gap:6px; width:100%; min-width:0; padding:16px 18px; border-radius:18px; text-decoration:none; transition:border-color .2s ease, transform .2s ease; }
+    .mod-grid a:hover { border-color:var(--line-hover); }
+    .mod-frame { overflow:hidden; border-radius:12px; background:var(--frame-bg); aspect-ratio:1; border:1px solid var(--line); }
+    .mod-frame picture { display:block; height:100%; }
+    .mod-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:transparent; }
+    .music-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:transparent; }
+    .mod-heading { display:flex; align-items:flex-start; gap:8px; min-width:0; }
+    .mod-game { width:20px; height:20px; flex:0 0 auto; margin-top:2px; border-radius:4px; }
+    .mod-name { min-width:0; flex:1; font-size:17px; line-height:1.3; letter-spacing:-.02em; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:break-word; }
+    .mod-stat { color:var(--muted); font-size:13px; }
+    .mod-heading + .mod-stat { margin-top:auto; }
+
+    /* Platform */
+    .product-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
+    .product { display:flex; flex-direction:column; min-width:0; min-height:152px; padding:20px 22px; border-radius:18px; transition:border-color .2s ease, transform .2s ease; }
+    .product:hover { border-color:var(--line-hover); }
+    .product-top { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .product-icon { display:grid; place-items:center; width:36px; height:36px; border:1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius:11px; background:color-mix(in srgb, currentColor 14%, transparent); box-shadow:inset 0 1px 0 rgba(255,255,255,0.4); font-size:15px; }
+    .product-icon.blue { color:var(--cyan); } .product-icon.red { color:var(--pink); } .product-icon.gold { color:var(--gold); } .product-icon.green { color:var(--green); }
+    .analytics-icon { width:19px; height:19px; fill:currentColor; }
+    .product h3 { margin:14px 0 6px; font-size:20px; font-weight:400; letter-spacing:-.02em; }
+    .product p { margin:0; color:var(--copy); font-size:14.5px; line-height:1.45; }
+
+    /* Agents strip */
+    .sub-heading.agents-heading { margin-top:34px; }
+    .agent-strip { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+    .agent-chip { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; padding:6px 14px 6px 6px; border:1px solid var(--line-strong); border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,0.14), var(--chip-bg)); color:var(--text); font-size:14px; text-decoration:none; white-space:nowrap; box-shadow:inset 0 1px 0 rgba(255,255,255,0.4); transition:background .16s ease, border-color .16s ease, transform .16s ease; }
+    .agent-chip:hover { background:var(--chip-hover); border-color:var(--line-hover); transform:translateY(-1px); }
+    .agent-chip img { width:22px; height:22px; flex:0 0 auto; padding:2px; border-radius:999px; background:#fff; object-fit:contain; box-shadow:0 0 0 1px rgba(0,0,0,0.08); }
+
+    /* Scale / Costs */
+    .funds-top { display:grid; grid-template-columns:minmax(260px,340px) minmax(0,1fr); align-items:end; gap:16px 28px; margin-bottom:22px; }
+    .funds-top .section-head { margin:0; }
+    .funds-top h2 { margin:0; }
+    .currency-switch { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); width:100%; gap:3px; padding:4px; border-radius:22px; }
+    .currency-switch button { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:38px; padding:4px; border:0; border-radius:999px; background:transparent; color:var(--muted); cursor:pointer; font-size:14px; transition:background .15s ease, color .15s ease; }
+    .currency-switch button:hover { color:var(--text); background:var(--chip-bg); }
+    .currency-symbol { opacity:.82; }
+    :root[data-theme="light"] .currency-symbol { opacity:1; }
+    .currency-switch button[aria-checked="true"] { background:var(--nav-pill); color:var(--nav-pill-ink); box-shadow:inset 0 1px 0 rgba(255,255,255,0.5); }
+    .funds-board { display:grid; grid-template-columns:minmax(260px, 340px) minmax(0, 1fr); gap:28px; align-items:start; }
+    .cost-chart { position:relative; width:min(100%, 340px); margin:0 auto; padding:10px; border:1px solid var(--line-strong); border-radius:50%; background:var(--glass); box-shadow:var(--glass-shadow); }
+    .cost-chart svg { display:block; width:100%; height:auto; }
+    .cost-readout { position:absolute; left:50%; top:50%; width:46%; transform:translate(-50%, -50%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; pointer-events:none; }
+    .cost-readout strong { font-size:clamp(15px, 1.6vw, 20px); font-weight:400; letter-spacing:-.03em; line-height:1.15; text-wrap:balance; }
+    .cost-readout span { color:var(--muted); font-size:12px; line-height:1.3; }
+    .donut-slice { transition:opacity .2s ease, filter .2s ease; }
+    .cost-chart.is-active [data-slice] .donut-slice { opacity:.36; }
+    .cost-chart.is-active [data-slice].is-hot .donut-slice { opacity:1; filter:brightness(1.14); }
+    .cost-chart [data-slice]:focus-visible .donut-slice { outline:2px solid var(--pink); outline-offset:2px; }
+    .cost-list { margin:0; padding:0; border-radius:18px; overflow:hidden; }
+    .cost-group + .cost-group { border-top:1px solid var(--line); }
+    .cost-group h3 { margin:0; padding:12px 16px; background:var(--chip-bg); color:var(--pink); font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.1em; text-transform:uppercase; }
+    .cost-rows { margin:0; padding:0; list-style:none; }
+    .cost-rows li + li { border-top:1px solid var(--line); }
+    .cost-list li { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 16px; transition:background .15s ease, opacity .15s ease; }
+    .cost-list li:hover, .cost-list li.is-hot { background:color-mix(in srgb, var(--pink) 16%, transparent); }
+    .cost-list.is-active li { opacity:.55; }
+    .cost-list.is-active li.is-hot, .cost-list.is-active li:hover { opacity:1; }
+    .cost-name { min-width:0; overflow-wrap:anywhere; }
+    .cost-amount { color:var(--text); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .cost-total { display:flex; justify-content:space-between; gap:16px; margin:12px 0 0; padding:12px 16px; border-radius:16px; }
+
+    /* Donations & Partners */
+    .pill-groups { display:flex; flex-direction:column; gap:24px; margin-top:20px; }
+    .group-label { margin:0 0 10px; color:var(--pink); font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.1em; text-transform:uppercase; }
+    .support-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+    .support-grid .pill { position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; min-height:72px; padding:14px 16px; border-radius:18px; font-size:17px; text-decoration:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.52), 0 10px 22px rgba(0,0,0,.16); transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
+    .support-grid .pill::before { content:""; position:absolute; inset:0 auto auto 0; width:100%; height:46%; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,.32), transparent); }
+    .support-grid .pill img, .support-grid .pill .pill-mark, .support-grid .pill span, .support-grid .pill .code-copy { position:relative; z-index:1; }
+    .support-grid .pill:hover { transform:translateY(-2px); }
+    .support-grid button.pill { width:100%; border:0; text-align:left; cursor:pointer; }
+    .support-grid button.pill:disabled { opacity:.55; cursor:wait; }
+    .support-grid img { width:25px; height:25px; flex:0 0 auto; border-radius:6px; }
+    .support-grid small { display:block; font-size:13.5px; line-height:1.2; opacity:.9; }
+    .pill-mark { width:25px; height:25px; flex:0 0 auto; display:block; }
+
+    .support-grid .pill[data-brand="kofi"] { background:#ff6433; color:#1c1410; }
+    .support-grid .pill[data-brand="patreon"] { background:#000; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), 0 10px 22px rgba(0,0,0,.16); }
+    .support-grid .pill[data-brand="twitch"] { background:#9146ff; color:#fff; }
+    .support-grid .pill[data-brand="paypal"] { background:#002991; color:#fff; }
+    .support-grid .pill[data-brand="streamlabs"] { background:#80f5d2; color:#06221c; }
+    .support-grid .pill[data-brand="bmc"] { background:#ffdd00; color:#1a1400; }
+    .support-grid .pill[data-brand="github"] { background:#181717; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.26), 0 10px 22px rgba(0,0,0,.16); }
+    :root[data-theme="light"] .support-grid .pill[data-brand="github"] { background:#fff; color:#181717; box-shadow:inset 0 0 0 1px rgba(24,23,23,.18), 0 8px 20px rgba(0,0,0,.08); }
+    .support-grid .pill[data-brand="throne"] { background:#7065f2; color:#fff; }
+    .support-grid .pill[data-brand="boosty"] { background:#141414; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), 0 10px 22px rgba(0,0,0,.16); }
+
+    .support-grid .pill[data-brand="btc"] { background:#f7931a; color:#fff; }
+    .support-grid .pill[data-brand="eth"] { background:#627eea; color:#fff; }
+    .support-grid .pill[data-brand="sol"] { background:#9945ff; color:#fff; }
+    .support-grid .pill[data-brand="tron"] { background:#ef0027; color:#fff; }
+    .support-grid .pill[data-brand="stellar"] { background:#000; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), 0 10px 22px rgba(0,0,0,.16); }
+    .support-grid .pill[data-crypto-wallet] img { filter:brightness(0) invert(1); }
+    :root[data-theme="light"] .support-grid .pill[data-brand="stellar"] { background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), 0 8px 20px rgba(0,0,0,.08); }
+    :root[data-theme="light"] .support-grid .pill[data-brand="stellar"] img { filter:brightness(0); }
+    .support-grid button[data-copy-state="copied"] { outline:2px solid var(--text); outline-offset:3px; filter:brightness(1.12); }
+    .support-grid button[data-copy-state="error"] { outline:2px solid var(--red); outline-offset:3px; }
+
+    .support-grid .pill[data-brand="steam"] { background:#171a21; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), 0 10px 22px rgba(0,0,0,.16); }
+    .support-grid .pill[data-brand="supertripland"] { background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), 0 8px 20px rgba(0,0,0,.10); }
+    .support-grid .pill[data-brand="redcross"] { background:#cc0000; color:#fff; }
+    .support-grid .pill[data-brand="wwf"] { background:#fff; color:#111; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), 0 8px 20px rgba(0,0,0,.10); }
+    .support-grid .pill[data-brand="salvation-army"] { background:#cc0000; color:#fff; }
+    .support-grid .pill[data-brand="extra-life"] { background:#0e7ca2; color:#fff; }
+    .support-grid .pill[data-brand="cinch"] { background:#111; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), 0 10px 22px rgba(0,0,0,.16); }
+    .support-grid .pill[data-brand="rampage"] { background:#f8c705; color:#111; }
+    .support-grid .pill[data-brand="lis-skins"] { background:#ff7200; color:#161006; }
+    .support-grid .partner-pill[data-brand="lis-skins"] img { padding:2px; background:#111; border-radius:6px; }
+    .support-grid .pill[data-brand="xplay"] { background:#000; color:#f8f8f8; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), 0 10px 22px rgba(0,0,0,.16); }
+    .support-grid .pill[data-brand="redcross"] img { padding:3px; background:#fff; }
+    .support-grid .pill[data-brand="salvation-army"] img { width:34px; height:40px; padding:0; border-radius:0; background:transparent; object-fit:contain; }
+    .support-grid .pill[data-brand="extra-life"] img { width:34px; height:34px; padding:0; border-radius:0; background:transparent; object-fit:contain; }
+    .support-grid .partner-pill { display:grid; grid-template-columns:25px minmax(0, 1fr); grid-template-rows:auto auto; column-gap:12px; row-gap:2px; align-items:center; }
+    .support-grid .partner-pill .pill-link { display:contents; color:inherit; text-decoration:none; }
+    .support-grid .partner-pill img { grid-column:1; grid-row:1 / span 2; }
+    .support-grid .partner-pill .pill-name { grid-column:2; grid-row:1; min-width:0; }
+    .support-grid .partner-pill .code-copy { grid-column:2; grid-row:2; justify-self:start; padding:0; border:0; background:transparent; color:inherit; font:inherit; font-size:13.5px; line-height:1.2; text-align:left; cursor:pointer; opacity:.86; }
+    .support-grid .partner-pill .code-copy:hover, .support-grid .partner-pill .code-copy.is-copied { opacity:1; text-decoration:underline; text-underline-offset:2px; }
+    .support-grid .partner-pill.has-no-icon { grid-template-columns:minmax(0, 1fr); }
+    .support-grid .partner-pill.has-no-icon .pill-name, .support-grid .partner-pill.has-no-icon .code-copy { grid-column:1; }
+
+    /* About & Contact */
+    .about-copy { max-width:44rem; margin:0; color:var(--copy); font-size:17px; line-height:1.58; }
+    .about-copy + .about-copy { margin-top:16px; }
+    .contact-list { margin:0; padding:0; list-style:none; font-size:16px; line-height:1.6; }
+    .contact-list li + li { margin-top:8px; color:var(--copy); }
+    .contact-list a { color:var(--pink); text-decoration:underline; text-underline-offset:3px; }
+    .contact-list a:hover { color:var(--cyan); }
+
+    /* Footer */
+    .site-footer { padding:8px 0 46px; }
+    .illicit-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding:18px 22px; border-radius:20px; color:var(--text); font:14px/1.5 var(--sans); }
+    .illicit-footer a { color:inherit; text-decoration:none; }
+    .illicit-footer .illicit-lockup { display:flex; flex-direction:column; gap:3px; }
+    .illicit-footer .illicit-mark { display:inline-flex; flex-direction:column; font-size:15px; letter-spacing:.17em; line-height:1.1; text-transform:uppercase; white-space:nowrap; }
+    .illicit-footer .illicit-mark small { margin-top:4px; color:var(--pink); font-size:10px; letter-spacing:.28em; }
+    .illicit-legal { color:var(--muted); font-size:12px; }
+    .illicit-footer .illicit-links { display:flex; flex:1 1 auto; flex-wrap:wrap; justify-content:flex-end; gap:6px 18px; min-width:min(100%, 16rem); font-size:14px; }
+    .illicit-footer .illicit-links a { padding:4px 0; color:var(--muted); }
+    .illicit-footer .illicit-links a:hover, .illicit-footer .illicit-links a:focus-visible { color:var(--pink); text-decoration:underline; text-underline-offset:4px; }
+
+    @media (min-width:901px) { .cost-chart { position:sticky; top:calc(var(--section-offset, 90px) + 20px); } }
+    @media (max-width:1024px) {
+      .product-grid, .game-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .repack-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width:900px) {
+      .shell { width:min(740px, calc(100% - 36px)); }
+      .hero { padding:68px 0 58px; }
+      .funds-board, .funds-top { grid-template-columns:1fr; }
+      .support-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .mod-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .repack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .nav-toggle { display:grid; place-items:center; }
-      .site-header { position:sticky; }
-      .site-nav { position:absolute; z-index:30; top:calc(100% + 8px); right:16px; left:16px; width:auto; order:0; display:flex; flex-direction:column; align-items:stretch; gap:4px; padding:12px; border-radius:22px; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-10px) scale(.98); transition:opacity .28s ease, transform .28s cubic-bezier(.2,.8,.2,1), visibility .28s ease; }
+      .site-nav { position:absolute; z-index:30; top:calc(100% + 8px); right:16px; left:16px; width:auto; display:flex; flex-direction:column; align-items:stretch; gap:4px; padding:12px; border-radius:22px; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-10px) scale(.98); transition:opacity .25s ease, transform .25s cubic-bezier(.2,.8,.2,1), visibility .25s ease; }
       .site-header.is-menu-open .site-nav { opacity:1; visibility:visible; pointer-events:auto; transform:none; }
-      .site-nav a { padding:12px 14px; }
+      .site-nav a { padding:11px 14px; }
       .nav-indicator { display:none; }
-      .site-nav a.is-current { background:rgba(136,188,240,.22); }
+      .site-nav a.is-current { background:var(--nav-pill); color:var(--nav-pill-ink); }
+    }
+    @media (max-width:620px) {
+      .currency-switch { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+      .header-inner { min-height:68px; gap:10px; }
+      .brand-copy { font-size:13px; }
+      .brand-mark { width:34px; height:34px; }
+      .brand-mark::before, .brand-mark::after { offset-path:path("M 9 .5 H 24 Q 32.5 .5 32.5 9 V 24 Q 32.5 32.5 24 32.5 H 9 Q .5 32.5 .5 24 V 9 Q .5 .5 9 .5 Z"); }
+      .theme-toggle, .header-link, .nav-toggle { width:40px; height:40px; flex-basis:40px; }
+      .hero { padding:54px 0 44px; }
+      h1 { font-size:clamp(38px, 11vw, 52px); }
+      .section { padding:48px 0; }
+      .product-grid, .world-grid, .mod-grid, .game-grid, .repack-grid, .support-grid { grid-template-columns:1fr; }
+      .world { min-height:0; padding:22px; }
+      .world > .world-sigil { position:static; transform:none; width:66px; height:66px; margin:14px 0 4px; }
+      .world > .world-sigil > svg { width:36px; height:36px; }
+      .world-meta, .world h3, .world p, .world-links { max-width:100%; }
+      .world h3 { margin-top:10px; font-size:26px; }
+      .illicit-footer { align-items:flex-start; flex-direction:column; padding:16px; }
+      .illicit-footer .illicit-links { justify-content:flex-start; }
+      .repack-modal { padding:20px; }
+      .rm-links .badge { white-space:normal; }
     }
     @media (prefers-reduced-motion:reduce) {
-      .nav-indicator, .product, .world, .mod-grid a, .product::after, .world::after, .mod-grid a::after, .site-nav, .tilt, .donut-slice, .cost-list li { transition:none; }
-      .product:hover::after, .world:hover::after, .mod-grid a:hover::after { transform:none; }
+      html { scroll-behavior:auto; }
+      .action, .world, .hero-word, .mod-shot, .support-grid .pill, .nav-indicator, .product, .mod-grid a, .game-card, .repack-card, .product::after, .world::after, .mod-grid a::after, .game-card::after, .repack-card::after, .site-nav, .tilt, .donut-slice, .cost-list li { transition:none; }
+      .product:hover::after, .world:hover::after, .mod-grid a:hover::after, .game-card:hover::after, .repack-card:hover::after { transform:none; }
       .tilt, .tilt:hover, .action:active { transform:none; }
+      .brand-mark::before, .brand-mark::after { animation:none; }
+      .brand-mark::after { offset-distance:50%; }
     }
     /* The host uses one viewport-sized iframe. Its document owns scrolling,
        so the normal sticky header works in both embedded and direct views. */
@@ -461,11 +617,11 @@
 </head>
 <body>
   <div class="page-texture" aria-hidden="true"></div>
-  <a class="skip" href="#platform">Skip to content</a>
+  <a class="skip" href="#worlds">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="Illicit Corporation home"><span class="brand-mark" aria-hidden="true">I</span><span class="brand-copy">ILLICIT <small>CORPORATION</small></span></a>
-      <nav class="site-nav" id="site-nav" aria-label="On this page"><span class="nav-indicator" aria-hidden="true"></span><a href="#platform">Platform</a><a href="#worlds">Apps</a><a href="#mods">Mods</a><a href="#repacks">Repacks</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav class="site-nav" id="site-nav" aria-label="On this page"><span class="nav-indicator" aria-hidden="true"></span><a href="#worlds">Apps</a><a href="#games">Games</a><a href="#music">Music</a><a href="#mods">Workshop</a><a href="#platform">Platform</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a></nav>
       <div class="header-tools"><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button><a class="header-link" href="https://github.com/mobs2r" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.21-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.19.45.68.71 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></div>
     </div>
   </header>
@@ -475,47 +631,133 @@
       <p class="hero-intro">One lab in Saskatoon, building <span class="hero-word-window" aria-hidden="true"><span class="hero-word is-current" id="hero-word">analytics.</span></span><span class="sr-only">analytics, arcade, art, blogging, collecting, commerce, community, creativity, crypto, data, dating, development, discovery, fiat, fitness, gaming, identity, integrations, music, payments, privacy, security, streaming, trust, and worlds.</span></p>
       <div class="actions"><a class="action action-primary" href="#worlds">Explore <span aria-hidden="true">↓</span></a><a class="action" href="https://illicit.up.railway.app/support/distribution" target="_blank" rel="noopener noreferrer">Build <span aria-hidden="true">↗</span></a></div>
     </div></section>
+
+    <section class="section shell" id="worlds" aria-labelledby="worlds-title">
+      <header class="section-head"><h2 id="worlds-title">Apps</h2></header>
+      <div class="world-grid">
+        <article class="world omerta" data-detail-id="app:omerta" tabindex="0">
+          <div class="world-meta">
+            <span class="badge badge-build" data-build="omerta">Build #9770223</span>
+            <span class="badge">ThreeJS</span>
+          </div>
+          <span class="world-sigil" aria-hidden="true"><svg class="world-zap" viewBox="-14.5 0 70 70" focusable="false"><path d="M23 0 4 39h16l-4 31 21-42H21z"/></svg></span>
+          <h3>Omerta Chat</h3>
+          <p>One coin, many worlds...</p>
+          <div class="world-links">
+            <a class="world-cta" href="https://omerta.chat/" target="_blank" rel="noopener noreferrer">omerta.chat <span aria-hidden="true">↗</span></a>
+            <a class="world-sublink" href="https://vandambash.com/" target="_blank" rel="noopener noreferrer">Вандамбаш ↗</a>
+            <a class="world-sublink" href="https://vandamebash.com/" target="_blank" rel="noopener noreferrer">Вандамебаш ↗</a>
+          </div>
+        </article>
+
+        <article class="world locklink" data-detail-id="app:locklink" tabindex="0">
+          <div class="world-meta">
+            <span class="badge badge-build" data-build="locklink">Build #e394c97</span>
+            <span class="badge">Chaster</span>
+          </div>
+          <span class="world-sigil" aria-hidden="true"><svg class="world-symbol locklink-ghost" viewBox="0 0 64 64" focusable="false"><path fill-rule="evenodd" d="M32 8C19.6 8 10.5 17.4 10.5 30v23.2c0 1.6 1.8 2.5 3.1 1.5l5.7-4.6 5.9 4.7c1 .8 2.4.8 3.4 0L32 51.8l3.4 3c1 .8 2.4.8 3.4 0l5.9-4.7 5.7 4.6c1.3 1 3.1.1 3.1-1.5V30C53.5 17.4 44.4 8 32 8Zm-7.5 17.5a4.2 4.8 0 1 0 0 9.6 4.2 4.8 0 1 0 0-9.6Zm15 0a4.2 4.8 0 1 0 0 9.6 4.2 4.8 0 1 0 0-9.6Z"/></svg></span>
+          <h3>LockLink</h3>
+          <p>One lock, every game.</p>
+          <div class="world-links">
+            <a class="world-cta" href="https://chaster.app/" target="_blank" rel="noopener noreferrer">chaster.app <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="world codcity" data-detail-id="app:codcity" tabindex="0">
+          <div class="world-meta">
+            <span class="badge badge-build" data-build="codcity">Build #e0f83a3</span>
+            <span class="badge">ThreeJS</span>
+          </div>
+          <span class="world-sigil" aria-hidden="true"><svg class="world-symbol codcity-skull" viewBox="-0.46 -0.46 0.92 0.92" focusable="false"><path fill-rule="evenodd" d="M0-.46C.27-.46.42-.28.42-.06C.42.08.36.16.28.2V.36C.28.42.24.46.18.46H-.18C-.24.46-.28.42-.28.36V.2C-.36.16-.42.08-.42-.06C-.42-.28-.27-.46 0-.46ZM-.2-.12A.1.11 0 1 0-.2.1.1.11 0 1 0-.2-.12ZM.2-.12A.1.11 0 1 1 .2.1.1.11 0 1 1 .2-.12ZM0 .1-.06.22H.06Z"/></svg></span>
+          <h3>Cod City</h3>
+          <p>Call it what you want...</p>
+          <div class="world-links">
+            <a class="world-cta" href="https://www.cod.city/" target="_blank" rel="noopener noreferrer">cod.city <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="world gknuckle" data-detail-id="app:gknuckle" tabindex="0">
+          <div class="world-meta">
+            <span class="badge badge-build" data-build="gknuckle">Build #6b7e0a4</span>
+            <span class="badge">Garry's Mod</span>
+          </div>
+          <span class="world-sigil" aria-hidden="true"><svg class="world-symbol gknuckle-mark" viewBox="24.94 25.9 110.08 110.08" focusable="false"><path class="gmod-g" fill-rule="evenodd" d="M96.53 92.33c-1.08 1.29-2.16 2.85-3.5 4.13-2.74 2.6-6.16 3.96-9.79 4.75-4.38.95-8.79.83-13.21.23-5.52-.74-10.36-2.98-14.58-6.54-3.55-3.01-6.1-6.76-7.92-11.04-1.85-4.35-2.81-8.93-3.3-13.6-.7-6.76-.37-13.46 1.65-19.99 1.66-5.36 4.18-10.26 8.01-14.45 4.43-4.86 9.82-8.02 16.25-9.34 3.59-.74 7.22-.74 10.85-.15 6.46 1.05 11.45 4.37 15.11 9.76.09.12.45.65.45.65V27.87h19.5v74.99c-.02 7.74-2.2 14.82-7.16 20.88-3.86 4.71-8.84 7.82-14.54 9.82-5.55 1.95-11.29 2.63-17.14 2.38-6.39-.27-12.54-1.65-18.15-4.8-8.44-4.75-13.57-11.86-14.84-21.57-.17-1.29-.21-2.6-.26-3.9v-.5h18.18v.43c.06 3.37 1 6.41 3.33 8.91 1.74 1.87 3.9 3.1 6.35 3.76 5.68 1.53 11.24 1.21 16.52-1.51 4.75-2.45 7.75-6.29 8.09-11.73.26-4.1.1-8.23.13-12.35v-.35ZM64.31 64.94c-.11-4.48.35-8.88 2.11-13.05 2.06-4.9 5.66-7.88 10.98-8.69 3.67-.56 7.25-.32 10.64 1.32 3.38 1.64 5.47 4.45 6.84 7.84 1.34 3.33 2.03 6.82 2.07 10.38.05 3.18.04 6.42-.45 9.55-.98 6.3-5.35 12.19-12.05 13.83-6.11 1.5-12.42-.85-16.06-6.01-2.56-3.62-3.74-7.68-4.05-12.04-.07-1.04-.01-2.09-.03-3.13Z"/></svg></span>
+          <h3>gKnuckle</h3>
+          <p>A mix of old &amp; new...</p>
+          <div class="world-links">
+            <a class="world-cta" href="https://www.gk.style/" target="_blank" rel="noopener noreferrer">gk.style <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="games" aria-labelledby="games-title">
+      <header class="section-head"><h2 id="games-title">Games</h2></header>
+      <ul class="game-grid">
+        <li><a class="game-card" data-detail-id="game:midnight-eight" href="https://www.spawn.co/@mobs2r/midnight-eight" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/midnight-eight.jpg" width="460" height="215" alt="Midnight Eight" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.png" width="32" height="32" alt="Spawn"><span class="mod-name">Midnight Eight</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 18, 2026</span></a></li>
+        <li><a class="game-card" data-detail-id="game:moving-day" href="https://www.spawn.co/@offmylawn/moving-day" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/moving-day.jpg" width="460" height="215" alt="Moving Day" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/spawn.png" width="32" height="32" alt="Spawn"><span class="mod-name">Moving Day</span></span><span class="mod-stat">1 Online</span><span class="mod-stat">Last Updated Dec 14, 2026</span></a></li>
+        <li><a class="game-card" data-detail-id="game:treason" href="https://store.steampowered.com/app/1786950/Klaus_Veens_Treason/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/treason.jpg" width="460" height="215" alt="Klaus Veen's Treason" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">Klaus Veen's Treason</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 17, 2025</span></a></li>
+        <li><a class="game-card" data-detail-id="game:xplay" href="https://xplay.gg/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/xplay.jpg" width="460" height="215" alt="XPlay" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">XPlay</span></span><span class="mod-stat">5,327 In Game</span><span class="mod-stat">9,178,299 Users</span></a></li>
+        <li><a class="game-card" data-detail-id="game:leap" href="https://store.steampowered.com/app/906930/LEAP/" target="_blank" rel="noopener noreferrer"><span class="game-frame"><img class="game-shot" src="./assets/games/leap.jpg" width="460" height="215" alt="LEAP" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/steam.png" width="32" height="32" alt="Steam"><span class="mod-name">LEAP</span></span><span class="mod-stat">0 Online</span><span class="mod-stat">Last Updated Dec 16, 2025</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section shell" id="music" aria-labelledby="music-title">
+      <header class="section-head"><h2 id="music-title">Music</h2></header>
+      <ul class="mod-grid">
+        <li><a data-detail-id="music:lil-orb" href="https://soundcloud.com/mobs2r/sets/lil-orb" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><img class="music-shot" src="./assets/music/lil-orb.jpg" width="500" height="500" alt="Lil Orb cover artwork" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/soundcloud.png" width="32" height="32" alt="SoundCloud"><span class="mod-name">Lil Orb</span></span><span class="mod-stat">2,192 Plays · 11 Tracks</span><span class="mod-stat">Last Release Dec 11, 2026</span></a></li>
+        <li><a data-detail-id="music:calle-gato" href="https://soundcloud.com/mobs2r/calle_summer" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><img class="music-shot" src="./assets/music/calle-gato.jpg" width="500" height="500" alt="Calle Gato cover artwork" loading="lazy" decoding="async"></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/soundcloud.png" width="32" height="32" alt="SoundCloud"><span class="mod-name">Calle Gato</span></span><span class="mod-stat">1,201 Plays · 1 Track</span><span class="mod-stat">Last Release Dec 11, 2026</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section shell" id="mods" aria-labelledby="mods-title">
+      <header class="section-head"><h2 id="mods-title">Workshop</h2></header>
+
+      <div class="mods-group">
+        <h3>Mods</h3>
+        <ul class="mod-grid">
+          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3362030272" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/webfishing-name-tags.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/webfishing-name-tags.jpg" width="1024" height="1024" alt="Workshop preview of WEBFISHING Name Tags" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">WEBFISHING Name Tags</span></span><span class="mod-stat">552 Active Subscribers</span><span class="mod-stat">Last Updated Feb 15, 2026</span></a></li>
+          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3324247572" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/junk-jet.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/junk-jet.jpg" width="720" height="720" alt="Workshop preview of Junk Jet in Tool Gun" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Junk Jet in Tool Gun</span></span><span class="mod-stat">127 Active Subscribers</span><span class="mod-stat">Last Updated Jan 13, 2025</span></a></li>
+          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3346062106" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/neon-error-sign.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/neon-error-sign.gif" width="526" height="526" alt="Workshop preview of Neon Error Sign" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Neon Error Sign</span></span><span class="mod-stat">45 Active Subscribers</span><span class="mod-stat">Last Updated Oct 9, 2024</span></a></li>
+        </ul>
+      </div>
+
+      <div class="mods-group" id="repacks" aria-labelledby="repacks-title">
+        <h3 id="repacks-title">Repacks</h3>
+        <ul class="repack-grid">
+          <li><button type="button" class="repack-card" data-repack-game="white-knuckle"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/white-knuckle.jpg" width="460" height="215" alt="White Knuckle" loading="lazy" decoding="async"></span><span class="repack-name">White Knuckle</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="hood-warfare"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/hood-warfare.jpg" width="460" height="215" alt="Hood Warfare" loading="lazy" decoding="async"></span><span class="repack-name">Hood Warfare</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="world-war-legion"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/world-war-legion.jpg" width="460" height="215" alt="World War Legion" loading="lazy" decoding="async"></span><span class="repack-name">World War Legion</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="milo"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/milo.jpg" width="460" height="215" alt="Milo" loading="lazy" decoding="async"></span><span class="repack-name">Milo</span></button></li>
+          <li><button type="button" class="repack-card" data-repack-game="twisted-tower"><span class="repack-frame"><img class="repack-shot" src="./assets/repacks/twisted-tower.jpg" width="460" height="215" alt="Twisted Tower" loading="lazy" decoding="async"></span><span class="repack-name">Twisted Tower</span></button></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section shell" id="platform" aria-labelledby="platform-title">
       <header class="section-head"><h2 id="platform-title">Platform</h2></header>
       <div class="product-grid">
-        <article class="product"><div class="product-top"><span class="product-icon green" aria-hidden="true">{ }</span></div><h3>Illicit API</h3><p>Illicit API is the framework powering Omerta Chat, Atlantis Chat, &amp; Вандам(e)баш!</p></article>
-        <article class="product"><div class="product-top"><span class="product-icon green" aria-hidden="true">✓</span></div><h3>Illicit AC</h3><p>Illicit Anti-Cheat is a non-invasive security suite aiming to enable fair play across Illicit API.</p></article>
-        <article class="product"><div class="product-top"><span class="product-icon red" aria-hidden="true">↗</span></div><h3>Resupply Locker</h3><p>Resupply Locker is a game modification suite aiming to enable third-party games on Illicit API.</p></article>
-        <article class="product"><div class="product-top"><span class="product-icon blue" aria-hidden="true">ID</span></div><h3>Faked ID</h3><p>Your Faked ID will enable you to link identity across participating products, building trust factor.</p></article>
-        <article class="product"><div class="product-top"><span class="product-icon gold" aria-hidden="true">◇</span></div><h3>Faked CC</h3><p>Your Faked CreditCard will enable you to spend across participating products with ease &amp; maximum privacy.</p></article>
-        <article class="product"><div class="product-top"><span class="product-icon blue" aria-hidden="true"><svg class="analytics-icon" viewBox="0 0 24 24" focusable="false"><path d="M12 2a9 9 0 0 0-9 9v1h6v5a3 3 0 0 0 6 0v-5h6v-1a9 9 0 0 0-9-9Zm-5.8 8a6 6 0 0 1 11.6 0H6.2Z"/></svg></span></div><h3>Mushrüm</h3><p>Mushrüm is the analytics platform enabling Illicit API, with data from Omerta Chat, Atlantis Chat, &amp; Вандам(e)баш!</p></article>
+        <article class="product"><div class="product-top"><span class="product-icon green" aria-hidden="true">{ }</span></div><h3>Illicit API</h3><p>Accounts, wallets, and auth across Illicit apps.</p></article>
+        <article class="product"><div class="product-top"><span class="product-icon green" aria-hidden="true">✓</span></div><h3>Illicit AC</h3><p>Non-invasive fair play and trust checks.</p></article>
+        <article class="product"><div class="product-top"><span class="product-icon red" aria-hidden="true">↗</span></div><h3>Resupply Locker</h3><p>Engine bridge connecting games to Illicit API.</p></article>
+        <article class="product"><div class="product-top"><span class="product-icon blue" aria-hidden="true">ID</span></div><h3>Faked ID</h3><p>Portable identity and cross-app trust factor.</p></article>
+        <article class="product"><div class="product-top"><span class="product-icon gold" aria-hidden="true">◇</span></div><h3>Faked CC</h3><p>Privacy-first spending across participating apps.</p></article>
+        <article class="product"><div class="product-top"><span class="product-icon blue" aria-hidden="true"><svg class="analytics-icon" viewBox="0 0 24 24" focusable="false"><path d="M12 2a9 9 0 0 0-9 9v1h6v5a3 3 0 0 0 6 0v-5h6v-1a9 9 0 0 0-9-9Zm-5.8 8a6 6 0 0 1 11.6 0H6.2Z"/></svg></span></div><h3>Mushrüm</h3><p>Analytics for Omerta Chat &amp; Вандам(e)баш.</p></article>
       </div>
-    </section>
-    <section class="section worlds shell" id="worlds" aria-labelledby="worlds-title">
-      <header class="section-head"><h2 id="worlds-title">Apps</h2></header>
-      <div class="world-grid">
-        <a class="world omerta" href="https://omerta.chat/" target="_blank" rel="noopener noreferrer"><span class="label build-label" data-build="omerta">Build #9770223</span><span class="world-sigil" aria-hidden="true"><svg class="world-zap" viewBox="-14.5 0 70 70" focusable="false"><path d="M23 0 4 39h16l-4 31 21-42H21z"/></svg></span><h3>Omerta Chat</h3><p>One coin, many worlds...</p><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="world atlantis" href="https://ill.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="label build-label" data-build="atlantis">Build #f21cd57</span><span class="world-sigil" aria-hidden="true">🔱︎</span><h3>Atlantis Chat</h3><p>Play, collect, connect...</p><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="world codcity" href="https://www.cod.city/" target="_blank" rel="noopener noreferrer"><span class="label build-label" data-build="codcity">Build #e0f83a3</span><span class="world-sigil" aria-hidden="true"><svg class="world-symbol codcity-skull" viewBox="-0.46 -0.46 0.92 0.92" focusable="false"><path fill-rule="evenodd" d="M0-.46C.27-.46.42-.28.42-.06C.42.08.36.16.28.2V.36C.28.42.24.46.18.46H-.18C-.24.46-.28.42-.28.36V.2C-.36.16-.42.08-.42-.06C-.42-.28-.27-.46 0-.46ZM-.2-.12A.1.11 0 1 0-.2.1.1.11 0 1 0-.2-.12ZM.2-.12A.1.11 0 1 1 .2.1.1.11 0 1 1 .2-.12ZM0 .1-.06.22H.06Z"/></svg></span><h3>Cod City</h3><p>Call it what you want...</p><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="world gknuckle" href="https://www.gk.style/" target="_blank" rel="noopener noreferrer"><span class="label build-label" data-build="gknuckle">Build #6b7e0a4</span><span class="world-sigil" aria-hidden="true"><svg class="world-symbol gknuckle-mark" viewBox="24.94 25.9 110.08 110.08" focusable="false"><path class="gmod-g" fill-rule="evenodd" d="M96.53 92.33c-1.08 1.29-2.16 2.85-3.5 4.13-2.74 2.6-6.16 3.96-9.79 4.75-4.38.95-8.79.83-13.21.23-5.52-.74-10.36-2.98-14.58-6.54-3.55-3.01-6.1-6.76-7.92-11.04-1.85-4.35-2.81-8.93-3.3-13.6-.7-6.76-.37-13.46 1.65-19.99 1.66-5.36 4.18-10.26 8.01-14.45 4.43-4.86 9.82-8.02 16.25-9.34 3.59-.74 7.22-.74 10.85-.15 6.46 1.05 11.45 4.37 15.11 9.76.09.12.45.65.45.65V27.87h19.5v74.99c-.02 7.74-2.2 14.82-7.16 20.88-3.86 4.71-8.84 7.82-14.54 9.82-5.55 1.95-11.29 2.63-17.14 2.38-6.39-.27-12.54-1.65-18.15-4.8-8.44-4.75-13.57-11.86-14.84-21.57-.17-1.29-.21-2.6-.26-3.9v-.5h18.18v.43c.06 3.37 1 6.41 3.33 8.91 1.74 1.87 3.9 3.1 6.35 3.76 5.68 1.53 11.24 1.21 16.52-1.51 4.75-2.45 7.75-6.29 8.09-11.73.26-4.1.1-8.23.13-12.35v-.35ZM64.31 64.94c-.11-4.48.35-8.88 2.11-13.05 2.06-4.9 5.66-7.88 10.98-8.69 3.67-.56 7.25-.32 10.64 1.32 3.38 1.64 5.47 4.45 6.84 7.84 1.34 3.33 2.03 6.82 2.07 10.38.05 3.18.04 6.42-.45 9.55-.98 6.3-5.35 12.19-12.05 13.83-6.11 1.5-12.42-.85-16.06-6.01-2.56-3.62-3.74-7.68-4.05-12.04-.07-1.04-.01-2.09-.03-3.13Z"/></svg></span><h3>gKnuckle</h3><p>A mix of old &amp; new...</p><span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="section mods shell" id="mods" aria-labelledby="mods-title">
-      <header class="section-head mods-head">
-        <h2 id="mods-title">Mods</h2>
-      </header>
-      <ul class="mod-grid">
-        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3362030272" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/webfishing-name-tags.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/webfishing-name-tags.jpg" width="1024" height="1024" alt="Workshop preview of WEBFISHING Name Tags" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">WEBFISHING Name Tags</span></span><span class="mod-stat">552 Active Subscribers</span><span class="mod-stat">Last Updated Feb 15, 2026</span></a></li>
-        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3324247572" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/junk-jet.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/junk-jet.jpg" width="720" height="720" alt="Workshop preview of Junk Jet in Tool Gun" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Junk Jet in Tool Gun</span></span><span class="mod-stat">127 Active Subscribers</span><span class="mod-stat">Last Updated Jan 13, 2025</span></a></li>
-        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3346062106" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/neon-error-sign.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/neon-error-sign.gif" width="526" height="526" alt="Workshop preview of Neon Error Sign" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Neon Error Sign</span></span><span class="mod-stat">45 Active Subscribers</span><span class="mod-stat">Last Updated Oct 9, 2024</span></a></li>
+      <h3 class="sub-heading agents-heading" id="agents">Agents</h3>
+      <ul class="agent-strip" aria-label="AI platforms we build with">
+        <li><a class="agent-chip" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-claude.png" width="20" height="20" alt=""><span>Claude</span></a></li>
+        <li><a class="agent-chip" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-chatgpt.png" width="20" height="20" alt=""><span>ChatGPT</span></a></li>
+        <li><a class="agent-chip" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-antigravity.jpg" width="20" height="20" alt=""><span>Antigravity</span></a></li>
+        <li><a class="agent-chip" href="https://x.com/i/grok" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-grok.png" width="20" height="20" alt=""><span>Grok</span></a></li>
+        <li><a class="agent-chip" href="https://www.spawn.co/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/spawn.png" width="20" height="20" alt=""><span>Savi</span></a></li>
+        <li><a class="agent-chip" href="https://venice.ai/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-venice.png" width="20" height="20" alt=""><span>Venice</span></a></li>
+        <li><a class="agent-chip" href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-deepseek.png" width="20" height="20" alt=""><span>DeepSeek</span></a></li>
+        <li><a class="agent-chip" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-elevenlabs.png" width="20" height="20" alt=""><span>ElevenLabs</span></a></li>
+        <li><a class="agent-chip" href="https://www.yeschat.ai/" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/ai-yeschat.jpg" width="20" height="20" alt=""><span>YesChat</span></a></li>
       </ul>
     </section>
-    <section class="section mods shell" id="repacks" aria-labelledby="repacks-title">
-      <header class="section-head mods-head">
-        <h2 id="repacks-title">Repacks</h2>
-      </header>
-      <ul class="mod-grid">
-        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3817814674" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/white-knuckle-prop-pack.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/white-knuckle-prop-pack.jpg" width="512" height="512" alt="Workshop preview of White Knuckle Prop Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">White Knuckle Prop Pack</span></span><span class="mod-stat">60 Active Subscribers</span><span class="mod-stat">Last Updated Oct 13, 2026</span></a></li>
-        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832775332" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/hood-warfare-character-pack.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/hood-warfare-character-pack.jpg" width="512" height="512" alt="Workshop preview of Hood Warfare Character Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Hood Warfare Character Pack</span></span><span class="mod-stat">19 Active Subscribers</span><span class="mod-stat">Last Updated Nov 9, 2026</span></a></li>
-        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832776416" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/world-war-legion-characters.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/world-war-legion-characters.png" width="512" height="512" alt="Workshop preview of World War Legion Character Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">World War Legion Character Pack</span></span><span class="mod-stat">18 Active Subscribers</span><span class="mod-stat">Last Updated Nov 3, 2026</span></a></li>
-        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832764386" target="_blank" rel="noopener noreferrer"><span class="mod-frame"><picture><source srcset="./assets/mods/milo-character-pack.webp" type="image/webp"><img class="mod-shot" src="./assets/mods/milo-character-pack.jpg" width="600" height="600" alt="Workshop preview of Milo Character Pack" loading="lazy" decoding="async"></picture></span><span class="mod-heading"><img class="mod-game" src="./assets/icons/garrys-mod.jpg" width="32" height="32" alt="Garry's Mod"><span class="mod-name">Milo Character Pack</span></span><span class="mod-stat">13 Active Subscribers</span><span class="mod-stat">Last Updated Nov 4, 2026</span></a></li>
-      </ul>
-    </section>
+
     <section class="section shell" id="funds" aria-labelledby="funds-title">
       <div class="funds-top">
         <header class="section-head">
@@ -538,10 +780,11 @@
       </div>
       <div class="funds-board">
         <div class="cost-chart" id="cost-chart"><div class="cost-chart-svg" id="cost-chart-svg"></div><div class="cost-readout" id="cost-readout" aria-live="polite"></div></div>
-          <div class="cost-list" id="cost-list"></div>
+        <div class="cost-list" id="cost-list"></div>
       </div>
       <p class="cost-total" id="cost-total"><strong>Annual total</strong><span class="cost-amount"></span></p>
     </section>
+
     <section class="section shell" id="donate" aria-labelledby="donate-title">
       <header class="section-head"><h2 id="donate-title">Donations</h2></header>
       <div class="pill-groups">
@@ -592,31 +835,82 @@
         </section>
       </div>
     </section>
+
     <section class="section shell" id="about" aria-labelledby="about-title">
-      <header class="section-head">
-        <h2 id="about-title">About</h2>
-      </header>
-      <p class="about-copy">Illicit Corporation is a Métis founded independent research &amp; development lab located in Saskatoon, Saskatchewan, Canada. The focus of our research &amp; development is game design, specifically with networking or peripherals. We are constantly evolving our team &amp; commitment to mirror these responsibilities.</p>
-      <p class="about-copy">Illicit's founder (mobs2r) is deeply passionate about the foundational values of the lab. Previously, our founder has worked for companies like Overwolf (Tebex, NitroPay, CurseForge) &amp; Ex Corp (CS Money, Scope, XPlay) where they were able to learn the skills integral to building the Illicit API.</p>
-      <p class="about-copy">Illicit API enables game developers &amp; game server administrators to levy a suite of tools. These tools aren't like the late viral trend of traditional game bridges, instead, this is infrastructure. Resupply Locker grants the connective tissue for web to integrate with game engines like never before &amp; bridge in-game economies.</p>
-      <p class="about-copy">Mushrum enables our clients &amp; partners to levy the data we collect internally within the Illicit Ecosystem. Clients &amp; partners can tap into the Illicit API suite to integrate Faked ID or Faked Credit Card into their stack seamlessly. The behavior &amp; trust factor of users is also accessible, integrated into robust cross-ban systems.</p>
+      <header class="section-head"><h2 id="about-title">About</h2></header>
+      <p class="about-copy">Illicit Corporation (incorporated in Saskatchewan as Illicit Interactive Corporation) is a Métis-founded R&amp;D lab in Saskatoon building games, social worlds, and peripherals.</p>
+      <p class="about-copy">Founded by mobs2r—alumni of Overwolf, Ex Corp (XPlay), Blue Isle QA (LEAP), and Klaus Veen's Treason.</p>
     </section>
+
     <section class="section shell" id="contact" aria-labelledby="contact-title">
-      <header class="section-head">
-        <h2 id="contact-title">Contact</h2>
-      </header>
+      <header class="section-head"><h2 id="contact-title">Contact</h2></header>
       <ul class="contact-list">
         <li><a href="mailto:biz@illicit.page">biz@illicit.page</a> <span aria-hidden="true">|</span> <a href="mailto:promo@illicit.page">promo@illicit.page</a></li>
-        <li>Illicit, 310 Wall Street, Saskatoon, Saskatchewan S7K 1N7, Canada</li>
+        <li>Illicit Interactive Corporation · 310 Wall Street, Saskatoon, Saskatchewan S7K 1N7, Canada</li>
       </ul>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="shell illicit-footer">
-      <div class="illicit-lockup"><a class="illicit-mark" href="#home">ILLICIT<small>CORPORATION</small></a></div>
-      <nav class="illicit-links" aria-label="Illicit Corporation"><a href="#platform">Platform</a><a href="#worlds">Apps</a><a href="#mods">Mods</a><a href="#repacks">Repacks</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <div class="illicit-lockup">
+        <a class="illicit-mark" href="#home">ILLICIT<small>CORPORATION</small></a>
+        <span class="illicit-legal">Illicit Interactive Corporation</span>
+      </div>
+      <nav class="illicit-links" aria-label="Illicit Corporation"><a href="#worlds">Apps</a><a href="#games">Games</a><a href="#music">Music</a><a href="#mods">Workshop</a><a href="#platform">Platform</a><a href="#funds">Scale</a><a href="#donate">Donate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     </div>
   </footer>
+
+  <dialog class="repack-modal" id="detail-dialog" aria-labelledby="detail-dialog-title">
+    <div class="rm-head">
+      <div class="rm-title-wrap">
+        <div class="world-meta" id="dd-badges"></div>
+        <h2 id="detail-dialog-title"></h2>
+        <span class="rm-credits" id="dd-subtitle"></span>
+      </div>
+      <button type="button" class="rm-close" id="detail-close" aria-label="Close capsule">×</button>
+    </div>
+    <div class="rm-banner" id="dd-banner-wrap"><img id="dd-image" src="./assets/games/xplay.jpg" width="460" height="215" alt=""></div>
+    <p class="rm-desc" id="dd-desc"></p>
+    <div class="rm-block">
+      <h3 class="rm-label">Details</h3>
+      <div class="rm-links" id="dd-meta"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">Links</h3>
+      <div class="rm-links" id="dd-links"></div>
+    </div>
+  </dialog>
+
+  <dialog class="repack-modal" id="repack-dialog" aria-labelledby="repack-dialog-title">
+    <div class="rm-head">
+      <div class="rm-title-wrap">
+        <div class="world-meta"><span class="badge" id="rm-engine"></span></div>
+        <h2 id="repack-dialog-title"></h2>
+        <span class="rm-credits" id="rm-credits"></span>
+      </div>
+      <button type="button" class="rm-close" id="repack-close" aria-label="Close game overlay">×</button>
+    </div>
+    <div class="rm-banner"><img id="rm-image" src="./assets/repacks/white-knuckle.jpg" width="460" height="215" alt=""></div>
+    <p class="rm-desc" id="rm-desc"></p>
+    <div class="rm-block">
+      <h3 class="rm-label">Original Game</h3>
+      <div class="rm-links" id="rm-platforms"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">Garry's Mod Packs</h3>
+      <div class="rm-links" id="rm-gmod-packs"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">s&amp;box Mount</h3>
+      <div class="rm-mount" id="rm-sbox"></div>
+    </div>
+    <div class="rm-block">
+      <h3 class="rm-label">Takedown Policy</h3>
+      <p class="rm-policy">All game assets remain copyright of their original developers. Community repacks and runtime mounts are distributed free with zero paywalling; servers must credit original developers. Rights holders may request immediate removal via <a href="mailto:biz@illicit.page">biz@illicit.page</a> or mail to Illicit Interactive Corporation, 310 Wall Street, Saskatoon, Saskatchewan S7K 1N7, Canada.</p>
+    </div>
+  </dialog>
+
   <script type="module">
     import { currencyOptions, formatMoney } from './assets/scale-pricing.mjs?v=major-currencies-3';
     import { groupAnnualCosts } from './assets/scale-groups.mjs?v=1';
@@ -628,20 +922,372 @@
         window.addEventListener(type, () => { userNavigated = true; }, { once: true, passive: true });
       }
       const donationsReady = mountDonations(document.querySelector('#donate'));
+
+      const detailCatalog = {
+        'app:omerta': {
+          title: 'Omerta Chat',
+          badges: ['Build #9770223', 'ThreeJS'],
+          subtitle: 'One coin, many worlds...',
+          image: null,
+          desc: 'Persistent Three.js social space, arcade, and shared account/coin layer powering Illicit worlds—plus Slavic regional frontends at Вандамбаш and Вандамебаш.',
+          meta: ['Three.js', 'Illicit API', 'Shared Auth & Economy', 'Regional Frontends'],
+          links: [
+            { label: 'Open omerta.chat', href: 'https://omerta.chat/', primary: true },
+            { label: 'Вандамбаш', href: 'https://vandambash.com/' },
+            { label: 'Вандамебаш', href: 'https://vandamebash.com/' }
+          ]
+        },
+        'app:locklink': {
+          title: 'LockLink',
+          badges: ['Build #e394c97', 'Chaster'],
+          subtitle: 'One lock, every game.',
+          image: null,
+          desc: 'Chaster extension and optional telemetry companion bridging real-time in-game events and lock rules across Counter-Strike 2 and supported titles.',
+          meta: ['Chaster Extension', 'CS2 Telemetry', 'Optional Companion'],
+          links: [
+            { label: 'Open chaster.app', href: 'https://chaster.app/', primary: true }
+          ]
+        },
+        'app:codcity': {
+          title: 'Cod City',
+          badges: ['Build #e0f83a3', 'ThreeJS'],
+          subtitle: 'Call it what you want...',
+          image: null,
+          desc: 'Browser-native Three.js first-person shooter and arcade sandbox built for instant zero-install play with shared Illicit backpack and coin support.',
+          meta: ['Three.js', 'WebGL FPS', 'Zero Install'],
+          links: [
+            { label: 'Play cod.city', href: 'https://www.cod.city/', primary: true },
+            { label: 'GitHub', href: 'https://github.com/mobs2r/cod.city' }
+          ]
+        },
+        'app:gknuckle': {
+          title: 'gKnuckle',
+          badges: ['Build #6b7e0a4', "Garry's Mod"],
+          subtitle: 'A mix of old & new...',
+          image: null,
+          desc: "Climbing and grip-based movement gamemode for Garry's Mod inspired by White Knuckle—featuring vertical courses, arenas, CrabCoin economy, and Steam-verified content delivery.",
+          meta: ['play.gk.style:26147', 'Workshop #3479529954', 'Source / GLua'],
+          links: [
+            { label: 'Open gk.style', href: 'https://www.gk.style/', primary: true },
+            { label: 'Steam Workshop', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3479529954' },
+            { label: 'GitHub', href: 'https://github.com/mobs2r/gknuckle' }
+          ]
+        },
+        'game:midnight-eight': {
+          title: 'Midnight Eight',
+          badges: ['Spawn.co', '1 Online'],
+          subtitle: 'Last Updated Dec 18, 2026',
+          image: './assets/games/midnight-eight.jpg',
+          desc: "Sal wants his $9,000 back. You've got 42 nights and a pool cue. Walk the snowy streets of Port Bell, ride the subway and hustle 21 rivals until all seven lounges bar you. Or take on the daily puzzle…",
+          meta: ['Spawn.co', 'Noir Pool RPG', '351 Versions'],
+          links: [
+            { label: 'Play on Spawn', href: 'https://www.spawn.co/@mobs2r/midnight-eight', primary: true }
+          ]
+        },
+        'game:moving-day': {
+          title: 'Moving Day',
+          badges: ['Spawn.co', '1 Online'],
+          subtitle: 'Last Updated Dec 14, 2026',
+          image: './assets/games/moving-day.jpg',
+          desc: 'Race a 180 kg piano down six flights of theater stairs. Grab a friend, dodge the robber and try to deliver more than just the keys. Fastest delivery wins.',
+          meta: ['Spawn.co', 'Co-op Physics Race', '929 Versions'],
+          links: [
+            { label: 'Play on Spawn', href: 'https://www.spawn.co/@offmylawn/moving-day', primary: true }
+          ]
+        },
+        'game:treason': {
+          title: "Klaus Veen's Treason",
+          badges: ['Steam', '0 Online'],
+          subtitle: 'Tomorrow Software · Klaus Veen · Last Updated Dec 17, 2025',
+          image: './assets/games/treason.jpg',
+          desc: 'Treason is a 3-16 player party shooter of teamwork and betrayal, set among Italian mobsters. Use proximity voice chat, unique abilities/gadgets, and strategy to prove your innocence or deceive others.',
+          meta: ['Steam AppID 1786950', 'Released Jan 31, 2023', 'Free To Play', 'Action · Strategy'],
+          links: [
+            { label: 'View on Steam', href: 'https://store.steampowered.com/app/1786950/Klaus_Veens_Treason/', primary: true }
+          ]
+        },
+        'game:xplay': {
+          title: 'XPlay',
+          badges: ['Steam · CS2', '5,327 In Game'],
+          subtitle: '9,178,299 Users · Ex Corp',
+          image: './assets/games/xplay.jpg',
+          desc: 'Counter-Strike 2 training and community server platform with 16 game modes—including Deathmatch, Retake, 5x5, Duels, Surf, KZ, and Battle Royale—with global low-ping servers, skinchanger, and challenges.',
+          meta: ['Counter-Strike 2', '16 Game Modes', '5,327 In Game', '9,178,299 Users'],
+          links: [
+            { label: 'Open xplay.gg', href: 'https://xplay.gg/', primary: true }
+          ]
+        },
+        'game:leap': {
+          title: 'LEAP',
+          badges: ['Steam', '0 Online'],
+          subtitle: 'Blue Isle Studios · Last Updated Dec 16, 2025',
+          image: './assets/games/leap.jpg',
+          desc: 'LEAP is a fast-paced, multiplayer first-person shooter featuring epic large scale battles, each with players armed to the teeth. Fight for either the United Earth Defense Coalition (UEDC) or the rebel Exo-Terrans - whoever pays the most, wins your trigger finger and excessive arsenal.',
+          meta: ['Steam AppID 906930', 'Released Mar 1, 2023', 'Multiplayer FPS'],
+          links: [
+            { label: 'View on Steam', href: 'https://store.steampowered.com/app/906930/LEAP/', primary: true }
+          ]
+        },
+        'music:lil-orb': {
+          title: 'Lil Orb',
+          badges: ['SoundCloud', '2,192 Plays'],
+          subtitle: '11 Tracks · 32 Likes · Last Release Dec 11, 2026',
+          image: './assets/music/lil-orb.jpg',
+          desc: 'Y2K / Vista-era ringtone rap and late-night club project on SoundCloud—featuring 404 (Not Found), Aero Glass Grillz, Webcam Shawty, Copacabana Connect (ft. Calle Gato), Spawn Anthem, and more.',
+          meta: ['Hip-hop & Rap', 'Latest: Webcam Shawty', 'Top: 404 (Not Found) · 593 Plays', '11 Tracks'],
+          links: [
+            { label: 'Listen on SoundCloud', href: 'https://soundcloud.com/mobs2r/sets/lil-orb', primary: true },
+            { label: 'Latest: Webcam Shawty', href: 'https://soundcloud.com/mobs2r/lilorb_camgirl' }
+          ]
+        },
+        'music:calle-gato': {
+          title: 'Calle Gato',
+          badges: ['SoundCloud', '1,201 Plays'],
+          subtitle: '1 Solo Track + 1 Feature · Last Release Dec 11, 2026',
+          image: './assets/music/calle-gato.jpg',
+          desc: 'Reggaeton and summer club project on SoundCloud, debuting with Reggaeton Summer (1,201 plays) plus a guest feature on Lil Orb’s Copacabana Connect (190 plays).',
+          meta: ['Reggaeton', 'Latest: Reggaeton Summer', '1,391 Plays incl. Features'],
+          links: [
+            { label: 'Play Reggaeton Summer', href: 'https://soundcloud.com/mobs2r/calle_summer', primary: true },
+            { label: 'Copacabana Connect (ft. Calle Gato)', href: 'https://soundcloud.com/mobs2r/lilorb_cabana' }
+          ]
+        }
+      };
+
+      const detailDialog = document.getElementById('detail-dialog');
+      const detailClose = document.getElementById('detail-close');
+      let lastDetailTrigger = null;
+      const openDetailCapsule = (id, trigger) => {
+        const item = detailCatalog[id];
+        if (!item || !detailDialog) return;
+        lastDetailTrigger = trigger || null;
+        const badgesBox = document.getElementById('dd-badges');
+        badgesBox.replaceChildren();
+        for (const text of item.badges) {
+          const span = document.createElement('span');
+          span.className = text.startsWith('Build #') ? 'badge badge-build' : 'badge';
+          span.textContent = text;
+          badgesBox.append(span);
+        }
+        document.getElementById('detail-dialog-title').textContent = item.title;
+        document.getElementById('dd-subtitle').textContent = item.subtitle;
+        const bannerWrap = document.getElementById('dd-banner-wrap');
+        const img = document.getElementById('dd-image');
+        if (item.image) {
+          img.src = item.image;
+          img.alt = item.title;
+          bannerWrap.hidden = false;
+        } else {
+          bannerWrap.hidden = true;
+        }
+        document.getElementById('dd-desc').textContent = item.desc;
+        const metaBox = document.getElementById('dd-meta');
+        metaBox.replaceChildren();
+        for (const label of item.meta) {
+          const chip = document.createElement('span');
+          chip.className = 'badge';
+          chip.textContent = label;
+          metaBox.append(chip);
+        }
+        const linksBox = document.getElementById('dd-links');
+        linksBox.replaceChildren();
+        for (const link of item.links) {
+          const a = document.createElement('a');
+          a.className = link.primary ? 'rm-pill rm-pill-primary' : 'rm-pill';
+          a.href = link.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = `${link.label} ↗`;
+          linksBox.append(a);
+        }
+        if (typeof detailDialog.showModal === 'function') detailDialog.showModal();
+      };
+      if (detailDialog && detailClose) {
+        for (const card of document.querySelectorAll('[data-detail-id]')) {
+          card.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            if (card.tagName === 'ARTICLE' && event.target.closest('a')) return;
+            event.preventDefault();
+            openDetailCapsule(card.dataset.detailId, card);
+          });
+          if (card.tagName === 'ARTICLE') {
+            card.addEventListener('keydown', event => {
+              if (event.target !== card) return;
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openDetailCapsule(card.dataset.detailId, card);
+              }
+            });
+          }
+        }
+        detailClose.addEventListener('click', () => detailDialog.close());
+        detailDialog.addEventListener('click', event => { if (event.target === detailDialog) detailDialog.close(); });
+        detailDialog.addEventListener('close', () => lastDetailTrigger?.focus());
+      }
+
+      const repackCatalog = {
+        'white-knuckle': {
+          title: 'White Knuckle',
+          engine: 'Unity',
+          credits: 'Dark Machine Games · Published by DreadXP',
+          image: './assets/repacks/white-knuckle.jpg',
+          desc: 'First-person roguelite speed-climbing horror set inside SUB-STRUCTURE 17.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/3195790/White_Knuckle/' },
+            { label: 'Website', href: 'https://whiteknuckle.net/' }
+          ],
+          packs: [
+            { label: 'Prop Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3817814674' },
+            { label: 'NPC Pack (Staging)', href: null }
+          ],
+          sbox: { ident: 'mount://whiteknuckle', note: 'Unity mount · Requires Steam AppID 3195790', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'hood-warfare': {
+          title: 'Hood Warfare',
+          engine: 'Unity & Unreal',
+          credits: 'Trapstar Games',
+          image: './assets/repacks/hood-warfare.jpg',
+          desc: 'Fast-paced urban multiplayer FPS series (Hood Warfare & Hood Warfare 2).',
+          platforms: [
+            { label: 'Hood Warfare (Steam)', href: 'https://store.steampowered.com/app/2274510/Hood_Warfare/' },
+            { label: 'Hood Warfare 2 (Steam)', href: 'https://store.steampowered.com/app/5155360/Hood_Warfare_2/' }
+          ],
+          packs: [
+            { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832775332' }
+          ],
+          sbox: { ident: 'mount://hoodwarfare · mount://hoodwarfare2', note: 'Unity + Unreal mounts · Steam AppIDs 2274510 / 5155360', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'world-war-legion': {
+          title: 'World War Legion',
+          engine: 'Unity',
+          credits: 'Alfa Bravo Inc.',
+          image: './assets/repacks/world-war-legion.jpg',
+          desc: 'Fast-paced World War II multiplayer tactical shooter and gunsmith sandbox.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/3577060/World_War_Legion/' },
+            { label: 'Alfa Bravo', href: 'https://www.alfabravo.us' }
+          ],
+          packs: [
+            { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832776416' },
+            { label: 'Weapon Pack (RC Ready)', href: null },
+            { label: 'Prop Pack (Needs Game Install)', href: null }
+          ],
+          sbox: { ident: 'mount://worldwarlegion', note: 'Unity mount · Requires Steam AppID 3577060', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'milo': {
+          title: 'Milo',
+          engine: 'Unreal Engine',
+          credits: 'rat cream games (ammoburger) · Published by Yarrawah Interactive',
+          image: './assets/repacks/milo.jpg',
+          desc: '1–4 player co-op WWII cult horror horde shooter with rat allies.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/2665020/Milo/' },
+            { label: 'Website', href: 'https://milothegame.com/' }
+          ],
+          packs: [
+            { label: 'Character Pack (Workshop)', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3832764386' },
+            { label: 'Weapon Pack (RC Ready)', href: null }
+          ],
+          sbox: { ident: 'mount://milo', note: 'Unreal mount · Requires Steam AppID 2665020', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        },
+        'twisted-tower': {
+          title: 'Twisted Tower',
+          engine: 'Unity',
+          credits: 'Atmos Games · Published by 3D Realms',
+          image: './assets/repacks/twisted-tower.jpg',
+          desc: 'First-person action-horror shooter set in an abandoned 1950s fairy-tale theme park.',
+          platforms: [
+            { label: 'Steam', href: 'https://store.steampowered.com/app/1575990/Twisted_Tower/' },
+            { label: 'Atmos Games', href: 'https://atmosgames.com/' }
+          ],
+          packs: [
+            { label: 'Prop Pack (RC1 Ready)', href: null },
+            { label: 'Weapon Pack (RC Ready)', href: null },
+            { label: 'Character Pack (RC Ready)', href: null }
+          ],
+          sbox: { ident: 'mount://twistedtower', note: 'Unity mount · Requires Steam AppID 1575990', href: 'https://github.com/mobs2r/illicit-sbox-mounts' }
+        }
+      };
+
+      const repackDialog = document.getElementById('repack-dialog');
+      const repackClose = document.getElementById('repack-close');
+      let lastRepackTrigger = null;
+      const openRepackGame = (id, trigger) => {
+        const game = repackCatalog[id];
+        if (!game || !repackDialog) return;
+        lastRepackTrigger = trigger || null;
+        document.getElementById('rm-engine').textContent = game.engine;
+        document.getElementById('repack-dialog-title').textContent = game.title;
+        document.getElementById('rm-credits').textContent = game.credits;
+        const img = document.getElementById('rm-image');
+        img.src = game.image;
+        img.alt = game.title;
+        document.getElementById('rm-desc').textContent = game.desc;
+        const fillLinks = (elId, items) => {
+          const box = document.getElementById(elId);
+          box.replaceChildren();
+          for (const item of items) {
+            if (item.href) {
+              const a = document.createElement('a');
+              a.className = 'rm-pill';
+              a.href = item.href;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = `${item.label} ↗`;
+              box.append(a);
+            } else {
+              const span = document.createElement('span');
+              span.className = 'rm-pill rm-pill-muted';
+              span.textContent = item.label;
+              box.append(span);
+            }
+          }
+        };
+        fillLinks('rm-platforms', game.platforms);
+        fillLinks('rm-gmod-packs', game.packs);
+        const sboxBox = document.getElementById('rm-sbox');
+        sboxBox.replaceChildren();
+        const info = document.createElement('div');
+        const code = document.createElement('code');
+        code.textContent = game.sbox.ident;
+        const small = document.createElement('small');
+        small.textContent = game.sbox.note;
+        info.append(code, small);
+        const mLink = document.createElement('a');
+        mLink.className = 'rm-pill';
+        mLink.href = game.sbox.href;
+        mLink.target = '_blank';
+        mLink.rel = 'noopener noreferrer';
+        mLink.textContent = 's&box Mount ↗';
+        sboxBox.append(info, mLink);
+        if (typeof repackDialog.showModal === 'function') repackDialog.showModal();
+      };
+      if (repackDialog && repackClose) {
+        for (const btn of document.querySelectorAll('[data-repack-game]')) {
+          btn.addEventListener('click', () => openRepackGame(btn.dataset.repackGame, btn));
+        }
+        repackClose.addEventListener('click', () => repackDialog.close());
+        repackDialog.addEventListener('click', event => { if (event.target === repackDialog) repackDialog.close(); });
+        repackDialog.addEventListener('close', () => lastRepackTrigger?.focus());
+      }
+
       const themeToggle = document.getElementById('theme-toggle');
+      let renderFundsRef = () => {};
       const applyTheme = theme => {
         document.documentElement.dataset.theme = theme;
         themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
         themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#07090c' : '#e8edf1';
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#11071a' : '#fff1f9';
       };
       applyTheme(document.documentElement.dataset.theme || 'dark');
       themeToggle.addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         applyTheme(next);
         heroMotion?.refresh();
+        renderFundsRef();
         try { localStorage.setItem('illicit-corporation-theme', next); } catch {}
       });
+
       const initHeroMotion = () => {
         const canvas = document.getElementById('hero-canvas');
         const context = canvas?.getContext('2d', { alpha: false });
@@ -653,29 +1299,86 @@
         let frame = 0;
         let lastFrame = 0;
 
+        const drawGlint = (x, y, radius, alpha, rgb, light, cross) => {
+          if (alpha < 0.025) return;
+          context.save();
+          if (!light) context.globalCompositeOperation = 'lighter';
+
+          const haloRadius = radius * (cross ? 1.35 : 1.0);
+          const halo = context.createRadialGradient(x, y, 0, x, y, haloRadius);
+          halo.addColorStop(0, `rgba(255,255,255,${Math.min(0.95, alpha * (light ? 0.92 : 0.88))})`);
+          halo.addColorStop(0.22, `rgba(${rgb},${alpha * (light ? 0.34 : 0.44)})`);
+          halo.addColorStop(0.56, `rgba(${rgb},${alpha * (light ? 0.08 : 0.11)})`);
+          halo.addColorStop(1, `rgba(${rgb},0)`);
+          context.fillStyle = halo;
+          context.beginPath();
+          context.arc(x, y, haloRadius, 0, Math.PI * 2);
+          context.fill();
+
+          if (cross) {
+            const drawSpike = (len, thickness, angle, spikeAlpha) => {
+              context.save();
+              context.translate(x, y);
+              context.rotate(angle);
+              const grad = context.createLinearGradient(-len, 0, len, 0);
+              const centerRgb = light ? '255,255,255' : '255,255,255';
+              grad.addColorStop(0, `rgba(${rgb},0)`);
+              grad.addColorStop(0.32, `rgba(${rgb},${spikeAlpha * 0.28})`);
+              grad.addColorStop(0.5, `rgba(${centerRgb},${spikeAlpha})`);
+              grad.addColorStop(0.68, `rgba(${rgb},${spikeAlpha * 0.28})`);
+              grad.addColorStop(1, `rgba(${rgb},0)`);
+              context.fillStyle = grad;
+              context.beginPath();
+              context.moveTo(-len, 0);
+              context.quadraticCurveTo(0, -thickness, len, 0);
+              context.quadraticCurveTo(0, thickness, -len, 0);
+              context.closePath();
+              context.fill();
+              context.restore();
+            };
+
+            const thin = Math.max(0.55, radius * 0.07);
+            drawSpike(radius * 2.8, thin, 0, alpha * (light ? 0.62 : 0.84));
+            drawSpike(radius * 2.2, thin * 0.92, Math.PI / 2, alpha * (light ? 0.54 : 0.74));
+            drawSpike(radius * 1.05, thin * 0.58, Math.PI / 4, alpha * (light ? 0.22 : 0.30));
+            drawSpike(radius * 1.05, thin * 0.58, -Math.PI / 4, alpha * (light ? 0.22 : 0.30));
+          }
+
+          const coreRadius = Math.max(1.1, radius * 0.22);
+          const core = context.createRadialGradient(x, y, 0, x, y, coreRadius);
+          core.addColorStop(0, `rgba(255,255,255,${Math.min(1, alpha * 1.05)})`);
+          core.addColorStop(1, 'rgba(255,255,255,0)');
+          context.fillStyle = core;
+          context.beginPath();
+          context.arc(x, y, coreRadius, 0, Math.PI * 2);
+          context.fill();
+
+          context.restore();
+        };
+
         const draw = time => {
           const light = document.documentElement.dataset.theme === 'light';
           const w = width;
           const h = height;
           const base = context.createLinearGradient(0, 0, w, h);
           if (light) {
-            base.addColorStop(0, '#f3f5f7');
-            base.addColorStop(0.58, '#e7edf2');
-            base.addColorStop(1, '#dce3ea');
+            base.addColorStop(0, '#fff4fa');
+            base.addColorStop(0.54, '#f5e8ff');
+            base.addColorStop(1, '#e3f7ff');
           } else {
-            base.addColorStop(0, '#0c0e11');
-            base.addColorStop(0.58, '#12161c');
-            base.addColorStop(1, '#0a0e12');
+            base.addColorStop(0, '#13071f');
+            base.addColorStop(0.54, '#1d0c30');
+            base.addColorStop(1, '#0e0a1d');
           }
           context.fillStyle = base;
           context.fillRect(0, 0, w, h);
 
           const fields = light
-            ? [[0.75, 0.18, 0.62, '112,140,170', 0.1], [0.96, 0.8, 0.76, '150,120,130', 0.07], [0.62, 0.64, 0.48, '90,140,130', 0.08]]
-            : [[0.74, 0.13, 0.55, '70,92,78', 0.14], [0.95, 0.79, 0.6, '120,52,62', 0.1], [0.62, 0.58, 0.42, '40,88,82', 0.08]];
+            ? [[0.78, 0.2, 0.58, '255,102,196', 0.22], [0.94, 0.82, 0.64, '64,212,255', 0.22], [0.60, 0.64, 0.48, '182,110,255', 0.18]]
+            : [[0.78, 0.18, 0.56, '255,72,184', 0.28], [0.94, 0.82, 0.62, '72,224,255', 0.22], [0.60, 0.60, 0.46, '172,82,255', 0.24]];
           for (let i = 0; i < fields.length; i++) {
             const [x, y, radius, colour, alpha] = fields[i];
-            const drift = Math.sin(time * 0.13 + i * 2.1) * 0.055;
+            const drift = Math.sin(time * 0.16 + i * 2.1) * 0.06;
             const glow = context.createRadialGradient((x + drift) * w, y * h, 0, (x + drift) * w, y * h, radius * Math.max(w, h));
             glow.addColorStop(0, `rgba(${colour},${alpha})`);
             glow.addColorStop(1, `rgba(${colour},0)`);
@@ -685,16 +1388,16 @@
 
           const waveY = (x, layer, offset = 0) => {
             const u = x / w;
-            const sweep = Math.sin(u * 5.7 + time * 0.16 + layer * 0.68) * h * 0.2;
-            const ripple = Math.sin(u * 10.4 - time * 0.095 + layer * 0.36) * h * 0.036;
+            const sweep = Math.sin(u * 5.7 + time * 0.2 + layer * 0.68) * h * 0.2;
+            const ripple = Math.sin(u * 10.4 - time * 0.11 + layer * 0.36) * h * 0.036;
             return h * (0.56 + layer * 0.09 + offset) - u * h * 0.14 + sweep + ripple;
           };
           for (let layer = 2; layer >= 0; layer--) {
-            const ribbon = context.createLinearGradient(w * 0.33, 0, w, h);
-            const tint = light ? ['76,120,150', '120,100,110', '78,140,130'][layer] : ['90,112,120', '140,92,100', '70,120,112'][layer];
+            const ribbon = context.createLinearGradient(w * 0.30, 0, w, h);
+            const tint = light ? ['236,56,158', '138,76,245', '0,164,224'][layer] : ['255,96,196', '186,112,255', '92,238,255'][layer];
             ribbon.addColorStop(0, `rgba(${tint},0)`);
-            ribbon.addColorStop(0.45, `rgba(${tint},${light ? 0.08 : 0.09})`);
-            ribbon.addColorStop(1, `rgba(${tint},${light ? 0.16 : 0.16})`);
+            ribbon.addColorStop(0.45, `rgba(${tint},${light ? 0.10 : 0.12})`);
+            ribbon.addColorStop(1, `rgba(${tint},${light ? 0.20 : 0.22})`);
             context.beginPath();
             for (let x = 0; x <= w + 16; x += 16) {
               const y = waveY(x, layer);
@@ -712,32 +1415,50 @@
             const layer = strand % 3;
             const offset = (strand / strandCount - 0.5) * 0.26;
             const colour = light
-              ? ['54,100,130', '110,90,100', '50,120,112'][layer]
-              : ['130,156,168', '176,130,138', '110,160,148'][layer];
-            const fade = context.createLinearGradient(w * 0.23, 0, w, 0);
+              ? ['217,27,136', '138,43,226', '0,136,204'][layer]
+              : ['255,118,204', '200,140,255', '92,238,255'][layer];
+            const fade = context.createLinearGradient(w * 0.22, 0, w, 0);
             fade.addColorStop(0, `rgba(${colour},0)`);
-            fade.addColorStop(0.43, `rgba(${colour},${light ? 0.14 : 0.16})`);
-            fade.addColorStop(0.8, `rgba(${colour},${light ? 0.28 : 0.3})`);
-            fade.addColorStop(1, `rgba(${colour},${light ? 0.07 : 0.1})`);
+            fade.addColorStop(0.43, `rgba(${colour},${light ? 0.16 : 0.22})`);
+            fade.addColorStop(0.8, `rgba(${colour},${light ? 0.34 : 0.42})`);
+            fade.addColorStop(1, `rgba(${colour},${light ? 0.08 : 0.12})`);
             context.beginPath();
             for (let x = 0; x <= w + 10; x += 10) {
-              const y = waveY(x, layer, offset) + Math.sin(x / w * 6.5 + strand * 0.53 + time * 0.11) * h * 0.012;
+              const y = waveY(x, layer, offset) + Math.sin(x / w * 6.5 + strand * 0.53 + time * 0.13) * h * 0.012;
               if (x === 0) context.moveTo(x, y);
               else context.lineTo(x, y);
             }
             context.strokeStyle = fade;
-            context.lineWidth = strand % 7 === 0 ? 1.35 : 0.65;
+            context.lineWidth = strand % 7 === 0 ? 1.5 : 0.7;
             context.stroke();
           }
 
-          for (let i = 0; i < 17; i++) {
-            const x = w * (0.45 + ((i * 0.61803398875) % 1) * 0.53);
-            const y = h * (0.11 + ((i * 0.38196601125) % 1) * 0.76);
-            const twinkle = 0.45 + 0.55 * Math.sin(time * 0.55 + i * 2.4);
-            context.beginPath();
-            context.arc(x, y, i % 5 === 0 ? 1.1 : 0.65, 0, Math.PI * 2);
-            context.fillStyle = light ? `rgba(60,109,168,${twinkle * 0.29})` : `rgba(196,226,255,${twinkle * 0.47})`;
-            context.fill();
+          /* Optical chrome glints & bokeh motes anchored along the silk-wave crests */
+          const glints = [
+            { u: 0.54, layer: 0, off: -0.04, r: 9.5, cross: true,  phase: 0.4, speed: 0.58, tint: 0 },
+            { u: 0.68, layer: 1, off:  0.03, r: 12.5, cross: true, phase: 2.1, speed: 0.46, tint: 1 },
+            { u: 0.81, layer: 2, off: -0.02, r: 10.5, cross: true, phase: 4.3, speed: 0.52, tint: 2 },
+            { u: 0.90, layer: 0, off:  0.06, r: 8.5, cross: true,  phase: 1.2, speed: 0.64, tint: 0 },
+            { u: 0.74, layer: 0, off: -0.11, r: 7.5, cross: true,  phase: 3.5, speed: 0.61, tint: 1 },
+            { u: 0.48, layer: 1, off:  0.08, r: 5.5, cross: false, phase: 0.9, speed: 0.42, tint: 0 },
+            { u: 0.61, layer: 2, off: -0.09, r: 6.5, cross: false, phase: 2.8, speed: 0.38, tint: 2 },
+            { u: 0.65, layer: 0, off:  0.12, r: 4.5, cross: false, phase: 5.1, speed: 0.50, tint: 1 },
+            { u: 0.78, layer: 1, off:  0.09, r: 6.0, cross: false, phase: 1.7, speed: 0.44, tint: 0 },
+            { u: 0.86, layer: 2, off: -0.07, r: 5.0, cross: false, phase: 3.9, speed: 0.48, tint: 1 },
+            { u: 0.94, layer: 1, off: -0.03, r: 7.0, cross: false, phase: 0.2, speed: 0.36, tint: 2 }
+          ];
+          const glintTints = light
+            ? ['236,72,168', '42,172,240', '166,102,245']
+            : ['255,156,226', '130,242,255', '214,174,255'];
+          for (let i = 0; i < glints.length; i++) {
+            const g = glints[i];
+            const driftX = Math.sin(time * 0.14 + g.phase) * w * 0.012;
+            const x = w * g.u + driftX;
+            const y = waveY(x, g.layer, g.off);
+            const shimmer = Math.pow(0.5 + 0.5 * Math.sin(time * g.speed + g.phase), 2.3);
+            const alpha = g.cross ? (0.14 + shimmer * 0.72) : (0.12 + shimmer * 0.42);
+            const radius = g.r * (0.82 + shimmer * 0.28);
+            drawGlint(x, y, radius, alpha, glintTints[g.tint], light, g.cross);
           }
         };
         const resize = () => {
@@ -779,6 +1500,7 @@
         return { refresh };
       };
       const heroMotion = initHeroMotion();
+
       const heroWords = ['analytics.', 'arcade.', 'art.', 'blogging.', 'collecting.', 'commerce.', 'community.', 'creativity.', 'crypto.', 'data.', 'dating.', 'development.', 'discovery.', 'fiat.', 'fitness.', 'gaming.', 'identity.', 'integrations.', 'music.', 'payments.', 'privacy.', 'security.', 'streaming.', 'trust.', 'worlds.'];
       const wordWindow = document.querySelector('.hero-word-window');
       const heroWord = document.getElementById('hero-word');
@@ -816,9 +1538,11 @@
       syncWords();
       wordMotion?.addEventListener?.('change', syncWords);
       document.addEventListener('visibilitychange', syncWords);
+
       const fundsCurrencyKey = 'illicit-funds-currency';
       const fundCurrencies = currencyOptions.map(option => option.code);
-      const chartColors = ['#f1857d', '#88bcf0', '#f1cc86', '#92d7b1', '#d7a4ef', '#f0b27a', '#7fd0d8', '#e7e2d6', '#c9a227', '#a9b6e8'];
+      const chartColorsDark = ['#ff6ec7', '#5ceeff', '#ffe066', '#68ffbd', '#c896ff', '#ff9f5a', '#ff5c8a', '#99c4ff', '#d4ff66', '#b88aff'];
+      const chartColorsLight = ['#d91b88', '#0077cc', '#c26b00', '#0a8a56', '#7b2ee6', '#e04f26', '#c41856', '#3c62cc', '#6d8a00', '#9638b8'];
       const currencySwitch = document.querySelector('.currency-switch');
       const costList = document.getElementById('cost-list');
       const costChart = document.getElementById('cost-chart');
@@ -831,11 +1555,6 @@
         const savedCurrency = localStorage.getItem(fundsCurrencyKey);
         if (fundCurrencies.includes(savedCurrency)) fundsCurrency = savedCurrency;
       } catch {}
-      // Oct 16, 2026 rate table. CAD is the Bank of Canada USD/CAD daily average, 1.4154.
-      // EUR and GBP per 1 USD are derived from that day's Bank of Canada euro and sterling
-      // rates, EUR/CAD 1.5908 and GBP/CAD 1.8871: EUR = 1.4154 / 1.5908, GBP = 1.4154 / 1.8871.
-      // Annual native-currency source amounts are not preconverted or rounded
-      // up. Presentation rounds upward; totals sum the displayed budgets.
       const svgNS = 'http://www.w3.org/2000/svg';
       let showSlice = () => {};
       const sliceIndex = node => {
@@ -860,13 +1579,16 @@
       };
       watchSlices(costChart);
       watchSlices(costList);
+
       const renderFunds = () => {
         if (!fundsData) return;
+        const isLight = document.documentElement.dataset.theme === 'light';
+        const palette = isLight ? chartColorsLight : chartColorsDark;
         for (const button of currencySwitch.querySelectorAll('button')) {
           button.setAttribute('aria-checked', button.dataset.currency === fundsCurrency ? 'true' : 'false');
         }
         costList.replaceChildren();
-        const grouped = groupAnnualCosts(fundsData.costs, fundsCurrency, fundsData.rates, chartColors);
+        const grouped = groupAnnualCosts(fundsData.costs, fundsCurrency, fundsData.rates, palette);
         const slices = grouped.slices;
         const rawTotal = grouped.total;
         grouped.sections.forEach(group => {
@@ -879,21 +1601,21 @@
           const list = document.createElement('ul');
           list.className = 'cost-rows';
           group.rows.forEach(cost => {
-          const row = document.createElement('li');
-          const name = document.createElement('span');
-          name.className = 'cost-name';
-          name.textContent = cost.name;
-          const amount = document.createElement('span');
-          amount.className = 'cost-amount';
-          if (cost.amount == null) {
-            amount.textContent = 'TBD';
-          } else {
-            const shown = cost.shown;
-            amount.textContent = formatMoney(shown, fundsCurrency);
-            row.dataset.slice = String(cost.sliceIndex);
-          }
-          row.append(name, amount);
-          list.append(row);
+            const row = document.createElement('li');
+            const name = document.createElement('span');
+            name.className = 'cost-name';
+            name.textContent = cost.name;
+            const amount = document.createElement('span');
+            amount.className = 'cost-amount';
+            if (cost.amount == null) {
+              amount.textContent = 'TBD';
+            } else {
+              const shown = cost.shown;
+              amount.textContent = formatMoney(shown, fundsCurrency);
+              row.dataset.slice = String(cost.sliceIndex);
+            }
+            row.append(name, amount);
+            list.append(row);
           });
           section.append(heading, list);
           costList.append(section);
@@ -913,7 +1635,7 @@
         gradient.setAttribute('y1', '0');
         gradient.setAttribute('x2', '0');
         gradient.setAttribute('y2', '1');
-        for (const [offset, opacity] of [['0', '.34'], ['.46', '.06'], ['1', '0']]) {
+        for (const [offset, opacity] of [['0', isLight ? '.26' : '.36'], ['.46', '.06'], ['1', '0']]) {
           const stop = document.createElementNS(svgNS, 'stop');
           stop.setAttribute('offset', offset);
           stop.setAttribute('stop-color', '#fff');
@@ -961,8 +1683,8 @@
           svg.append(circle);
         };
         gloss({ cx: '100', cy: '100', r: '72', fill: 'none', stroke: 'url(#donutSheen)', 'stroke-width': '30' });
-        gloss({ cx: '100', cy: '100', r: '87', fill: 'none', stroke: 'rgba(255,255,255,.38)', 'stroke-width': '1.25' });
-        gloss({ cx: '100', cy: '100', r: '57', fill: 'none', stroke: 'rgba(255,255,255,.28)', 'stroke-width': '1.25' });
+        gloss({ cx: '100', cy: '100', r: '87', fill: 'none', stroke: isLight ? 'rgba(217,27,136,.22)' : 'rgba(255,220,245,.38)', 'stroke-width': '1.25' });
+        gloss({ cx: '100', cy: '100', r: '57', fill: 'none', stroke: isLight ? 'rgba(217,27,136,.16)' : 'rgba(255,220,245,.28)', 'stroke-width': '1.25' });
         costChartSvg.replaceChildren(svg);
         const paintSlice = index => {
           const hot = index != null && slices[index] ? slices[index] : null;
@@ -987,6 +1709,8 @@
         showSlice = paintSlice;
         paintSlice(null);
       };
+      renderFundsRef = renderFunds;
+
       const partnerCodes = [
         { name: 'Cinch Gaming', code: 'MOBS2R', href: 'https://www.cinchgaming.com/', icon: './assets/icons/cinch.png', brand: 'cinch' },
         { name: 'Rampage Coffee Co.', code: 'MOBS2R', href: 'https://rampagecoffee.com/', icon: './assets/icons/rampage.png?v=brand-20261019', brand: 'rampage' },
@@ -1079,11 +1803,10 @@
       };
       const costsReady = loadFunds();
       Promise.all([donationsReady, costsReady]).then(() => {
-        // Async rows can move a deep-linked section after the browser's first
-        // anchor scroll. Restore it once, without interrupting user navigation.
         if (!openingHash || location.hash !== openingHash || userNavigated) return;
         requestAnimationFrame(() => document.getElementById(openingHash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' }));
       });
+
       const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
       const navSections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
       const navIndicator = document.querySelector('.nav-indicator');
@@ -1187,7 +1910,7 @@
       }));
       const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
       if (!motionQuery?.matches) {
-        document.querySelectorAll('.product, .world, .mod-grid a').forEach(card => {
+        document.querySelectorAll('.product, .world, .mod-grid a, .game-card, .repack-card').forEach(card => {
           card.classList.add('tilt');
           card.addEventListener('pointermove', event => {
             const bounds = card.getBoundingClientRect();
@@ -1195,8 +1918,8 @@
             const py = (event.clientY - bounds.top) / bounds.height;
             card.style.setProperty('--mx', `${px * 100}%`);
             card.style.setProperty('--my', `${py * 100}%`);
-            card.style.setProperty('--rx', `${(0.5 - py) * 4.5}deg`);
-            card.style.setProperty('--ry', `${(px - 0.5) * 5.5}deg`);
+            card.style.setProperty('--rx', `${(0.5 - py) * 4.2}deg`);
+            card.style.setProperty('--ry', `${(px - 0.5) * 5.0}deg`);
           });
           card.addEventListener('pointerleave', () => {
             card.style.removeProperty('--rx');
@@ -1204,6 +1927,7 @@
           });
         });
       }
+
       // The deploy stamps <meta name="illicit-build"> with the published commit,
       // so an up-to-date page never reloads itself. A stale cached copy reloads
       // once with ?rev=; the embed's longer ?rev= prefix is accepted as current.
@@ -1228,8 +1952,6 @@
             const previewShell = /(^|\.)htmlpreview\.github\.io$/i.test(currentUrl.hostname);
             if (!previewShell && !isLoadedBuild(siteCommit)) {
               currentUrl.searchParams.set('rev', revision);
-              // Never reload under a reader: a newer deploy found later waits
-              // until the tab is hidden.
               if (initialLoad || document.hidden) {
                 window.location.replace(currentUrl);
                 return;
@@ -1237,7 +1959,7 @@
               pendingReload = currentUrl.href;
             }
           }
-          for (const scope of ['omerta', 'atlantis', 'codcity', 'gknuckle']) {
+          for (const scope of ['omerta', 'locklink', 'codcity', 'gknuckle']) {
             const commit = String(builds?.[scope] || '');
             if (!/^[a-f0-9]{7,40}$/i.test(commit)) continue;
             for (const label of document.querySelectorAll(`[data-build="${scope}"]`)) {
@@ -1251,6 +1973,5 @@
       window.setInterval(() => updateBuilds(false), 15 * 60 * 1000);
     })();
   </script>
-
 </body>
 </html>
